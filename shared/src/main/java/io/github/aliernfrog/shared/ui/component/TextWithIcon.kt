@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun TextWithIcon(
@@ -44,7 +45,8 @@ fun TextWithIcon(
                 }
             )
         )
-        Text(
+        if (LocalMiuixUiEnabled.current) MiuixText(text = text)
+        else Text(
             text = text,
             style = MaterialTheme.typography.bodySmall
         )
