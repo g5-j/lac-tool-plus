@@ -84,6 +84,7 @@ fun SettingsScreen(
                 pitchBlackPref = vm.prefs.pitchBlack,
                 blurPref = vm.prefs.blur,
                 bottomGradientPref = vm.prefs.bottomGradient,
+                uiStylePref = vm.prefs.uiStyle,
                 onNavigateBackRequest = onNavigateBackRequest
             )
         }
