@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -52,6 +53,33 @@ fun BaseExpandableRow(
     header: @Composable RowScope.(containerColor: Color, contentColor: Color) -> Unit,
     expandedContent: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        val haptic = LocalHapticFeedback.current
+        MiuixGlassCard(modifier = modifier) {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClickHeader()
+                    }
+                ) {
+                    header(Color.Transparent, MaterialTheme.colorScheme.onSurface)
+                }
+                FadeVisibility(
+                    visible = expanded,
+                    content = {
+                        CompositionLocalProvider(
+                            LocalContentColor provides MaterialTheme.colorScheme.onSurface
+                        ) {
+                            expandedContent()
+                        }
+                    }
+                )
+            }
+        }
+        return
+    }
+
     val containerColor by animateColorAsState(
         if (expanded) expandedContainerColor else minimizedContainerColor
     )
