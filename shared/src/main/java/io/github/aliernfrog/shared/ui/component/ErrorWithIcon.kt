@@ -22,6 +22,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -38,43 +41,58 @@ fun ErrorWithIcon(
     button: (@Composable () -> Unit)? = null
 ) {
     FadeVisibility(visible) {
-        Column(
-            modifier = modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                tint = contentColorFor(iconContainerColor),
-                modifier = Modifier
-                    .size(80.dp)
-                    .clip(iconContainerShape)
-                    .background(iconContainerColor)
-                    .padding(16.dp)
-            )
-
-            title?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.titleLargeEmphasized,
-                    textAlign = TextAlign.Center,
-                    color = contentColor,
-                    modifier = Modifier.alpha(textOpacity)
-                )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixGlassCard(modifier = modifier) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        painter = icon,
+                        contentDescription = null,
+                        tint = contentColorFor(iconContainerColor),
+                        modifier = Modifier.size(64.dp).clip(iconContainerShape)
+                            .background(iconContainerColor).padding(14.dp)
+                    )
+                    title?.let { MiuixText(text = it, modifier = Modifier.alpha(textOpacity)) }
+                    description?.let { MiuixText(text = it, modifier = Modifier.alpha(textOpacity)) }
+                    button?.invoke()
+                }
             }
-
-            description?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    color = contentColor,
-                    modifier = Modifier.alpha(textOpacity)
+        } else {
+            Column(
+                modifier = modifier.padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    painter = icon,
+                    contentDescription = null,
+                    tint = contentColorFor(iconContainerColor),
+                    modifier = Modifier.size(80.dp).clip(iconContainerShape)
+                        .background(iconContainerColor).padding(16.dp)
                 )
+                title?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.titleLargeEmphasized,
+                        textAlign = TextAlign.Center,
+                        color = contentColor,
+                        modifier = Modifier.alpha(textOpacity)
+                    )
+                }
+                description?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                        color = contentColor,
+                        modifier = Modifier.alpha(textOpacity)
+                    )
+                }
+                button?.invoke()
             }
-
-            button?.invoke()
         }
     }
 }
