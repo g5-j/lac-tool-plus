@@ -11,6 +11,47 @@ import com.aliernfrog.laclib.map.LACMapEditor
 class MapEditorState(
     val editor: LACMapEditor
 ) {
+    private val holoSignPrefix = "Holo Sign:"
+    private val initialHoloSignLine = editor.getCurrentContent()
+        .lineSequence()
+        .firstOrNull { it.startsWith(holoSignPrefix) }
+
+    val hasHoloSign: Boolean = initialHoloSignLine != null
+
+    private var _holoSignCoordinates by mutableStateOf(
+        initialHoloSignLine
+            ?.removePrefix(holoSignPrefix)
+            ?.substringBefore("*")
+            ?: ""
+    )
+    var holoSignCoordinates: String
+        get() = _holoSignCoordinates
+        set(value) {
+            _holoSignCoordinates = value
+        }
+
+    private var _holoSignText by mutableStateOf(
+        initialHoloSignLine
+            ?.substringAfter("*", "")
+            ?: ""
+    )
+    var holoSignText: String
+        get() = _holoSignText
+        set(value) {
+            _holoSignText = value
+        }
+
+    fun applyChanges(): String {
+        val content = editor.applyChanges()
+        if (!hasHoloSign) return content
+
+        val lines = content.split("\\n").toMutableList()
+        val holoSignLine = lines.indexOfFirst { it.startsWith(holoSignPrefix) }
+        if (holoSignLine != -1) {
+            lines[holoSignLine] = "$holoSignPrefix$holoSignCoordinates*$holoSignText"
+        }
+        return lines.joinToString("\\n")
+    }
     private var _serverName by mutableStateOf(editor.serverName)
     var serverName: String?
         get() = _serverName
