@@ -42,19 +42,21 @@ fun ExpressiveButtonRow(
     onClick: (() -> Unit)?
 ) {
     if (LocalMiuixUiEnabled.current) {
+        val haptic = LocalHapticFeedback.current
         if (onClick != null && trailingComponent == null && enabled) {
-            val haptic = LocalHapticFeedback.current
             ArrowPreference(
                 title = title,
                 summary = description,
+                modifier = modifier.fillMaxWidth(),
+                startAction = icon,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onClick()
-                }
+                },
+                enabled = enabled
             )
             return
         }
-        val haptic = LocalHapticFeedback.current
         MiuixGlassCard(modifier = modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
@@ -72,9 +74,7 @@ fun ExpressiveButtonRow(
                         modifier = Modifier.padding(end = 16.dp)
                     ) { it() }
                 }
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
                     MiuixText(text = title)
                     description?.let {
                         MiuixText(text = it, modifier = Modifier.alpha(0.7f))
@@ -111,15 +111,10 @@ fun ExpressiveButtonRow(
                 .alpha(if (enabled) 1f else 0.7f)
                 .fillMaxWidth()
                 .weight(1f)
-                .padding(
-                    vertical = 8.dp,
-                    horizontal = 18.dp
-                )
+                .padding(vertical = 8.dp, horizontal = 18.dp)
         )
         trailingComponent?.let {
-            Column(Modifier.padding(end = 8.dp)) {
-                trailingComponent()
-            }
+            Column(Modifier.padding(end = 8.dp)) { trailingComponent() }
         }
     }
 }
