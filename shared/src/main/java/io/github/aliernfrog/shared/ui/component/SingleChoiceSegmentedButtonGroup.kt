@@ -15,10 +15,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
+import top.yukonga.miuix.kmp.glass.GlassTabRow
 
 @Composable
 fun SingleChoiceConnectedButtonGroup(
@@ -28,6 +31,23 @@ fun SingleChoiceConnectedButtonGroup(
     selectedItemWeight: Float = 1.1f,
     onSelect: (Int) -> Unit
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        val haptic = LocalHapticFeedback.current
+        GlassTabRow(
+            tabs = choices,
+            selectedIndex = selectedIndex.coerceIn(0, (choices.lastIndex).coerceAtLeast(0)),
+            onSelect = { index ->
+                if (index != selectedIndex) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onSelect(index)
+                }
+            },
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+            modifier = modifier
+        )
+        return
+    }
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
@@ -37,9 +57,7 @@ fun SingleChoiceConnectedButtonGroup(
             val weight by animateFloatAsState(if (selected) selectedItemWeight else 1f)
             ToggleButton(
                 checked = selected,
-                onCheckedChange = {
-                    onSelect(index)
-                },
+                onCheckedChange = { onSelect(index) },
                 shapes = when (index) {
                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                     choices.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
@@ -50,9 +68,7 @@ fun SingleChoiceConnectedButtonGroup(
                     .animateContentSize()
                     .semantics { Role.RadioButton }
             ) {
-                AnimatedVisibility(
-                    visible = selected
-                ) {
+                AnimatedVisibility(visible = selected) {
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
