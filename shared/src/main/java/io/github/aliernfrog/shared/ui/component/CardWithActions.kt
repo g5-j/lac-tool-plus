@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
-import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixCard
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
@@ -35,7 +35,7 @@ fun CardWithActions(
     content: @Composable ColumnScope.() -> Unit
 ) {
     if (LocalMiuixUiEnabled.current) {
-        MiuixGlassCard(
+        MiuixCard(
             modifier = modifier.width(IntrinsicSize.Max),
         ) {
             Column(
