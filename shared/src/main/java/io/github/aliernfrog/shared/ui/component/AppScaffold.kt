@@ -62,7 +62,7 @@ fun AppScaffold(
     content: @Composable () -> Unit
 ) {
     val miuixScrollBehavior = if (LocalMiuixUiEnabled.current) {
-        remember { MiuixScrollBehavior() }
+        MiuixScrollBehavior()
     } else null
     val scaffoldModifier = modifier
         .nestedScroll(scrollBehavior.nestedScrollConnection)
