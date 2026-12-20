@@ -28,6 +28,8 @@ import io.github.aliernfrog.shared.data.Social
 import io.github.aliernfrog.shared.domain.IAppState
 import io.github.aliernfrog.shared.ui.component.AppModalBottomSheet
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.crash_handler.CrashDetails
 import io.github.aliernfrog.shared.ui.component.buildBottomSheetEnabledValues
@@ -35,6 +37,7 @@ import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.TAG
 import io.github.aliernfrog.shared.util.sharedStringResource
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -88,14 +91,16 @@ fun CrashDetailsSheet(
             debugInfo = "$debugInfo\nThis is a soft crash",
             supportLinks = supportLinks,
             secondaryOption = {
-                OutlinedButton(
-                    onClick = { scope.launch {
-                        sheetState.hide()
-                    } },
-                    shapes = ButtonDefaults.shapes()
-                ) {
+                OutlinedSizedButton(
+                    onClick = { scope.launch { sheetState.hide() } },
+                    size = ButtonDefaults.MediumContainerHeight
+                ) { textStyle, _, _ ->
                     ButtonIcon(rememberVectorPainter(Icons.Default.Close))
-                    Text(sharedStringResource(SharedString::actionDismiss))
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixText(text = sharedStringResource(SharedString::actionDismiss))
+                    } else {
+                        Text(sharedStringResource(SharedString::actionDismiss), style = textStyle)
+                    }
                 }
             }
         )
