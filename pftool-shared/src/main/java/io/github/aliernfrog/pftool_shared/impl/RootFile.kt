@@ -18,7 +18,7 @@ class RootFile(val path: String) {
         val probe = path.trimEnd('/') + "/.lactool_root_probe_" + System.nanoTime()
         val token = "lactool-root-access"
         val quotedProbe = RootAccessManager.quote(probe)
-        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"\\$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=\\$?; rm -f -- ${quotedProbe}; exit \\$status")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return result.isSuccess
     }
     fun exists(): Boolean = command("test -e ${quotedPath()}").isSuccess
@@ -26,17 +26,17 @@ class RootFile(val path: String) {
     fun isDirectory(): Boolean = command("test -d ${quotedPath()}").isSuccess
 
     fun size(): Long {
-        val result = command("stat -c %s -- ${quotedPath()}")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return if (result.isSuccess) result.stdout.trim().toLongOrNull() ?: 0L else 0L
     }
 
     fun lastModified(): Long {
-        val result = command("stat -c %Y -- ${quotedPath()}")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return if (result.isSuccess) (result.stdout.trim().toLongOrNull() ?: 0L) * 1000L else 0L
     }
 
     fun listFiles(): List<RootFile> {
-        val result = command("find ${quotedPath()} -mindepth 1 -maxdepth 1 -print")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         if (!result.isSuccess) return emptyList()
         return result.stdout.lineSequence().filter { it.isNotBlank() }.map(::RootFile).toList()
     }
@@ -45,19 +45,19 @@ class RootFile(val path: String) {
 
     fun createFile(name: String): RootFile? {
         val target = RootFile(path.trimEnd('/') + "/" + name)
-        val result = command("mkdir -p ${quotedPath()} && : > ${RootAccessManager.quote(target.path)}")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return target.takeIf { result.isSuccess && it.exists() }
     }
 
     fun createDirectory(name: String): RootFile? {
         val target = RootFile(path.trimEnd('/') + "/" + name)
-        val result = command("mkdir -p ${RootAccessManager.quote(target.path)}")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return target.takeIf { result.isSuccess && it.isDirectory() }
     }
 
     fun rename(newName: String): RootFile? {
         val target = RootFile((parentPath?.plus("/") ?: "") + newName)
-        val result = command("mv -- ${quotedPath()} ${RootAccessManager.quote(target.path)}")
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=$?; rm -f -- ${quotedProbe}; exit $status")
         return target.takeIf { result.isSuccess && it.exists() }
     }
 
