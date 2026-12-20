@@ -15,7 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun RadioButtons(
@@ -27,10 +31,18 @@ fun RadioButtons(
     colors: RadioButtonColors = RadioButtonDefaults.colors(),
     onSelect: (Int) -> Unit
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
+
     Column(modifier) {
         options.forEachIndexed { index, option ->
             val selected = selectedOptionIndex == index
-            val onSelected = { onSelect(index) }
+            val onSelected = {
+                if (!selected) {
+                    if (useMiuix) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onSelect(index)
+                }
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -43,15 +55,26 @@ fun RadioButtons(
                     .clickable { onSelected() }
                     .padding(horizontal = 2.dp)
             ) {
-                RadioButton(
-                    selected = selected,
-                    onClick = { onSelected() },
-                    colors = colors
-                )
-                Text(
-                    text = option,
-                    color = contentColor
-                )
+                if (useMiuix) {
+                    MiuixRadioButton(
+                        selected = selected,
+                        onClick = onSelected
+                    )
+                    MiuixText(
+                        text = option,
+                        color = contentColor
+                    )
+                } else {
+                    RadioButton(
+                        selected = selected,
+                        onClick = onSelected,
+                        colors = colors
+                    )
+                    Text(
+                        text = option,
+                        color = contentColor
+                    )
+                }
             }
         }
     }
