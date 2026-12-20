@@ -1,6 +1,7 @@
 package io.github.aliernfrog.shared.ui.component.expressive
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,11 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import io.github.aliernfrog.shared.util.extension.clickableWithColor
 
 @Composable
@@ -34,6 +40,39 @@ fun ExpressiveButtonRow(
     interactionSource: MutableInteractionSource? = null,
     onClick: (() -> Unit)?
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        val haptic = LocalHapticFeedback.current
+        MiuixCard(modifier = modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .heightIn(min = 64.dp)
+                    .fillMaxWidth()
+                    .clickable(enabled = onClick != null && enabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClick?.invoke()
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                icon?.let {
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier.padding(end = 16.dp)
+                    ) { it() }
+                }
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    MiuixText(text = title)
+                    description?.let {
+                        MiuixText(text = it, modifier = Modifier.alpha(0.7f))
+                    }
+                }
+                trailingComponent?.invoke()
+            }
+        }
+        return
+    }
+
     Row(
         modifier = modifier
             .heightIn(56.dp)
