@@ -63,7 +63,7 @@ private fun MiuixChoiceOption(
     ) {
         MiuixRadioButton(
             selected = selected,
-            onClick = onClick
+            onClick = null
         )
         MiuixText(text = text)
     }
