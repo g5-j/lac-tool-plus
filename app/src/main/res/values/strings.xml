@@ -222,7 +222,10 @@
     <string name="mapsRoles_showingCount">Showing {COUNT} roles</string>
     <string name="mapsRoles_noRoles">This map does not have any roles</string>
     <string name="mapsRoles_copyRoleName">Copy role name</string>
-    <string name="mapsRoles_copyRoleRaw">Copy raw role name</string>
+    <string name="mapsRoles_copyRoleRaw">Copy raw role</string>
+    <string name="mapsRoles_editRoleName">Edit role name</string>
+    <string name="mapsRoles_editRoleColor">Edit role color</string>
+    <string name="mapsRoles_updatedRole">Updated role: {ROLE}</string>
     <string name="mapsRoles_copyRoleClipLabel">Copied role</string>
     <string name="mapsRoles_deleteRole">Delete role</string>
     <string name="mapsRoles_deletedRole">Deleted role: {ROLE}</string>
