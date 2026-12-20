@@ -1,6 +1,7 @@
 package io.github.aliernfrog.shared.ui.component
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
@@ -179,7 +180,7 @@ data class MiuixGlassMenuItem(
 )
 
 @Composable
-fun MiuixGlassPopupMenu(
+fun BoxScope.MiuixGlassPopupMenu(
     show: Boolean,
     anchorBounds: Rect,
     items: List<MiuixGlassMenuItem>,
