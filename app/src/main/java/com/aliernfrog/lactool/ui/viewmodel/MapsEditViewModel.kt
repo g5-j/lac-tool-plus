@@ -33,6 +33,7 @@ import com.aliernfrog.laclib.data.LACMapObjectFilter
 import com.aliernfrog.laclib.enum.LACMapOptionType
 import com.aliernfrog.laclib.enum.LACMapType
 import com.aliernfrog.laclib.map.LACMapEditor
+import com.aliernfrog.laclib.util.ILLEGAL_ROLE_CHARS
 import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.TAG
 import com.aliernfrog.lactool.data.maps.MapMaterialData
@@ -124,6 +125,25 @@ class MapsEditViewModel(
     fun deleteRole(role: String, context: Context) {
         mapEditor!!.deleteRole(role)
         topToastState.showToast(context.getString(R.string.mapsRoles_deletedRole).replace("{ROLE}", role.removeHtml()), Icons.Rounded.Delete)
+    }
+
+    fun updateRole(oldRole: String, newRole: String, context: Context): Boolean {
+        val illegalChar = ILLEGAL_ROLE_CHARS.find { newRole.contains(it) }
+        if (illegalChar != null) {
+            topToastState.showToast(
+                text = context.getString(R.string.mapsRoles_illegalChars).replace("{CHAR}", illegalChar),
+                icon = Icons.Rounded.PriorityHigh,
+                iconTintColor = TopToastColor.ERROR
+            )
+            return false
+        }
+
+        val updated = mapEditor?.updateRole(oldRole, newRole) ?: false
+        if (updated) topToastState.showToast(
+            text = context.getString(R.string.mapsRoles_updatedRole).replace("{ROLE}", newRole.removeHtml()),
+            icon = Icons.Rounded.Check
+        )
+        return updated
     }
 
     fun addRole(role: String, context: Context) {
