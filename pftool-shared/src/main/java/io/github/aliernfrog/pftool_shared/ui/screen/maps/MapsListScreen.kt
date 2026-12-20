@@ -368,139 +368,171 @@ fun MapsListScreen(
             BottomSpacer(Modifier.padding(top = AppFABPadding + extraBottomPadding))
         }
 
-        BoxWithConstraints(
-            modifier = Modifier.hazeSource(hazeState)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(hazeState)
+                .padding(paddingValues)
         ) {
-            val viewportHeight = maxHeight
-            val scrollState = rememberScrollState()
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = 1,
+                modifier = Modifier.fillMaxSize()
+            ) { page ->
+                val segment = mapsListSegments[page]
+                val mapsToShow = vm.getMapsForSegment(segment)
+                    .filter { it.name.contains(searchQuery, ignoreCase = true) }
+                    .sortedWith { m1, m2 ->
+                        ListSorting.entries[listViewOptions.sorting.value].comparator.compare(m1.file, m2.file)
+                    }
+                    .let {
+                        if (listViewOptions.sortingReversed.value) it.reversed() else it
+                    }
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState)
-                    .padding(paddingValues)
-            ) {
-                Search(
-                    searchQuery = searchQuery,
-                    onSearchQueryChange = { searchQuery = it },
-                    modifier = Modifier.padding(horizontal = 12.dp)
+                val lazyListState = rememberLazyListState()
+                val lazyGridState = rememberLazyGridState()
+
+                LazyListScrollAccessibilityListener(
+                    lazyListState = lazyListState,
+                    onShowLabelsStateChange = { showFABLabel = it }
                 )
 
-                SingleChoiceConnectedButtonGroup(
-                    choices = mapsListSegments.map {
-                        sharedStringResource(it.label)
-                    },
-                    selectedIndex = mapsListSegments.indexOfFirst { it == currentlyShownSegment },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                ) {
-                    scope.launch {
-                        pagerState.animateScrollToPage(it, animationSpec = tween(300))
-                    }
-                }
+                LazyGridScrollAccessibilityListener(
+                    lazyGridState = lazyGridState,
+                    onShowLabelsStateChange = { showFABLabel = it }
+                )
 
-                HorizontalPager(
-                    state = pagerState,
-                    beyondViewportPageCount = 1,
-                    modifier = Modifier
-                        .heightIn(max = viewportHeight)
-                        .nestedScroll(remember {
-                            object : NestedScrollConnection {
-                                override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                                    return if (available.y > 0) Offset.Zero else Offset(
-                                        x = 0f,
-                                        y = -scrollState.dispatchRawDelta(-available.y)
-                                    )
+                AnimatedContent(
+                    targetState = listStyle,
+                    modifier = Modifier.fillMaxSize()
+                ) { style ->
+                    when (style) {
+                        ListStyle.LIST -> LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            state = lazyListState
+                        ) {
+                            item(key = "maps-search") {
+                                Search(
+                                    searchQuery = searchQuery,
+                                    onSearchQueryChange = { searchQuery = it },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                )
+                            }
+
+                            item(key = "maps-segments") {
+                                SingleChoiceConnectedButtonGroup(
+                                    choices = mapsListSegments.map {
+                                        sharedStringResource(it.label)
+                                    },
+                                    selectedIndex = pagerState.currentPage,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp)
+                                ) { selectedPage ->
+                                    scope.launch {
+                                        pagerState.animateScrollToPage(
+                                            selectedPage,
+                                            animationSpec = tween(300)
+                                        )
+                                    }
                                 }
                             }
-                        })
-                ) { page ->
-                    val segment = mapsListSegments[page]
-                    val mapsToShow = vm.getMapsForSegment(segment)
-                        .filter {
-                            it.name.contains(searchQuery, ignoreCase = true)
+
+                            item(key = "maps-summary") {
+                                SegmentSummary(
+                                    segment = segment,
+                                    shownMaps = mapsToShow,
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                )
+                            }
+
+                            itemsIndexed(
+                                mapsToShow,
+                                key = { _, map -> map.path }
+                            ) { index, map ->
+                                MapItem(
+                                    map = map,
+                                    isGrid = false,
+                                    modifier = Modifier
+                                        .padding(horizontal = 12.dp)
+                                        .verticalSegmentedShape(
+                                            index = index,
+                                            totalSize = mapsToShow.size,
+                                            spacing = 4.dp,
+                                            containerColor = Color.Transparent
+                                        )
+                                )
+                            }
+
+                            item(key = "maps-footer") {
+                                Footer()
+                            }
                         }
-                        .sortedWith { m1, m2 ->
-                            ListSorting.entries[listViewOptions.sorting.value].comparator.compare(m1.file, m2.file)
-                        }
-                        .let {
-                            if (listViewOptions.sortingReversed.value) it.reversed() else it
-                        }
 
-                    val lazyListState = rememberLazyListState()
-                    val lazyGridState = rememberLazyGridState()
-
-                    LazyListScrollAccessibilityListener(
-                        lazyListState = lazyListState,
-                        onShowLabelsStateChange = { showFABLabel = it }
-                    )
-
-                    LazyGridScrollAccessibilityListener(
-                        lazyGridState = lazyGridState,
-                        onShowLabelsStateChange = { showFABLabel = it }
-                    )
-
-                    AnimatedContent(targetState = listStyle) { style ->
-                        when (style) {
-                            ListStyle.LIST -> LazyColumn(
-                                modifier = Modifier.fillMaxSize(),
-                                state = lazyListState
+                        ListStyle.GRID -> LazyAdaptiveVerticalGrid(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 10.dp),
+                            state = lazyGridState,
+                            maxLineSpan = gridMaxLineSpanPref.value
+                        ) { maxLineSpan: Int ->
+                            item(
+                                key = "maps-search",
+                                span = { GridItemSpan(maxLineSpan) }
                             ) {
-                                item {
-                                    SegmentSummary(
-                                        segment = segment,
-                                        shownMaps = mapsToShow,
-                                        modifier = Modifier.padding(horizontal = 12.dp)
-                                    )
-                                }
+                                Search(
+                                    searchQuery = searchQuery,
+                                    onSearchQueryChange = { searchQuery = it },
+                                    modifier = Modifier.padding(horizontal = 2.dp)
+                                )
+                            }
 
-                                itemsIndexed(mapsToShow, key = { _, map -> map.path }) { index, map ->
-                                    MapItem(
-                                        map = map,
-                                        isGrid = false,
-                                        modifier = Modifier
-                                            .padding(horizontal = 12.dp)
-                                            .verticalSegmentedShape(
-                                                index = index,
-                                                totalSize = mapsToShow.size,
-                                                spacing = 4.dp,
-                                                containerColor = Color.Transparent
-                                            )
-                                    )
-                                }
-
-                                item {
-                                    Footer()
+                            item(
+                                key = "maps-segments",
+                                span = { GridItemSpan(maxLineSpan) }
+                            ) {
+                                SingleChoiceConnectedButtonGroup(
+                                    choices = mapsListSegments.map {
+                                        sharedStringResource(it.label)
+                                    },
+                                    selectedIndex = pagerState.currentPage,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 2.dp)
+                                ) { selectedPage ->
+                                    scope.launch {
+                                        pagerState.animateScrollToPage(
+                                            selectedPage,
+                                            animationSpec = tween(300)
+                                        )
+                                    }
                                 }
                             }
 
-                            ListStyle.GRID -> LazyAdaptiveVerticalGrid(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 10.dp),
-                                state = lazyGridState,
-                                maxLineSpan = gridMaxLineSpanPref.value
-                            ) { maxLineSpan: Int ->
-                                item(span = { GridItemSpan(maxLineSpan) }) {
-                                    SegmentSummary(
-                                        segment = segment,
-                                        shownMaps = mapsToShow,
-                                        modifier = Modifier.padding(horizontal = 2.dp)
-                                    )
-                                }
+                            item(
+                                key = "maps-summary",
+                                span = { GridItemSpan(maxLineSpan) }
+                            ) {
+                                SegmentSummary(
+                                    segment = segment,
+                                    shownMaps = mapsToShow,
+                                    modifier = Modifier.padding(horizontal = 2.dp)
+                                )
+                            }
 
-                                items(mapsToShow, key = { map -> map.path }) { map ->
-                                    MapItem(
-                                        map = map,
-                                        isGrid = true,
-                                        modifier = Modifier.padding(2.dp)
-                                    )
-                                }
+                            items(mapsToShow, key = { map -> map.path }) { map ->
+                                MapItem(
+                                    map = map,
+                                    isGrid = true,
+                                    modifier = Modifier.padding(2.dp)
+                                )
+                            }
 
-                                item(span = { GridItemSpan(maxLineSpan) }) {
-                                    Footer()
-                                }
+                            item(
+                                key = "maps-footer",
+                                span = { GridItemSpan(maxLineSpan) }
+                            ) {
+                                Footer()
                             }
                         }
                     }
