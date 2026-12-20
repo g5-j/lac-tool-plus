@@ -133,6 +133,7 @@ import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import kotlin.collections.filter
 import top.yukonga.miuix.kmp.preference.CheckboxPreference
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -621,12 +622,20 @@ private fun SegmentSummary(
                 ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = sharedStringResource(PFToolSharedString::mapsListCount)
-                        .replace("{COUNT}", shownMapCount.toString()),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.fillMaxWidth().weight(1f)
-                )
+                val countLabel = sharedStringResource(PFToolSharedString::mapsListCount)
+                    .replace("{COUNT}", shownMapCount.toString())
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixText(
+                        text = countLabel,
+                        modifier = Modifier.fillMaxWidth().weight(1f)
+                    )
+                } else {
+                    Text(
+                        text = countLabel,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.fillMaxWidth().weight(1f)
+                    )
+                }
 
                 OutlinedSizedButton(
                     onClick = onShowListOptionsRequest,
@@ -638,10 +647,14 @@ private fun SegmentSummary(
                         modifier = Modifier.size(iconSize)
                     )
                     Spacer(Modifier.width(iconSpacing))
-                    Text(
-                        text = sharedStringResource(PFToolSharedString::listStyle),
-                        style = textStyle
-                    )
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixText(text = sharedStringResource(PFToolSharedString::listStyle))
+                    } else {
+                        Text(
+                            text = sharedStringResource(PFToolSharedString::listStyle),
+                            style = textStyle
+                        )
+                    }
                 }
             }
         }
