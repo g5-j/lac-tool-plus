@@ -682,7 +682,8 @@ private fun Search(
         },
         placeholder = {
             Text(sharedStringResource(PFToolSharedString::mapsListSearch))
-        }
+        },
+        miuixLabel = sharedStringResource(PFToolSharedString::mapsListSearch)
     )
 }
 
