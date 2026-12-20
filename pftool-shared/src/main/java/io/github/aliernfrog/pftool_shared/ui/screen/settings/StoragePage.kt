@@ -51,6 +51,7 @@ import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixCard
 import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
@@ -237,13 +238,20 @@ fun RawPathItem(
             }
         }
 
-        FilledTonalButton(
+        SizedButton(
             onClick = onPickFolderRequest,
-            shapes = ButtonDefaults.shapes(),
+            size = ButtonDefaults.MediumContainerHeight,
             modifier = Modifier.align(Alignment.End)
-        ) {
+        ) { textStyle, _, _ ->
             ButtonIcon(rememberVectorPainter(Icons.Default.FolderOpen))
-            Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose))
+            if (LocalMiuixUiEnabled.current) {
+                MiuixText(text = sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose))
+            } else {
+                Text(
+                    text = sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose),
+                    style = textStyle
+                )
+            }
         }
     }
 }
