@@ -45,6 +45,8 @@ import io.github.aliernfrog.pftool_shared.ui.component.VerticalProgressIndicator
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppTopBar
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.FloatingActionButton
 import io.github.aliernfrog.shared.ui.component.RadioButtons
 import io.github.aliernfrog.shared.ui.component.ScrollableRow
@@ -176,14 +178,16 @@ private fun GeneralActions(
                 FadeVisibility(
                     visible = mapEditor.serverName != null
                 ) {
-                    TextField(
+                    if (LocalMiuixUiEnabled.current) MiuixTextInput(
                         value = mapEditor.serverName ?: "",
-                        onValueChange = {
-                            vm.setServerName(it)
-                        },
-                        label = {
-                            Text(stringResource(R.string.mapsEdit_serverName))
-                        },
+                        onValueChange = vm::setServerName,
+                        label = stringResource(R.string.mapsEdit_serverName),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    ) else TextField(
+                        value = mapEditor.serverName ?: "",
+                        onValueChange = vm::setServerName,
+                        label = { Text(stringResource(R.string.mapsEdit_serverName)) },
                         leadingIcon = {
                             ExpressiveRowIcon(
                                 painter = rememberVectorPainter(Icons.Rounded.Info),
@@ -369,15 +373,22 @@ private fun OptionsActions(
         }
 
         Column {
-            TextField(
+            if (LocalMiuixUiEnabled.current) MiuixTextInput(
                 value = input,
                 onValueChange = {
                     input = it
                     mapEditor.aiNavmeshObjects = input.split(",")
                 },
-                label = {
-                    Text(stringResource(R.string.mapsEdit_aiNavmeshObjects))
+                label = stringResource(R.string.mapsEdit_aiNavmeshObjects),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            ) else TextField(
+                value = input,
+                onValueChange = {
+                    input = it
+                    mapEditor.aiNavmeshObjects = input.split(",")
                 },
+                label = { Text(stringResource(R.string.mapsEdit_aiNavmeshObjects)) },
                 singleLine = true,
                 colors = getTextFieldColors(),
                 modifier = Modifier.fillMaxWidth()
@@ -407,26 +418,30 @@ private fun OptionsActions(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        TextField(
+                        if (LocalMiuixUiEnabled.current) MiuixTextInput(
                             value = mapEditor.holoSignCoordinates,
-                            onValueChange = {
-                                mapEditor.holoSignCoordinates = it
-                            },
-                            label = {
-                                Text(stringResource(R.string.mapsEdit_holoSign_coordinates))
-                            },
+                            onValueChange = { mapEditor.holoSignCoordinates = it },
+                            label = stringResource(R.string.mapsEdit_holoSign_coordinates),
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        ) else TextField(
+                            value = mapEditor.holoSignCoordinates,
+                            onValueChange = { mapEditor.holoSignCoordinates = it },
+                            label = { Text(stringResource(R.string.mapsEdit_holoSign_coordinates)) },
                             singleLine = true,
                             colors = getTextFieldColors(),
                             modifier = Modifier.fillMaxWidth()
                         )
-                        TextField(
+                        if (LocalMiuixUiEnabled.current) MiuixTextInput(
                             value = mapEditor.holoSignText,
-                            onValueChange = {
-                                mapEditor.holoSignText = it
-                            },
-                            label = {
-                                Text(stringResource(R.string.mapsEdit_holoSign_text))
-                            },
+                            onValueChange = { mapEditor.holoSignText = it },
+                            label = stringResource(R.string.mapsEdit_holoSign_text),
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        ) else TextField(
+                            value = mapEditor.holoSignText,
+                            onValueChange = { mapEditor.holoSignText = it },
+                            label = { Text(stringResource(R.string.mapsEdit_holoSign_text)) },
                             singleLine = true,
                             colors = getTextFieldColors(),
                             modifier = Modifier.fillMaxWidth()
