@@ -455,7 +455,7 @@ fun MapsListScreen(
                                     )
                                 }
 
-                                itemsIndexed(mapsToShow) { index, map ->
+                                itemsIndexed(mapsToShow, key = { _, map -> map.path }) { index, map ->
                                     MapItem(
                                         map = map,
                                         isGrid = false,
@@ -490,7 +490,7 @@ fun MapsListScreen(
                                     )
                                 }
 
-                                items(mapsToShow) { map ->
+                                items(mapsToShow, key = { map -> map.path }) { map ->
                                     MapItem(
                                         map = map,
                                         isGrid = true,
