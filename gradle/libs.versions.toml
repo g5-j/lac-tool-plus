@@ -14,6 +14,7 @@ androidx-splashscreen = "1.2.0"
 compose = "1.13.0"
 compose-material-icons = "1.7.8"
 compose-material3 = "1.5.0"
+miuix = "0.9.4"
 
 aboutlibraries = "15.3.0"
 coil = "3.6.3"
@@ -46,6 +47,7 @@ compose-material = { group = "androidx.compose.material", name = "material", ver
 compose-material-icons = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "compose-material-icons" }
 compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "compose-material3" }
 compose-material3-window = { group = "androidx.compose.material3", name = "material3-window-size-class", version.ref = "compose-material3" }
+miuix-ui = { group = "top.yukonga.miuix.kmp", name = "miuix-ui-android", version.ref = "miuix" }
 
 kgp = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin-plugin" }
 
