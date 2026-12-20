@@ -27,7 +27,7 @@ import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
-import top.yukonga.miuix.kmp.glass.GlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
@@ -50,7 +50,7 @@ fun DeleteConfirmationDialog(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                GlassCard {
+                MiuixGlassCard {
                     MiuixText(
                         text = sharedStringResource(SharedString::infoDeleteQuestion).replace("{NAME}", name),
                         modifier = Modifier.padding(16.dp)
