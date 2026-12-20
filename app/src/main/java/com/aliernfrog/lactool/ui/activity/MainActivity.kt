@@ -58,6 +58,10 @@ import io.github.aliernfrog.shared.ui.screen.UpdatesScreen
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsDestination
 import io.github.aliernfrog.shared.ui.sheet.CrashDetailsSheet
 import io.github.aliernfrog.shared.ui.theme.Theme
+import io.github.aliernfrog.shared.ui.theme.supportsMaterialYou
+import top.yukonga.miuix.kmp.theme.ColorSchemeMode
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.ThemeController
 import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.LocalSharedString
 import io.github.aliernfrog.shared.util.SharedString
@@ -84,17 +88,39 @@ class MainActivity : AppCompatActivity() {
             val context = LocalContext.current
             val view = LocalView.current
             val useDarkTheme = shouldUseDarkTheme(vm.prefs.theme.value)
+            val useMiuixUi = vm.prefs.uiStyle.value == 1
+            val miuixColorSchemeMode = when (vm.prefs.theme.value) {
+                Theme.LIGHT.ordinal -> if (vm.prefs.materialYou.value && supportsMaterialYou) {
+                    ColorSchemeMode.MonetLight
+                } else ColorSchemeMode.Light
+                Theme.DARK.ordinal -> if (vm.prefs.materialYou.value && supportsMaterialYou) {
+                    ColorSchemeMode.MonetDark
+                } else ColorSchemeMode.Dark
+                else -> if (vm.prefs.materialYou.value && supportsMaterialYou) {
+                    ColorSchemeMode.MonetSystem
+                } else ColorSchemeMode.System
+            }
+            val miuixThemeController = remember(miuixColorSchemeMode) {
+                ThemeController(miuixColorSchemeMode)
+            }
             var lastHandledIntentId by rememberSaveable { mutableStateOf<String?>(null) }
 
             @Composable
             fun AppTheme(content: @Composable () -> Unit) {
-                LACToolTheme(
-                    darkTheme = useDarkTheme,
-                    useLightSystemBars = !useDarkTheme && vm.mediaOverlayData == null,
-                    dynamicColors = vm.prefs.materialYou.value,
-                    pitchBlack = vm.prefs.pitchBlack.value,
-                    content = content
-                )
+                val themedContent: @Composable () -> Unit = {
+                    LACToolTheme(
+                        darkTheme = useDarkTheme,
+                        useLightSystemBars = !useDarkTheme && vm.mediaOverlayData == null,
+                        dynamicColors = vm.prefs.materialYou.value,
+                        pitchBlack = vm.prefs.pitchBlack.value,
+                        content = content
+                    )
+                }
+                if (useMiuixUi) {
+                    MiuixTheme(controller = miuixThemeController, content = themedContent)
+                } else {
+                    themedContent()
+                }
             }
 
             AppTheme {
