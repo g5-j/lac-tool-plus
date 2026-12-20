@@ -6,6 +6,7 @@ import com.aliernfrog.lactool.util.staticutil.FileUtil
 import com.lazygeniouz.dfc.file.DocumentFileCompat
 import io.github.aliernfrog.pftool_shared.data.ServiceFile
 import io.github.aliernfrog.pftool_shared.impl.FileWrapper
+import io.github.aliernfrog.pftool_shared.impl.RootFile
 import io.github.aliernfrog.pftool_shared.repository.ServiceFileRepository
 import io.github.aliernfrog.shared.di.getKoinInstance
 import java.io.File
@@ -23,6 +24,9 @@ fun FileWrapper.writeFile(content: String, context: Context) {
             FileUtil.writeFile(it, content)
         }
         is DocumentFileCompat -> context.contentResolver.openOutputStream(target.uri)?.use {
+            FileUtil.writeFile(it, content)
+        }
+        is RootFile -> target.outputStream()?.use {
             FileUtil.writeFile(it, content)
         }
         is ServiceFile -> {
