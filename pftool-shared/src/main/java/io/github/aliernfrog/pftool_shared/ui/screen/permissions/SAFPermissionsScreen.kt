@@ -52,6 +52,9 @@ import io.github.aliernfrog.pftool_shared.util.extension.toPath
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.ui.component.CardWithActions
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
@@ -59,6 +62,7 @@ import io.github.aliernfrog.shared.ui.component.verticalSegmentedShape
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.extension.showReportableErrorToast
 import io.github.aliernfrog.shared.util.getSharedString
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun SAFPermissionsScreen(
@@ -227,45 +231,70 @@ private fun SAFPermissionsList(
                 else openFolderPicker(permissionData)
             }
 
-            ListItem(
-                colors = ListItemDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                ),
-                supportingContent = {
-                    Column(Modifier.fillMaxWidth()) {
+            if (LocalMiuixUiEnabled.current) {
+                MiuixCard(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                        .clickable(onClick = ::onClick)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+                    ) {
+                        MiuixText(text = stringResource(permissionData.title))
                         permissionData.content()
-
                         permissionData.recommendedPathWarning?.let { warning ->
-                            Card(
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surface
-                                ),
-                                modifier = Modifier.padding(vertical = 8.dp)
-                            ) {
-                                Text(
+                            MiuixCard(modifier = Modifier.fillMaxWidth()) {
+                                MiuixText(
                                     text = stringResource(warning),
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
                                 )
                             }
                         }
-
-                        Button(
+                        SizedButton(
                             onClick = ::onClick,
-                            shapes = ButtonDefaults.shapes(),
-                            modifier = Modifier
-                                .align(Alignment.End)
-                                .padding(top = 4.dp)
-                        ) {
-                            Text(sharedStringResource(PFToolSharedString::permissionsChooseFolder))
+                            size = ButtonDefaults.MediumContainerHeight,
+                            modifier = Modifier.align(Alignment.End)
+                        ) { _, _, _ ->
+                            MiuixText(text = sharedStringResource(PFToolSharedString::permissionsChooseFolder))
                         }
                     }
-                },
-                modifier = Modifier
-                    .padding(horizontal = 12.dp)
-                    .verticalSegmentedShape(index = index, totalSize = missingPermissions.size)
-                    .clickable(onClick = ::onClick)
-            ) {
-                Text(stringResource(permissionData.title))
+                }
+            } else {
+                ListItem(
+                    colors = ListItemDefaults.colors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ),
+                    supportingContent = {
+                        Column(Modifier.fillMaxWidth()) {
+                            permissionData.content()
+                            permissionData.recommendedPathWarning?.let { warning ->
+                                Card(
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    ),
+                                    modifier = Modifier.padding(vertical = 8.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(warning),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                            Button(
+                                onClick = ::onClick,
+                                shapes = ButtonDefaults.shapes(),
+                                modifier = Modifier.align(Alignment.End).padding(top = 4.dp)
+                            ) {
+                                Text(sharedStringResource(PFToolSharedString::permissionsChooseFolder))
+                            }
+                        }
+                    },
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                        .verticalSegmentedShape(index = index, totalSize = missingPermissions.size)
+                        .clickable(onClick = ::onClick)
+                ) {
+                    Text(stringResource(permissionData.title))
+                }
             }
         }
 
