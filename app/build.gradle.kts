@@ -3,6 +3,7 @@ import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.io.FileInputStream
 import java.util.Properties
+import java.util.Base64
 import javax.xml.parsers.DocumentBuilderFactory
 
 val localProperties = Properties()
@@ -14,16 +15,17 @@ try {
     logger.warn("Failed to load local.properties: ", t)
 }
 
-val stableSigningStorePath = System.getenv("STABLE_SIGNING_STORE_PATH")
-val stableSigningStorePassword = System.getenv("STABLE_SIGNING_STORE_PASSWORD")
-val stableSigningKeyAlias = System.getenv("STABLE_SIGNING_KEY_ALIAS")
-val stableSigningKeyPassword = System.getenv("STABLE_SIGNING_KEY_PASSWORD")
-val hasStableSigning = listOf(
-    stableSigningStorePath,
-    stableSigningStorePassword,
-    stableSigningKeyAlias,
-    stableSigningKeyPassword
-).all { !it.isNullOrBlank() }
+val stableSigningKeyFile = rootProject.file("config/debug-signing.jks.base64")
+check(stableSigningKeyFile.isFile) {
+    "The shared Debug signing key is missing: ${stableSigningKeyFile.path}"
+}
+val stableSigningStorePath = rootProject.layout.buildDirectory
+    .file("generated/debug-signing/lactool-debug.jks").get().asFile
+stableSigningStorePath.parentFile.mkdirs()
+stableSigningStorePath.writeBytes(Base64.getDecoder().decode(stableSigningKeyFile.readText().trim()))
+val stableSigningStorePassword = "lac-tool-debug-public"
+val stableSigningKeyAlias = "lactool-debug"
+val stableSigningKeyPassword = "lac-tool-debug-public"
 
 plugins {
     alias(libs.plugins.android.application)
@@ -53,7 +55,7 @@ android {
     }
 
     signingConfigs {
-        if (hasStableSigning) create("stable") {
+        create("stable") {
             storeFile = file(stableSigningStorePath!!)
             storePassword = stableSigningStorePassword
             keyAlias = stableSigningKeyAlias
