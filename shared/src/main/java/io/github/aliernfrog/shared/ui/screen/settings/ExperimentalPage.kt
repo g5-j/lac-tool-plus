@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
@@ -38,6 +40,7 @@ import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.showUpdateToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Suppress("UNCHECKED_CAST")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -108,15 +111,27 @@ fun ExperimentalPage(
                 {
                     @Composable
                     fun TextField(onValueChange: (String) -> Unit, isNumberOnly: Boolean = false) {
-                        OutlinedTextField(
-                            value = pref.value.toString(),
-                            onValueChange = onValueChange,
-                            label = { Text(pref.key) },
-                            keyboardOptions = KeyboardOptions.Default.copy(
-                                keyboardType = if (isNumberOnly) KeyboardType.Number else KeyboardType.Unspecified
-                            ),
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
-                        )
+                        if (LocalMiuixUiEnabled.current) {
+                            MiuixTextInput(
+                                value = pref.value.toString(),
+                                onValueChange = onValueChange,
+                                label = pref.key,
+                                keyboardOptions = KeyboardOptions.Default.copy(
+                                    keyboardType = if (isNumberOnly) KeyboardType.Number else KeyboardType.Unspecified
+                                ),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        } else {
+                            OutlinedTextField(
+                                value = pref.value.toString(),
+                                onValueChange = onValueChange,
+                                label = { Text(pref.key) },
+                                keyboardOptions = KeyboardOptions.Default.copy(
+                                    keyboardType = if (isNumberOnly) KeyboardType.Number else KeyboardType.Unspecified
+                                ),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        }
                     }
 
                     Row(
@@ -170,7 +185,7 @@ fun ExperimentalPage(
                 *inputs.toTypedArray(),
                 {
                     ExpressiveButtonRow(
-                        title = "Reset experimental prefs",
+                        title = if (LocalMiuixUiEnabled.current) "Reset experimental prefs" else "Reset experimental prefs",
                         contentColor = MaterialTheme.colorScheme.error
                     ) {
                         scope.launch {
