@@ -19,6 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun ExpressiveRowHeader(
@@ -30,6 +32,7 @@ fun ExpressiveRowHeader(
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     iconSize: Dp = ROW_DEFAULT_ICON_SIZE,
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
@@ -48,7 +51,13 @@ fun ExpressiveRowHeader(
                 targetState = title,
                 modifier = Modifier.animateContentSize()
             ) {
-                Text(
+                if (useMiuix) MiuixText(
+                    text = it,
+                    color = contentColor,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 19.sp,
+                    shadow = textShadow
+                ) else Text(
                     text = it,
                     color = contentColor,
                     style = MaterialTheme.typography.titleLarge.copy(
@@ -63,7 +72,13 @@ fun ExpressiveRowHeader(
                 modifier = Modifier.animateContentSize()
             ) { text ->
                 text?.let {
-                    Text(
+                    if (useMiuix) MiuixText(
+                        text = it,
+                        color = contentColor,
+                        fontSize = 14.sp,
+                        shadow = textShadow,
+                        modifier = Modifier.alpha(0.7f)
+                    ) else Text(
                         text = it,
                         color = contentColor,
                         style = MaterialTheme.typography.bodyMedium.copy(
