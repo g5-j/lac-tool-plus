@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -25,8 +26,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.extension.isAnyVisible
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,7 +55,9 @@ fun AppModalBottomSheet(
                 Text(
                     text = it,
                     fontSize = 30.sp,
-                    modifier = Modifier.padding(bottom = 8.dp).align(Alignment.CenterHorizontally)
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .align(Alignment.CenterHorizontally)
                 )
             }
             sheetContent()
@@ -70,17 +75,46 @@ fun BaseModalBottomSheet(
     content: @Composable ColumnScope.(bottomPadding: Dp) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val visible = sheetState.isAnyVisible()
 
-    if (sheetState.isAnyVisible()) ModalBottomSheet(
-        onDismissRequest = { scope.launch {
-            sheetState.hide()
-        } },
+    if (LocalMiuixUiEnabled.current) {
+        GlassBottomSheet(
+            show = visible,
+            onDismissRequest = {
+                scope.launch { sheetState.hide() }
+            },
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+            title = null,
+            progressiveBlur = LocalBlurEnabledValue.current,
+            modifier = modifier,
+            onDismissFinished = {
+                if (sheetState.currentValue != SheetValue.Hidden) {
+                    scope.launch { sheetState.hide() }
+                }
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding)
+                    .navigationBarsPadding()
+            ) {
+                content(0.dp)
+            }
+        }
+        return
+    }
+
+    if (visible) ModalBottomSheet(
+        onDismissRequest = {
+            scope.launch { sheetState.hide() }
+        },
         modifier = modifier.statusBarsPadding(),
         sheetState = sheetState,
         dragHandle = dragHandle,
-        contentWindowInsets = { remember {
-            WindowInsets(0)
-        } }
+        contentWindowInsets = {
+            remember { WindowInsets(0) }
+        }
     ) {
         content(0.dp)
     }
@@ -92,9 +126,6 @@ fun createSheetStateWithDensity(
     skipPartiallyExpanded: Boolean,
     density: Density
 ): SheetState {
-    /**
-     * ref: [BottomSheetDefaults.PositionalThreshold]
-     */
     val positionalThresholdPx = { with(density) { 56.dp.toPx() } }
     val velocityThresholdPx = { with(density) { 125.dp.toPx() } }
     return SheetState(
