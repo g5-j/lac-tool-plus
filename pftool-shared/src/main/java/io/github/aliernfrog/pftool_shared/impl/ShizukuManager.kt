@@ -181,6 +181,8 @@ class ShizukuManager(
         shizukuNeverLoadPref().value = false
     }
 
+    // Shizuku-compatible forks may use a different application ID. Resolve the provider
+    // package from the shared API permission instead of assuming a fixed package name.
     private fun getShizukuPermissionInfo(context: Context) = runCatching {
         context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)
     }.getOrNull()
