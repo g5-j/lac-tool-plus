@@ -10,7 +10,9 @@ import com.aliernfrog.lactool.ui.screen.permissions.PermissionsScreen
 import com.aliernfrog.lactool.ui.viewmodel.WallpapersViewModel
 import io.github.aliernfrog.pftool_shared.data.PermissionData
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsDestination
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import org.koin.androidx.compose.koinViewModel
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun WallpapersPermissionsScreen(
@@ -26,7 +28,9 @@ fun WallpapersPermissionsScreen(
             recommendedPathWarning = R.string.permissions_recommendedFolder_importWallpaperToCreate,
             useUnrecommendedAnywayDescription = R.string.info_useUnrecommendedAnyway_description,
             content = {
-                Text(stringResource(R.string.wallpapers_permissions_description))
+                val description = stringResource(R.string.wallpapers_permissions_description)
+                if (LocalMiuixUiEnabled.current) MiuixText(text = description)
+                else Text(description)
             }
         )
     ) }
