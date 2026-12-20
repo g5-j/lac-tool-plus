@@ -20,6 +20,8 @@ import com.aliernfrog.lactool.util.slideTransitionMetadata
 import io.github.aliernfrog.pftool_shared.data.PermissionData
 import io.github.aliernfrog.pftool_shared.ui.dialog.CustomMessageDialog
 import io.github.aliernfrog.shared.ui.dialog.DeleteConfirmationDialog
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsDestination
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -38,7 +40,9 @@ fun MapsScreen(
             recommendedPathWarning = R.string.permissions_recommendedFolder_openLACToCreate,
             useUnrecommendedAnywayDescription = R.string.info_useUnrecommendedAnyway_description,
             content = {
-                Text(stringResource(R.string.maps_permissions_description))
+                val description = stringResource(R.string.maps_permissions_description)
+                if (LocalMiuixUiEnabled.current) MiuixText(text = description)
+                else Text(description)
             }
         ),
         PermissionData(
@@ -47,7 +51,9 @@ fun MapsScreen(
             recommendedPathDescription = R.string.maps_permissions_exported_recommendedPath_description,
             forceRecommendedPath = false,
             content = {
-                Text(stringResource(R.string.maps_permissions_exported_description))
+                val description = stringResource(R.string.maps_permissions_exported_description)
+                if (LocalMiuixUiEnabled.current) MiuixText(text = description)
+                else Text(description)
             }
         )
     ) }
