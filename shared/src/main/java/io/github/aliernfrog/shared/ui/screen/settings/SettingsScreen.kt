@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.aliernfrog.shared.data.ReleaseInfo
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
 import io.github.aliernfrog.shared.ui.component.AppTopBar
@@ -51,6 +52,7 @@ import io.github.aliernfrog.shared.util.SharedStringResolvable
 import io.github.aliernfrog.shared.util.resolve
 import io.github.aliernfrog.shared.util.sharedStringResource
 import org.koin.androidx.compose.koinViewModel
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 
 @Composable
 fun SettingsRootPage(
@@ -101,17 +103,25 @@ fun SettingsRootPage(
                                     ?: destination.description.resolve(context)
                             }
 
-                            ExpressiveButtonRow(
-                                title = destination.title.resolve(),
-                                description = description,
-                                icon = {
-                                    ExpressiveRowIcon(
-                                        painter = rememberVectorPainter(destination.icon),
-                                        containerColor = destination.iconContainerColor.toRowFriendlyColor
-                                    )
+                            if (LocalMiuixUiEnabled.current) {
+                                ArrowPreference(
+                                    title = destination.title.resolve(),
+                                    summary = description,
+                                    onClick = { onNavigateRequest(destination) }
+                                )
+                            } else {
+                                ExpressiveButtonRow(
+                                    title = destination.title.resolve(),
+                                    description = description,
+                                    icon = {
+                                        ExpressiveRowIcon(
+                                            painter = rememberVectorPainter(destination.icon),
+                                            containerColor = destination.iconContainerColor.toRowFriendlyColor
+                                        )
+                                    }
+                                ) {
+                                    onNavigateRequest(destination)
                                 }
-                            ) {
-                                onNavigateRequest(destination)
                             }
                         } }
 
