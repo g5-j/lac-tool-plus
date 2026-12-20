@@ -53,6 +53,7 @@ fun MapsRolesScreen(
     roles: List<String>,
     onAddRoleRequest: (String) -> Unit,
     onDeleteRoleRequest: (String) -> Unit,
+    onRoleUpdateRequest: (String, String) -> Boolean,
     onNavigateBackRequest: () -> Unit
 ) {
     val hazeState = rememberHazeState()
@@ -125,6 +126,7 @@ fun MapsRolesScreen(
                     onRoleDelete = { role ->
                         pendingRoleDelete = role
                     },
+                    onRoleUpdate = onRoleUpdateRequest,
                     onClick = {
                         expandedRoleIndex = if (expanded) -1 else index
                     },
