@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,10 +35,13 @@ import io.github.aliernfrog.pftool_shared.impl.FileWrapper
 import io.github.aliernfrog.pftool_shared.ui.dialog.CustomMessageDialog
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.dialog.DeleteConfirmationDialog
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun WallpaperToolbarContent(
     wallpaper: FileWrapper,
@@ -61,23 +65,34 @@ fun WallpaperToolbarContent(
 
     Spacer(Modifier.width(4.dp))
 
-    Button(
-        onClick = {
-            scope.launch {
-                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(
-                    null,
-                    GeneralUtil.generateWallpaperImportUrl(
-                        fileName = wallpaper.name,
-                        wallpapersPath = vm.wallpapersDir
-                    )
-                )))
-                showHelpDialog = true
-            }
-        },
-        shapes = ButtonDefaults.shapes()
-    ) {
-        ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.AddToHomeScreen))
-        Text(stringResource(R.string.wallpapers_use))
+    val copyWallpaperImportLink = {
+        scope.launch {
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(
+                null,
+                GeneralUtil.generateWallpaperImportUrl(
+                    fileName = wallpaper.name,
+                    wallpapersPath = vm.wallpapersDir
+                )
+            )))
+            showHelpDialog = true
+        }
+    }
+    if (LocalMiuixUiEnabled.current) {
+        SizedButton(
+            onClick = copyWallpaperImportLink,
+            size = ButtonDefaults.MediumContainerHeight
+        ) { _, _, _ ->
+            ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.AddToHomeScreen))
+            MiuixText(text = stringResource(R.string.wallpapers_use))
+        }
+    } else {
+        Button(
+            onClick = copyWallpaperImportLink,
+            shapes = ButtonDefaults.shapes()
+        ) {
+            ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.AddToHomeScreen))
+            Text(stringResource(R.string.wallpapers_use))
+        }
     }
 
     Spacer(Modifier.width(4.dp))
