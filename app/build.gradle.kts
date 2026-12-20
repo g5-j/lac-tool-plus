@@ -198,21 +198,18 @@ dependencies {
     implementation(libs.toptoast)
     implementation(libs.zoomable)
 
-    listOf(
-        "laclibPath" to libs.laclib,
-        "pftoolSharedBaseLibPath" to libs.pftool.shared.base,
-        "pftoolSharedExtraLibPath" to libs.pftool.shared.extra
-    ).forEach { (name, defaultLib) ->
-        val localPath = localProperties.getProperty(name)
-        implementation(
-            if (localPath.isNullOrEmpty()) defaultLib
-            else {
-                usingLocalLibraries = true
-                println("Using local dependency: $name")
-                files(localPath)
-            }
-        )
-    }
+    implementation(project(":shared"))
+    implementation(project(":pftool-shared"))
+
+    val localLaclibPath = localProperties.getProperty("laclibPath")
+    implementation(
+        if (localLaclibPath.isNullOrEmpty()) libs.laclib
+        else {
+            usingLocalLibraries = true
+            println("Using local dependency: laclibPath")
+            files(localLaclibPath)
+        }
+    )
 
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.tooling.preview)

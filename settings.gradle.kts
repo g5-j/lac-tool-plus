@@ -17,4 +17,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "LAC Tool"
-include(":app")
+include(":app", ":shared", ":pftool-shared")
