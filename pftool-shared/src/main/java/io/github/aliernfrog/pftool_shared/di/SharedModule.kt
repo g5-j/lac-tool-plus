@@ -93,6 +93,7 @@ fun getPFToolSharedModule(
             onSetStorageAccessType = onSetStorageAccessType,
             topToastState = get(),
             shizukuManager = get(),
+            rootAccessManager = get(),
             context = get()
         )
     }
