@@ -193,6 +193,8 @@
     <string name="mapsEdit_mapType_4">Desert</string>
     <string name="mapsEdit_mapType_5">Water</string>
     <string name="mapsEdit_options">Options</string>
+    <string name="mapsEdit_holoSign_coordinates">Holo Sign coordinates</string>
+    <string name="mapsEdit_holoSign_text">Holo Sign text</string>
     <string name="mapsEdit_options_mustBeNumber">Must be a whole number</string>
     <string name="mapsEdit_options_mustBeDecimal">Must be a decimal number</string>
     <string name="mapsEdit_aiNavmeshObjects">AI navmesh objects</string>
