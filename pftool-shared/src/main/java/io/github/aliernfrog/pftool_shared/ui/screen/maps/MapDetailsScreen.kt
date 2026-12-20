@@ -61,6 +61,8 @@ import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.FilledIconButtonWithTooltip
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
@@ -221,34 +223,56 @@ fun MapDetailsScreen(
                 Crossfade(
                     targetState = duplicateAction?.availableFor(map) == true && !isSameName
                 ) { available ->
-                    OutlinedButton(
-                        onClick = { scope.launch {
-                            duplicateAction?.execute(context, listOf(map), DefaultMapActionArguments(
-                                mapName = mapNameEdit.value
-                            ))
-                        } },
-                        shapes = ButtonDefaults.shapes(),
+                    OutlinedSizedButton(
+                        onClick = {
+                            scope.launch {
+                                duplicateAction?.execute(
+                                    context,
+                                    listOf(map),
+                                    DefaultMapActionArguments(mapName = mapNameEdit.value)
+                                )
+                            }
+                        },
+                        size = ButtonDefaults.MediumContainerHeight,
                         enabled = available
-                    ) {
+                    ) { textStyle, _, _ ->
                         ButtonIcon(rememberVectorPainter(Icons.Default.FileCopy))
-                        Text(sharedStringResource(PFToolSharedString::mapsDuplicate))
+                        if (LocalMiuixUiEnabled.current) {
+                            MiuixText(text = sharedStringResource(PFToolSharedString::mapsDuplicate))
+                        } else {
+                            Text(
+                                text = sharedStringResource(PFToolSharedString::mapsDuplicate),
+                                style = textStyle
+                            )
+                        }
                     }
                 }
 
                 Crossfade(
                     targetState = renameAction?.availableFor(map) == true && !isSameName
                 ) { available ->
-                    Button(
-                        onClick = { scope.launch {
-                            renameAction?.execute(context, listOf(map), DefaultMapActionArguments(
-                                mapName = mapNameEdit.value
-                            ))
-                        } },
-                        shapes = ButtonDefaults.shapes(),
+                    SizedButton(
+                        onClick = {
+                            scope.launch {
+                                renameAction?.execute(
+                                    context,
+                                    listOf(map),
+                                    DefaultMapActionArguments(mapName = mapNameEdit.value)
+                                )
+                            }
+                        },
+                        size = ButtonDefaults.MediumContainerHeight,
                         enabled = available
-                    ) {
+                    ) { textStyle, _, _ ->
                         ButtonIcon(rememberVectorPainter(Icons.Default.Edit))
-                        Text(sharedStringResource(PFToolSharedString::mapsRename))
+                        if (LocalMiuixUiEnabled.current) {
+                            MiuixText(text = sharedStringResource(PFToolSharedString::mapsRename))
+                        } else {
+                            Text(
+                                text = sharedStringResource(PFToolSharedString::mapsRename),
+                                style = textStyle
+                            )
+                        }
                     }
                 }
             }
