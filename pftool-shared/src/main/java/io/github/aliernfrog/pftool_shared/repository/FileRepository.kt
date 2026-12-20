@@ -5,12 +5,15 @@ import androidx.core.net.toUri
 import com.lazygeniouz.dfc.file.DocumentFileCompat
 import io.github.aliernfrog.pftool_shared.enum.StorageAccessType
 import io.github.aliernfrog.pftool_shared.impl.FileWrapper
+import io.github.aliernfrog.pftool_shared.impl.RootAccessManager
+import io.github.aliernfrog.pftool_shared.impl.RootFile
 import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
 import java.io.File
 
 class FileRepository(
     private val storageAccessTypePref: () -> BasePreferenceManager.Preference<Int>,
-    private val serviceFileRepository: ServiceFileRepository
+    private val serviceFileRepository: ServiceFileRepository,
+    private val rootAccessManager: RootAccessManager
 ) {
     private var lastKnownStorageAccessType = -1
     private val cache = mutableMapOf<String, FileWrapper>()
@@ -34,6 +37,13 @@ class FileRepository(
                 val file = serviceFileRepository.fileService.getFile(path)
                 if (!serviceFileRepository.fileExists(file)) serviceFileRepository.mkdirs(file)
                 serviceFileRepository.fileService.getFile(path)
+            }
+
+            StorageAccessType.ROOT -> {
+                if (!rootAccessManager.isAvailable()) return null
+                val rootFile = RootFile(path)
+                if (!rootFile.isDirectory() && !rootFile.mkdirs()) return null
+                rootFile
             }
 
             StorageAccessType.ALL_FILES -> {
