@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.NotStarted
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
@@ -77,7 +76,6 @@ fun ShizukuPermissionsScreen(
     val shizukuInstalled = vm.shizukuManager.shizukuInstalled
     val shizukuFileServiceRunning = vm.isShizukuFileServiceRunning.collectAsStateWithLifecycle().value
     val shizukuTimedOut = vm.shizukuManager.timedOut.collectAsStateWithLifecycle().value
-    val isRecommendedShizukuVersion = vm.shizukuManager.isRecommendedShizukuVersion.collectAsStateWithLifecycle().value
 
     LaunchedEffect(Unit) {
         vm.shizukuManager.checkAvailability(context)
@@ -122,12 +120,6 @@ fun ShizukuPermissionsScreen(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        if (!isRecommendedShizukuVersion) RecommendedShizukuVersionCard(
-                            modifier = Modifier
-                                .wrapContentWidth()
-                                .padding(16.dp)
-                        )
-
                         CardWithActions(
                             title = null,
                             modifier = Modifier
@@ -161,7 +153,6 @@ fun ShizukuPermissionsScreen(
                 }
             } else ShizukuSetupGuide(
                 shizukuInstalled = shizukuInstalled,
-                isRecommendedShizukuVersion = isRecommendedShizukuVersion,
                 shizukuStatus = shizukuStatus,
                 deviceRooted = vm.shizukuManager.deviceRooted,
                 onLaunchShizukuRequest = {
@@ -174,51 +165,8 @@ fun ShizukuPermissionsScreen(
 }
 
 @Composable
-private fun RecommendedShizukuVersionCard(
-    modifier: Modifier = Modifier
-) {
-    val uriHandler = LocalUriHandler.current
-
-    CardWithActions(
-        title = io.github.aliernfrog.shared.util.sharedStringResource(SharedString::warning),
-        icon = rememberVectorPainter(Icons.Rounded.Warning),
-        modifier = modifier,
-        buttons = {
-            OutlinedButton(
-                shapes = ButtonDefaults.shapes(),
-                onClick = {
-                    uriHandler.openUri(ShizukuManager.SHIZUKU_IMPLS_URL)
-                }
-            ) {
-                ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
-                Text(sharedStringResource(PFToolSharedString::permissionsShizukuRecommendedVersionOther))
-            }
-
-            Button(
-                shapes = ButtonDefaults.shapes(),
-                onClick = {
-                    uriHandler.openUri(ShizukuManager.SHIZUKU_DOWNLOAD_URL)
-                }
-            ) {
-                ButtonIcon(rememberVectorPainter(Icons.Default.Download))
-                Text(sharedStringResource(PFToolSharedString::permissionsShizukuRecommendedVersionDownload))
-            }
-        }
-    ) {
-        Text(
-            text = sharedStringResource(PFToolSharedString::permissionsShizukuRecommendedVersion)
-        )
-        Text(
-            text = sharedStringResource(PFToolSharedString::permissionsShizukuRecommendedVersionNote),
-            style = MaterialTheme.typography.bodySmallEmphasized
-        )
-    }
-}
-
-@Composable
 private fun ShizukuSetupGuide(
     shizukuInstalled: Boolean,
-    isRecommendedShizukuVersion: Boolean,
     shizukuStatus: ShizukuStatus,
     deviceRooted: Boolean,
     onLaunchShizukuRequest: () -> Unit,
@@ -258,7 +206,6 @@ private fun ShizukuSetupGuide(
                 null
             ) { Shizuku.requestPermission(0) }
 
-            // UNKNOWN, NOT_INSTALLED and AVAILABLE
             else -> Triple(
                 PFToolSharedString::permissionsShizukuInstallShizuku,
                 Icons.AutoMirrored.Filled.OpenInNew,
@@ -330,9 +277,6 @@ private fun ShizukuSetupGuide(
     }
 
     if (shizukuInstalled) {
-        if (!isRecommendedShizukuVersion)
-            RecommendedShizukuVersionCard(modifier = Modifier.padding(12.dp))
-
         Spacer(Modifier.height(24.dp))
 
         Column(

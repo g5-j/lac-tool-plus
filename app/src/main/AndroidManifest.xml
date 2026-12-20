@@ -96,6 +96,5 @@
     <queries>
         <package android:name="com.android.documentsui"/>
         <package android:name="com.google.android.documentsui"/>
-        <package android:name="moe.shizuku.privileged.api"/>
     </queries>
 </manifest>

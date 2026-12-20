@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.compose.material.icons.Icons
@@ -28,7 +27,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
 import java.io.File
-import java.security.MessageDigest
 import java.util.Timer
 import java.util.TimerTask
 import kotlin.concurrent.schedule
@@ -37,14 +35,13 @@ class ShizukuManager(
     applicationId: String,
     isDebugBuild: Boolean,
     private val shizukuNeverLoadPref: () -> BasePreferenceManager.Preference<Boolean>,
+    @Suppress("unused")
     private val shizukuForceUnrecommendedVersionPref: () -> BasePreferenceManager.Preference<Boolean>,
     private val topToastState: TopToastState,
     context: Context
 ) {
     companion object {
-        private const val DEFAULT_SHIZUKU_PACKAGE_NAME = "moe.shizuku.privileged.api"
-        private const val OFFICIAL_SHIZUKU_SIGNATURE = "268b5590e868fb08bae7e0ac413564cd1ff88f5ccff74af9dbd0dc918e30db30"
-        const val SHIZUKU_DOWNLOAD_URL = "https://github.com/thedjchi/Shizuku/releases/latest"
+        const val SHIZUKU_DOWNLOAD_URL = "https://github.com/timschneeb/awesome-shizuku#shizuku-implementations"
         const val SHIZUKU_IMPLS_URL = "https://github.com/timschneeb/awesome-shizuku#shizuku-implementations"
         const val SUI_GITHUB = "https://github.com/RikkaApps/Sui"
     }
@@ -66,7 +63,9 @@ class ShizukuManager(
     private val _fileServiceRunning = MutableStateFlow(false)
     val fileServiceRunning = _fileServiceRunning.asStateFlow()
 
-    private val _isRecommendedShizukuVersion = MutableStateFlow(false)
+    // Kept for compatibility with existing settings/UI consumers. Every API-compatible
+    // implementation is accepted; no signing-certificate allowlist is applied.
+    private val _isRecommendedShizukuVersion = MutableStateFlow(true)
     val isRecommendedShizukuVersion = _isRecommendedShizukuVersion.asStateFlow()
 
     private val _timedOut = MutableStateFlow(false)
@@ -80,7 +79,7 @@ class ShizukuManager(
         _fileServiceRunning.value = false
         checkAvailability(context)
     }
-    private val permissionResultListener = Shizuku.OnRequestPermissionResultListener { _ /* requestCode */, _ /*grantResult*/ ->
+    private val permissionResultListener = Shizuku.OnRequestPermissionResultListener { _, _ ->
         checkAvailability(context)
     }
 
@@ -114,7 +113,6 @@ class ShizukuManager(
         .debuggable(isDebugBuild)
         .version(1)
 
-
     init {
         Shizuku.addBinderReceivedListener(binderReceivedListener)
         Shizuku.addBinderDeadListener(binderDeadListener)
@@ -124,16 +122,20 @@ class ShizukuManager(
 
     fun launchShizuku(context: Context) {
         try {
-            if (shizukuInstalled) context.startActivity(
-                context.packageManager.getLaunchIntentForPackage(
-                    getShizukuPackageName(context)
+            val managerPackageName = getShizukuPackageName(context)
+            val launchIntent = managerPackageName?.let {
+                context.packageManager.getLaunchIntentForPackage(it)
+            }
+
+            if (launchIntent != null) {
+                context.startActivity(launchIntent)
+            } else {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW, SHIZUKU_DOWNLOAD_URL.toUri())
                 )
-            ) else {
-                val intent = Intent(Intent.ACTION_VIEW, SHIZUKU_DOWNLOAD_URL.toUri())
-                context.startActivity(intent)
             }
         } catch (e: Exception) {
-            Log.e(TAG, "ShizukuManager/launchShizuku: failed to start activity ", e)
+            Log.e(TAG, "ShizukuManager/launchShizuku: failed to start activity", e)
             topToastState.showErrorToast(
                 text = context.getSharedString(SharedString::warningError)
             )
@@ -141,18 +143,26 @@ class ShizukuManager(
     }
 
     fun checkAvailability(context: Context): ShizukuStatus {
-        _isRecommendedShizukuVersion.value = isUsingRecommendedVersion(context)
-                && !shizukuForceUnrecommendedVersionPref().value
+        // Do not identify or approve implementations by package name, version, or
+        // signing certificate. The Shizuku API binder and its permission are authoritative.
+        _isRecommendedShizukuVersion.value = true
         _status.value = try {
             if (Shizuku.pingBinder()) {
-                if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) ShizukuStatus.AVAILABLE
-                else ShizukuStatus.UNAUTHORIZED
-            } else if (!isShizukuInstalled(context)) ShizukuStatus.NOT_INSTALLED
-            else ShizukuStatus.WAITING_FOR_BINDER
+                if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+                    ShizukuStatus.AVAILABLE
+                } else {
+                    ShizukuStatus.UNAUTHORIZED
+                }
+            } else if (!isShizukuInstalled(context)) {
+                ShizukuStatus.NOT_INSTALLED
+            } else {
+                ShizukuStatus.WAITING_FOR_BINDER
+            }
         } catch (e: Exception) {
             Log.e(TAG, "ShizukuManager/checkAvailability: failed to determine status", e)
             ShizukuStatus.UNKNOWN
         }
+
         if (_status.value == ShizukuStatus.AVAILABLE && !_fileServiceRunning.value) {
             if (timeOutTask == null) timeOutTask = Timer().schedule(8000) {
                 _timedOut.value = true
@@ -162,45 +172,34 @@ class ShizukuManager(
         return _status.value
     }
 
-    fun getCurrentShizukuVersionNameSimplified(context: Context): String = "v" + getShizukuPackageInfo(context)?.versionName?.split(".")?.let {
-        if (it.size > 3) it.take(3)
-        else it
-    }?.joinToString(".")
+    fun getCurrentShizukuVersionNameSimplified(context: Context): String =
+        "v" + getShizukuPackageInfo(context)?.versionName?.split(".")?.let {
+            if (it.size > 3) it.take(3) else it
+        }?.joinToString(".")
 
     fun disableShizukuNeverLoadPref() {
         shizukuNeverLoadPref().value = false
     }
 
-    private fun isShizukuInstalled(context: Context) = getShizukuPackageInfo(context) != null
+    private fun getShizukuPermissionInfo(context: Context) = runCatching {
+        context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)
+    }.getOrNull()
 
-    @Suppress("DEPRECATION")
-    private fun isUsingRecommendedVersion(context: Context): Boolean {
-        val signature = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val info = getShizukuPackageInfo(context, PackageManager.GET_SIGNING_CERTIFICATES)
-            info?.signingInfo?.apkContentsSigners?.firstOrNull()
-                ?: info?.signingInfo?.signingCertificateHistory?.firstOrNull()
-        } else {
-            val info = getShizukuPackageInfo(context, PackageManager.GET_SIGNATURES)
-            info?.signatures?.firstOrNull()
-        } ?: return false
-        val bytes = MessageDigest.getInstance("SHA-256").digest(signature.toByteArray())
-        val shaSignature = bytes.joinToString("") { "%02x".format(it) }
-        Log.d(TAG, "shaSignature: $shaSignature")
-        return shaSignature != OFFICIAL_SHIZUKU_SIGNATURE
-    }
+    private fun isShizukuInstalled(context: Context): Boolean =
+        getShizukuPermissionInfo(context) != null
 
     private fun getShizukuPackageInfo(
         context: Context,
         flags: Int = 0
-    ): PackageInfo? = runCatching {
-        context.packageManager.getPackageInfo(
-            getShizukuPackageName(context), flags
-        )
-    }.getOrNull()
+    ): PackageInfo? {
+        val packageName = getShizukuPackageName(context) ?: return null
+        return runCatching {
+            context.packageManager.getPackageInfo(packageName, flags)
+        }.getOrNull()
+    }
 
-    private fun getShizukuPackageName(context: Context): String = runCatching {
-        context.packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)?.packageName
-    }.getOrNull() ?: DEFAULT_SHIZUKU_PACKAGE_NAME
+    private fun getShizukuPackageName(context: Context): String? =
+        getShizukuPermissionInfo(context)?.packageName
 
     /*override fun onCleared() {
         Shizuku.removeBinderReceivedListener(binderReceivedListener)
