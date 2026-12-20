@@ -8,6 +8,8 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -56,11 +58,15 @@ import io.github.aliernfrog.shared.ui.component.MediaOverlay
 import io.github.aliernfrog.shared.ui.component.util.AppContainer
 import io.github.aliernfrog.shared.ui.component.util.InsetsObserver
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.screen.UpdatesScreen
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsDestination
 import io.github.aliernfrog.shared.ui.sheet.CrashDetailsSheet
 import io.github.aliernfrog.shared.ui.theme.Theme
 import io.github.aliernfrog.shared.ui.theme.supportsMaterialYou
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.ThemeController
@@ -164,6 +170,7 @@ class MainActivity : AppCompatActivity() {
     private fun App(vm: MainViewModel) {
         val context = LocalContext.current
         val hazeState = rememberHazeState()
+        val miuixBackdrop = rememberLayerBackdrop()
 
         val availableUpdates = vm.availableUpdates.collectAsStateWithLifecycle().value
         val currentVersionInfo = vm.currentVersionInfo.collectAsStateWithLifecycle().value
@@ -187,9 +194,12 @@ class MainActivity : AppCompatActivity() {
         fun getUniqueNavKey() = System.nanoTime().toString()
 
         InsetsObserver()
+        val appContent: @Composable () -> Unit = {
         AppContainer {
             Box(
-                modifier = Modifier.hazeSource(hazeState)
+                modifier = Modifier.hazeSource(hazeState).then(
+                    if (LocalMiuixUiEnabled.current) Modifier.layerBackdrop(miuixBackdrop) else Modifier
+                )
             ) {
                 NavDisplay(
                     backStack = vm.navigationBackStack,
@@ -337,6 +347,16 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
             )
+        }
+        }
+        CompositionLocalProvider(LocalMiuixBackdrop provides miuixBackdrop) {
+            if (LocalMiuixUiEnabled.current) {
+                MiuixScaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0)) { padding ->
+                    Box(Modifier.fillMaxSize().padding(padding)) { appContent() }
+                }
+            } else {
+                appContent()
+            }
         }
     }
 
