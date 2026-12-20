@@ -32,10 +32,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.pftool_shared.impl.Progress
 import io.github.aliernfrog.pftool_shared.ui.component.HorizontalProgressIndicatorWithText
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -56,6 +63,38 @@ fun ProgressDialog(
         showDismissButton = true
     }
 
+    if (LocalMiuixUiEnabled.current) {
+        GlassDialog(
+            show = true,
+            onDismissRequest = {},
+            backdrop = LocalMiuixBackdrop.current,
+            title = sharedStringResource(SharedString::infoPleaseWait)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                MiuixText(
+                    text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait)
+                )
+                LinearProgressIndicator(
+                    progress = progress?.float?.takeIf { progress.finished.not() },
+                    modifier = Modifier.padding(top = 16.dp)
+                )
+                AnimatedVisibility(
+                    visible = showDismissButton,
+                    enter = slideInVertically { it } + scaleIn() + fadeIn(),
+                    exit = slideOutVertically { it } + scaleOut() + fadeOut(),
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    GlassDialogButton(
+                        onClick = ::dismissDialog,
+                        role = GlassDialogButtonRole.Destructive
+                    ) {
+                        MiuixText(sharedStringResource(SharedString::actionCancel))
+                    }
+                }
+            }
+        }
+        return
+    }
     BasicAlertDialog(
         onDismissRequest = {},
         modifier = Modifier
