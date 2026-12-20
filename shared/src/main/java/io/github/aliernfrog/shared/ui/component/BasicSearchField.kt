@@ -40,21 +40,16 @@ fun BasicSearchField(
     val focusRequester = remember { FocusRequester() }
 
     if (LocalMiuixUiEnabled.current) {
-        MiuixGlassCard(
-            modifier = modifier.clickable { focusRequester.requestFocus() }
-        ) {
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                SearchFieldContent(
-                    value = value,
-                    onValueChange = onValueChange,
-                    singleLine = singleLine,
-                    leadingIcon = leadingIcon,
-                    trailingIcon = trailingIcon,
-                    placeholder = placeholder,
-                    focusRequester = focusRequester
-                )
-            }
-        }
+        MiuixTextInput(
+            value = value,
+            onValueChange = onValueChange,
+            label = "Search",
+            singleLine = singleLine,
+            useLabelAsPlaceholder = true,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            modifier = modifier
+        )
     } else {
         CompositionLocalProvider(LocalContentColor provides contentColorFor(color)) {
             Row(
