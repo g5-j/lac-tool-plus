@@ -32,8 +32,14 @@ fun MiuixTextInput(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     singleLine: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+    maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    minLines: Int = 1,
+    useLabelAsPlaceholder: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null
 ) {
     TextField(
         value = value,
@@ -41,8 +47,14 @@ fun MiuixTextInput(
         label = label,
         modifier = modifier,
         enabled = enabled,
+        readOnly = readOnly,
         singleLine = singleLine,
-        keyboardOptions = keyboardOptions
+        maxLines = maxLines,
+        minLines = minLines,
+        useLabelAsPlaceholder = useLabelAsPlaceholder,
+        keyboardOptions = keyboardOptions,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon
     )
 }
 
