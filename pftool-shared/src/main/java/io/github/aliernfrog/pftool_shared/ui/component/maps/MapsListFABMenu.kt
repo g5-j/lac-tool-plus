@@ -69,7 +69,6 @@ import io.github.aliernfrog.shared.ui.component.MiuixGlassPopupMenu
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
-import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.ToggleFloatingActionButton
 import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
@@ -148,7 +147,7 @@ fun MapsListFABMenu(
                     text = sharedStringResource(PFToolSharedString::mapsListAddStorage),
                     onClick = {
                         val intent = Intent(Intent.ACTION_GET_CONTENT)
-                            .setType("* / *")
+                            .setType("*/*")
                             .putExtra(
                                 Intent.EXTRA_MIME_TYPES,
                                 supportedFileExtensions.map { it.mimeType }.toTypedArray()
@@ -181,7 +180,7 @@ fun MapsListFABMenu(
             FloatingActionButtonMenuItem(
                 onClick = {
                     val intent = Intent(Intent.ACTION_GET_CONTENT)
-                        .setType("* / *")
+                        .setType("*/*")
                         .putExtra(
                             Intent.EXTRA_MIME_TYPES,
                             supportedFileExtensions.map { it.mimeType }.toTypedArray()
