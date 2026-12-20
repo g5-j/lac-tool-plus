@@ -207,6 +207,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.material3.window)
     implementation(libs.miuix.ui)
+    implementation(libs.miuix.glass)
 
     implementation(libs.aboutlibraries.core)
     implementation(libs.aboutlibraries.compose.core)
