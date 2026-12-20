@@ -36,6 +36,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -53,6 +55,13 @@ import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.util.extension.removeHtml
 import com.aliernfrog.toptoast.state.TopToastState
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
@@ -81,6 +90,7 @@ fun MapRoleRow(
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
+    val hapticFeedback = LocalHapticFeedback.current
 
     val rawDifferent = role.removeHtml() != role
 
@@ -214,7 +224,40 @@ fun MapRoleRow(
         )
     }
 
-    if (editingRoleName) AlertDialog(
+    if (editingRoleName && LocalMiuixUiEnabled.current) GlassDialog(
+        show = true,
+        onDismissRequest = { editingRoleName = false },
+        backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+        title = stringResource(R.string.mapsRoles_editRoleName)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            MiuixTextInput(
+                value = editedRoleName,
+                onValueChange = { editedRoleName = it },
+                label = stringResource(R.string.mapsRoles_roleName),
+                singleLine = true
+            )
+            Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                GlassDialogButton(
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                        editingRoleName = false
+                    },
+                    modifier = Modifier.weight(1f)
+                ) { top.yukonga.miuix.kmp.basic.Text(stringResource(R.string.action_cancel)) }
+                GlassDialogButton(
+                    enabled = editedRoleName.isNotBlank(),
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                        val updatedRole = LACHelperUtil.buildRoleString(editedRoleName, roleColor)
+                        if (updatedRole != null && onRoleUpdate(role, updatedRole)) editingRoleName = false
+                    },
+                    modifier = Modifier.weight(1f),
+                    role = GlassDialogButtonRole.Primary
+                ) { top.yukonga.miuix.kmp.basic.Text(stringResource(R.string.mapsEdit_save)) }
+            }
+        }
+    } else if (editingRoleName) AlertDialog(
         onDismissRequest = { editingRoleName = false },
         title = { Text(stringResource(R.string.mapsRoles_editRoleName)) },
         text = {
@@ -241,7 +284,39 @@ fun MapRoleRow(
         }
     )
 
-    if (editingRoleColor) AlertDialog(
+    if (editingRoleColor && LocalMiuixUiEnabled.current) GlassDialog(
+        show = true,
+        onDismissRequest = { editingRoleColor = false },
+        backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+        title = stringResource(R.string.mapsRoles_editRoleColor)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            MiuixTextInput(
+                value = editedRoleColor,
+                onValueChange = { editedRoleColor = it },
+                label = stringResource(R.string.mapsRoles_roleColor),
+                singleLine = true
+            )
+            Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                GlassDialogButton(
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                        editingRoleColor = false
+                    },
+                    modifier = Modifier.weight(1f)
+                ) { top.yukonga.miuix.kmp.basic.Text(stringResource(R.string.action_cancel)) }
+                GlassDialogButton(
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                        val updatedRole = LACHelperUtil.buildRoleString(roleName, editedRoleColor)
+                        if (updatedRole != null && onRoleUpdate(role, updatedRole)) editingRoleColor = false
+                    },
+                    modifier = Modifier.weight(1f),
+                    role = GlassDialogButtonRole.Primary
+                ) { top.yukonga.miuix.kmp.basic.Text(stringResource(R.string.mapsEdit_save)) }
+            }
+        }
+    } else if (editingRoleColor) AlertDialog(
         onDismissRequest = { editingRoleColor = false },
         title = { Text(stringResource(R.string.mapsRoles_editRoleColor)) },
         text = {
