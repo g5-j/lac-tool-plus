@@ -29,6 +29,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import com.aliernfrog.laclib.util.LACLibUtil
 import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.impl.laclib.MutableMapToMerge
@@ -41,6 +43,8 @@ import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.form.ExpandableRow
 import io.github.aliernfrog.shared.ui.component.form.getExpandableRowDefaultExpandedContainerColor
 import top.yukonga.miuix.kmp.preference.CheckboxPreference
+import top.yukonga.miuix.kmp.basic.Button as MiuixButton
+import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -201,23 +205,44 @@ fun MapToMerge(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                if (!isBaseMap) OutlinedButton(
-                    onClick = onMakeBase,
-                    shapes = ButtonDefaults.shapes()
-                ) {
-                    ButtonIcon(rememberVectorPainter(Icons.Default.Home))
-                    Text(stringResource(R.string.mapsMerge_map_makeBase))
-                }
-                Button(
-                    onClick = onRemove,
-                    shapes = ButtonDefaults.shapes(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
-                ) {
-                    ButtonIcon(rememberVectorPainter(Icons.Default.Close))
-                    Text(stringResource(R.string.mapsMerge_map_remove))
+                if (useMiuix) {
+                    if (!isBaseMap) MiuixButton(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onMakeBase()
+                        }
+                    ) {
+                        MiuixIcon(Icons.Default.Home, contentDescription = null)
+                        MiuixText(stringResource(R.string.mapsMerge_map_makeBase))
+                    }
+                    MiuixButton(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onRemove()
+                        }
+                    ) {
+                        MiuixIcon(Icons.Default.Close, contentDescription = null)
+                        MiuixText(stringResource(R.string.mapsMerge_map_remove))
+                    }
+                } else {
+                    if (!isBaseMap) OutlinedButton(
+                        onClick = onMakeBase,
+                        shapes = ButtonDefaults.shapes()
+                    ) {
+                        ButtonIcon(rememberVectorPainter(Icons.Default.Home))
+                        Text(stringResource(R.string.mapsMerge_map_makeBase))
+                    }
+                    Button(
+                        onClick = onRemove,
+                        shapes = ButtonDefaults.shapes(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        )
+                    ) {
+                        ButtonIcon(rememberVectorPainter(Icons.Default.Close))
+                        Text(stringResource(R.string.mapsMerge_map_remove))
+                    }
                 }
             }
         }
