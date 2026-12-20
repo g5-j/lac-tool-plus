@@ -60,6 +60,8 @@ import io.github.aliernfrog.shared.impl.CreditData
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.HorizontalSegmentor
 import io.github.aliernfrog.shared.ui.component.ScrollableRow
+import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
@@ -232,10 +234,10 @@ fun AboutPage(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
                             ) {
                                 supportLinks.forEach { social ->
-                                    OutlinedButton(
+                                    OutlinedSizedButton(
                                         onClick = { uriHandler.openUri(social.url) },
-                                        shapes = ButtonDefaults.shapes()
-                                    ) {
+                                        size = 40.dp
+                                    ) { _, _, _ ->
                                         ButtonIcon(social.getIconPainter())
                                         Text(social.label.resolveString())
                                     }
@@ -253,7 +255,7 @@ fun AboutPage(
                                 style = MaterialTheme.typography.labelSmall
                             )
 
-                            OutlinedButton(
+                            OutlinedSizedButton(
                                 onClick = {
                                     scope.launch {
                                         clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(
@@ -266,8 +268,8 @@ fun AboutPage(
                                         )
                                     }
                                 },
-                                shapes = ButtonDefaults.shapes()
-                            ) {
+                                size = 40.dp
+                            ) { _, _, _ ->
                                 ButtonIcon(rememberVectorPainter(Icons.Rounded.CopyAll))
                                 Text(sharedStringResource(SharedString::settingsAboutIssuesCopyDebugInfo))
                             }
@@ -349,22 +351,18 @@ private fun ChangelogButton(
     onClick: () -> Unit
 ) {
     AnimatedContent(updateAvailable) {
-        if (it) ElevatedButton(
-            shapes = ButtonDefaults.shapes(),
+        if (it) SizedButton(
+            size = 48.dp,
             onClick = onClick
-        ) {
-            ButtonIcon(
-                rememberVectorPainter(Icons.Default.Update)
-            )
+        ) { _, _, _ ->
+            ButtonIcon(rememberVectorPainter(Icons.Default.Update))
             Text(sharedStringResource(SharedString::settingsAboutUpdate))
         }
-        else FilledTonalButton(
-            shapes = ButtonDefaults.shapes(),
+        else OutlinedSizedButton(
+            size = 48.dp,
             onClick = onClick
-        ) {
-            ButtonIcon(
-                rememberVectorPainter(Icons.Default.Description)
-            )
+        ) { _, _, _ ->
+            ButtonIcon(rememberVectorPainter(Icons.Default.Description))
             Text(sharedStringResource(SharedString::settingsAboutChangelog))
         }
     }
