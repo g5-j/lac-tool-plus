@@ -69,6 +69,8 @@ import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.ContainedTextWithIcon
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.PlainTextTooltipContainer
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
 import io.github.aliernfrog.shared.ui.component.util.LazyListScrollAccessibilityListener
@@ -145,10 +147,10 @@ fun UpdatesScreen(
                         description = sharedStringResource(SharedString::updatesNoChangelog),
                         icon = rememberVectorPainter(Icons.AutoMirrored.Filled.Notes),
                         button = {
-                            Button(
+                            SizedButton(
                                 onClick = onCheckUpdatesRequest,
-                                shapes = ButtonDefaults.shapes()
-                            ) {
+                                size = 48.dp
+                            ) { _, _, _ ->
                                 ButtonIcon(rememberVectorPainter(Icons.Default.Refresh))
                                 Text(sharedStringResource(SharedString::updatesCheckUpdates))
                             }
@@ -219,12 +221,12 @@ fun UpdatesScreen(
                         PlainTextTooltipContainer(
                             tooltipText = sharedStringResource(SharedString::actionOpenInBrowser)
                         ) {
-                            OutlinedButton(
+                            OutlinedSizedButton(
                                 onClick = {
                                     uriHandler.openUri(latestReleaseInfo.htmlUrl)
                                 },
-                                shapes = ButtonDefaults.shapes()
-                            ) {
+                                size = 48.dp
+                            ) { _, _, _ ->
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                                     contentDescription = null,
@@ -245,17 +247,17 @@ fun UpdatesScreen(
                         AnimatedContent(
                             targetState = updateAvailable
                         ) { showUpdate ->
-                            if (showUpdate) Button(
+                            if (showUpdate) SizedButton(
                                 onClick = { uriHandler.openUri(latestReleaseInfo.downloadUrl) },
-                                shapes = ButtonDefaults.shapes()
-                            ) {
+                                size = 48.dp
+                            ) { _, _, _ ->
                                 ButtonIcon(rememberVectorPainter(Icons.Default.Update))
                                 Text(sharedStringResource(SharedString::updatesUpdate))
                             }
-                            else FilledTonalButton(
+                            else OutlinedSizedButton(
                                 onClick = onCheckUpdatesRequest,
-                                shapes = ButtonDefaults.shapes()
-                            ) {
+                                size = 48.dp
+                            ) { _, _, _ ->
                                 ButtonIcon(rememberVectorPainter(Icons.Default.Refresh))
                                 Text(sharedStringResource(SharedString::updatesCheckUpdates))
                             }
