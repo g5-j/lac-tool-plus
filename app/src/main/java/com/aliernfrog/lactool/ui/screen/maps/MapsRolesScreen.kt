@@ -39,12 +39,14 @@ import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppTopBar
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.FloatingActionButton
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.buildBottomSheetEnabledValues
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
 import io.github.aliernfrog.shared.ui.component.verticalSegmentedShape
 import io.github.aliernfrog.shared.ui.dialog.DeleteConfirmationDialog
 import io.github.aliernfrog.shared.ui.theme.AppFABPadding
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,10 +108,21 @@ fun MapsRolesScreen(
                     targetState = roles.isNotEmpty(),
                     modifier = Modifier.animateContentSize()
                 ) { hasRoles ->
-                    if (hasRoles) Text(
-                        text = stringResource(R.string.mapsRoles_showingCount).replace("{COUNT}", roles.size.toString()),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) else ErrorWithIcon(
+                    if (hasRoles) {
+                        val countLabel = stringResource(R.string.mapsRoles_showingCount)
+                            .replace("{COUNT}", roles.size.toString())
+                        if (LocalMiuixUiEnabled.current) {
+                            MiuixText(
+                                text = countLabel,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            )
+                        } else {
+                            Text(
+                                text = countLabel,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            )
+                        }
+                    } else ErrorWithIcon(
                         description = stringResource(R.string.mapsRoles_noRoles),
                         icon = rememberVectorPainter(Icons.Rounded.Style),
                         modifier = Modifier.fillMaxWidth()
