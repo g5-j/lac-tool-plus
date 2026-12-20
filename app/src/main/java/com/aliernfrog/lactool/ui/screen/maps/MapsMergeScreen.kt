@@ -185,11 +185,11 @@ private fun MergeScreen(
                     }
 
                     Crossfade(vm.mapMerger.mapsToMerge.isNotEmpty()) { enabled ->
-                        TextButton(
+                        OutlinedSizedButton(
                             onClick = { vm.mapMerger.clearMaps() },
-                            shapes = ButtonDefaults.shapes(),
+                            size = 40.dp,
                             enabled = enabled
-                        ) {
+                        ) { _, _, _ ->
                             ButtonContent(
                                 icon = Icons.Default.ClearAll,
                                 label = stringResource(R.string.mapsMerge_clearMaps)
@@ -199,10 +199,10 @@ private fun MergeScreen(
 
                     Spacer(Modifier.width(4.dp))
 
-                    FilledTonalButton(
+                    SizedButton(
                         onClick = { vm.mapListShown = true },
-                        shapes = ButtonDefaults.shapes()
-                    ) {
+                        size = 40.dp
+                    ) { _, _, _ ->
                         ButtonContent(
                             icon = Icons.Default.Add,
                             label = stringResource(R.string.mapsMerge_addMap),
@@ -213,11 +213,11 @@ private fun MergeScreen(
                     Spacer(Modifier.width(4.dp))
 
                     Crossfade(vm.hasEnoughMaps) { enabled ->
-                        TextButton(
+                        OutlinedSizedButton(
                             onClick = { vm.mergeMapDialogShown = true },
-                            shapes = ButtonDefaults.shapes(),
+                            size = 40.dp,
                             enabled = enabled
-                        ) {
+                        ) { _, _, _ ->
                             ButtonContent(
                                 icon = Icons.Default.Save,
                                 label = stringResource(R.string.mapsMerge_merge)
