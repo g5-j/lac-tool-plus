@@ -42,6 +42,8 @@ import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.ui.component.maps.MapRoleRow
 import io.github.aliernfrog.shared.ui.component.AppModalBottomSheet
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.form.DividerRow
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
 import kotlinx.coroutines.launch
@@ -74,42 +76,53 @@ fun AddRoleSheet(
         )
         DividerRow(Modifier.padding(12.dp))
 
-        OutlinedTextField(
-            value = roleName,
-            onValueChange = { roleName = it },
-            label = {
-                Text(stringResource(R.string.mapsRoles_roleName))
-            },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Rounded.TextFields,
-                    contentDescription = null
-                )
-            },
-            singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .focusRequester(focusRequester)
-        )
-
-        OutlinedTextField(
-            value = roleColor,
-            onValueChange = { roleColor = it },
-            label = {
-                Text(stringResource(R.string.mapsRoles_roleColor))
-            },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Rounded.Palette,
-                    contentDescription = null
-                )
-            },
-            singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 4.dp)
-        )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixTextInput(
+                value = roleName,
+                onValueChange = { roleName = it },
+                label = stringResource(R.string.mapsRoles_roleName),
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+                    .focusRequester(focusRequester)
+            )
+            MiuixTextInput(
+                value = roleColor,
+                onValueChange = { roleColor = it },
+                label = stringResource(R.string.mapsRoles_roleColor),
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+            )
+        } else {
+            OutlinedTextField(
+                value = roleName,
+                onValueChange = { roleName = it },
+                label = { Text(stringResource(R.string.mapsRoles_roleName)) },
+                leadingIcon = {
+                    Icon(imageVector = Icons.Rounded.TextFields, contentDescription = null)
+                },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+                    .focusRequester(focusRequester)
+            )
+            OutlinedTextField(
+                value = roleColor,
+                onValueChange = { roleColor = it },
+                label = { Text(stringResource(R.string.mapsRoles_roleColor)) },
+                leadingIcon = {
+                    Icon(imageVector = Icons.Rounded.Palette, contentDescription = null)
+                },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+            )
+        }
 
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
