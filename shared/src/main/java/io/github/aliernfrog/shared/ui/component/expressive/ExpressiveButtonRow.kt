@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import io.github.aliernfrog.shared.util.extension.clickableWithColor
 
 @Composable
@@ -41,6 +42,14 @@ fun ExpressiveButtonRow(
     onClick: (() -> Unit)?
 ) {
     if (LocalMiuixUiEnabled.current) {
+        if (onClick != null && trailingComponent == null && enabled) {
+            ArrowPreference(
+                title = title,
+                summary = description,
+                onClick = onClick
+            )
+            return
+        }
         val haptic = LocalHapticFeedback.current
         MiuixCard(modifier = modifier.fillMaxWidth()) {
             Row(
