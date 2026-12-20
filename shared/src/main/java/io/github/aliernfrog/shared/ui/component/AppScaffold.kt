@@ -23,6 +23,7 @@ import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSiz
 import androidx.compose.material3.windowsizeclass.WindowHeightSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
@@ -42,10 +43,12 @@ import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.toggledHazeBlur
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.ScrollBehavior as MiuixScrollBehaviorBase
 import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 
 val LocalMiuixUiEnabled = staticCompositionLocalOf { false }
+private val LocalMiuixScrollBehavior = staticCompositionLocalOf<MiuixScrollBehaviorBase?> { null }
 
 @Composable
 fun AppScaffold(
@@ -56,17 +59,25 @@ fun AppScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable () -> Unit
 ) {
-    Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = { topBar(scrollBehavior) },
-        floatingActionButton = floatingActionButton,
-        contentWindowInsets = WindowInsets(0,0,0,0),
-        content = {
-            Box(modifier = Modifier.padding(it)) {
-                content()
+    val miuixScrollBehavior = if (LocalMiuixUiEnabled.current) {
+        remember { MiuixScrollBehavior() }
+    } else null
+    val scaffoldModifier = modifier
+        .nestedScroll(scrollBehavior.nestedScrollConnection)
+        .then(miuixScrollBehavior?.let { Modifier.nestedScroll(it.nestedScrollConnection) } ?: Modifier)
+    CompositionLocalProvider(LocalMiuixScrollBehavior provides miuixScrollBehavior) {
+        Scaffold(
+            modifier = scaffoldModifier,
+            topBar = { topBar(scrollBehavior) },
+            floatingActionButton = floatingActionButton,
+            contentWindowInsets = WindowInsets(0,0,0,0),
+            content = {
+                Box(modifier = Modifier.padding(it)) {
+                    content()
+                }
             }
-        }
-    )
+        )
+    }
 }
 
 @Composable
@@ -78,15 +89,23 @@ fun AppScaffoldNoContentPadding(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
-    Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = { topBar(scrollBehavior) },
-        floatingActionButton = floatingActionButton,
-        contentWindowInsets = WindowInsets(0,0,0,0),
-        content = {
-            content(it)
-        }
-    )
+    val miuixScrollBehavior = if (LocalMiuixUiEnabled.current) {
+        remember { MiuixScrollBehavior() }
+    } else null
+    val scaffoldModifier = modifier
+        .nestedScroll(scrollBehavior.nestedScrollConnection)
+        .then(miuixScrollBehavior?.let { Modifier.nestedScroll(it.nestedScrollConnection) } ?: Modifier)
+    CompositionLocalProvider(LocalMiuixScrollBehavior provides miuixScrollBehavior) {
+        Scaffold(
+            modifier = scaffoldModifier,
+            topBar = { topBar(scrollBehavior) },
+            floatingActionButton = floatingActionButton,
+            contentWindowInsets = WindowInsets(0,0,0,0),
+            content = {
+                content(it)
+            }
+        )
+    }
 }
 
 @Composable
@@ -247,7 +266,7 @@ private fun MiuixAppTopBar(
     onNavigationClick: (() -> Unit)?,
     actions: @Composable RowScope.() -> Unit
 ) {
-    val scrollBehavior = MiuixScrollBehavior()
+    val scrollBehavior = LocalMiuixScrollBehavior.current ?: MiuixScrollBehavior()
     GlassTopAppBar(
         title = title,
         modifier = modifier,
