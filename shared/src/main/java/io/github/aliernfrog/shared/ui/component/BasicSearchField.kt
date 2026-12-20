@@ -26,9 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 
-import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
-import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
-
 @Composable
 fun BasicSearchField(
     value: String,
@@ -42,41 +39,20 @@ fun BasicSearchField(
 ) {
     val focusRequester = remember { FocusRequester() }
 
-        if (LocalMiuixUiEnabled.current) {
-        MiuixGlassCard(modifier = modifier.clickable { focusRequester.requestFocus() }) {
+    if (LocalMiuixUiEnabled.current) {
+        MiuixGlassCard(
+            modifier = modifier.clickable { focusRequester.requestFocus() }
+        ) {
             CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
-                ) {
-                    Spacer(Modifier.width(16.dp))
-                    leadingIcon?.let {
-                        it()
-                        Spacer(Modifier.width(12.dp))
-                    }
-                    Box(
-                        contentAlignment = Alignment.CenterStart,
-                        modifier = Modifier.fillMaxWidth().weight(1f)
-                    ) {
-                        placeholder?.let {
-                            if (value.isEmpty()) CompositionLocalProvider(
-                                LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
-                            ) { it() }
-                        }
-                        BasicTextField(
-                            value = value,
-                            onValueChange = onValueChange,
-                            textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
-                            singleLine = singleLine,
-                            cursorBrush = SolidColor(LocalContentColor.current),
-                            modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
-                        )
-                    }
-                    trailingIcon?.let {
-                        it()
-                        Spacer(Modifier.width(4.dp))
-                    }
-                }
+                SearchFieldContent(
+                    value = value,
+                    onValueChange = onValueChange,
+                    singleLine = singleLine,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    placeholder = placeholder,
+                    focusRequester = focusRequester
+                )
             }
         }
     } else {
@@ -89,70 +65,60 @@ fun BasicSearchField(
                     .heightIn(min = 56.dp)
                     .clickable { focusRequester.requestFocus() }
             ) {
-                Spacer(Modifier.width(16.dp))
-                leadingIcon?.let {
-                    it()
-                    Spacer(Modifier.width(12.dp))
-                }
-                Box(
-                    contentAlignment = Alignment.CenterStart,
-                    modifier = Modifier.fillMaxWidth().weight(1f)
-                ) {
-                    placeholder?.let {
-                        if (value.isEmpty()) CompositionLocalProvider(
-                            LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
-                        ) { it() }
-                    }
-                    BasicTextField(
-                        value = value,
-                        onValueChange = onValueChange,
-                        textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
-                        singleLine = singleLine,
-                        cursorBrush = SolidColor(LocalContentColor.current),
-                        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
-                    )
-                }
-                trailingIcon?.let {
-                    it()
-                    Spacer(Modifier.width(4.dp))
-                }
+                SearchFieldContent(
+                    value = value,
+                    onValueChange = onValueChange,
+                    singleLine = singleLine,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    placeholder = placeholder,
+                    focusRequester = focusRequester
+                )
             }
         }
     }
-            Spacer(Modifier.width(16.dp))
+}
 
-            leadingIcon?.let {
-                it()
-                Spacer(Modifier.width(12.dp))
+@Composable
+private fun SearchFieldContent(
+    value: String,
+    onValueChange: (String) -> Unit,
+    singleLine: Boolean,
+    leadingIcon: (@Composable () -> Unit)?,
+    trailingIcon: (@Composable () -> Unit)?,
+    placeholder: (@Composable () -> Unit)?,
+    focusRequester: FocusRequester
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+    ) {
+        Spacer(Modifier.width(16.dp))
+        leadingIcon?.let {
+            it()
+            Spacer(Modifier.width(12.dp))
+        }
+        Box(
+            contentAlignment = Alignment.CenterStart,
+            modifier = Modifier.fillMaxWidth().weight(1f)
+        ) {
+            placeholder?.let {
+                if (value.isEmpty()) CompositionLocalProvider(
+                    LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
+                ) { it() }
             }
-
-            Box(
-                contentAlignment = Alignment.CenterStart,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                placeholder?.let {
-                    if (value.isEmpty()) CompositionLocalProvider(
-                        LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
-                    ) {
-                        it()
-                    }
-                }
-
-                BasicTextField(
-                    value = value,
-                    onValueChange = onValueChange,
-                    textStyle = LocalTextStyle.current.copy(
-                        color = LocalContentColor.current
-                    ),
-                    singleLine = singleLine,
-                    cursorBrush = SolidColor(LocalContentColor.current),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester)
-                )
-            }
-
-
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
+                singleLine = singleLine,
+                cursorBrush = SolidColor(LocalContentColor.current),
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
+            )
+        }
+        trailingIcon?.let {
+            it()
+            Spacer(Modifier.width(4.dp))
+        }
+    }
 }
