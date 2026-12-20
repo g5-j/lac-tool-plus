@@ -90,6 +90,16 @@ class MapEditorState(
         _mapRoles = editor.mapRoles?.toList()
     }
 
+    fun updateRole(oldRole: String, newRole: String): Boolean {
+        val roles = editor.mapRoles ?: return false
+        val index = roles.indexOf(oldRole)
+        if (index == -1) return false
+        val updatedRoles = roles.toMutableList()
+        updatedRoles[index] = newRole
+        mapRoles = updatedRoles
+        return true
+    }
+
     fun deleteRole(role: String) {
         editor.deleteRole(role)
         _mapRoles = editor.mapRoles?.toList()
