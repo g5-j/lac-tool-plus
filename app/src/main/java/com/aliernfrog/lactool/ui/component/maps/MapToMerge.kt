@@ -88,6 +88,10 @@ fun MapToMerge(
                             },
                             label = stringResource(R.string.mapsMerge_map_position),
                             singleLine = true,
+                            keyboardOptions = KeyboardOptions.Default.copy(
+                                keyboardType = KeyboardType.Decimal,
+                                autoCorrectEnabled = false
+                            ),
                             modifier = Modifier.fillMaxWidth()
                         )
                         MiuixText(
