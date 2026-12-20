@@ -75,7 +75,7 @@ fun ProgressDialog(
                     text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait)
                 )
                 LinearProgressIndicator(
-                    progress = progress?.float?.takeIf { progress.finished.not() },
+                    progress = progress?.takeIf { !it.finished }?.float,
                     modifier = Modifier.padding(top = 16.dp)
                 )
                 AnimatedVisibility(
