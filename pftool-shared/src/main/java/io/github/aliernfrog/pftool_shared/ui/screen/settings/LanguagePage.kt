@@ -59,6 +59,10 @@ import io.github.aliernfrog.pftool_shared.util.getSharedString
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.MiuixCircularProgressIndicator
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
@@ -68,6 +72,8 @@ import io.github.aliernfrog.shared.ui.component.verticalSegmentedShape
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
 import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun LanguagePage(
@@ -97,41 +103,64 @@ fun LanguagePage(
             onSetLanguageRequest(language)
         }
     ) {
-        ExpressiveButtonRow(
-            title = title,
-            description = description,
-            icon = {
-                val density = LocalDensity.current
-                var iconWidth by remember { mutableStateOf(0.dp) }
-                Box {
-                    ExpressiveRowIcon(
-                        painter = painter,
-                        modifier = Modifier.onSizeChanged {
-                            iconWidth = with(density) {
-                                it.width.toDp()
-                            }
+        if (LocalMiuixUiEnabled.current) {
+            MiuixGlassCard(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .combinedClickable(onClick = onClick, onLongClick = onClick)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box {
+                        ExpressiveRowIcon(painter = painter)
+                        language?.let {
+                            TranslationProgressIndicator(
+                                progress = it.translationProgress,
+                                isBase = baseLanguage.languageCode == language.languageCode,
+                                modifier = Modifier.clip(CircleShape).size(40.dp)
+                            )
                         }
-                    )
-                    language?.let {
-                        TranslationProgressIndicator(
-                            progress = it.translationProgress,
-                            isBase = baseLanguage.languageCode == language.languageCode,
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .size(iconWidth)
-                        )
                     }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        MiuixText(text = title)
+                        MiuixText(text = description)
+                    }
+                    MiuixRadioButton(selected = selected, onClick = onClick)
                 }
-            },
-            trailingComponent = {
-                RadioButton(
-                    selected = selected,
-                    onClick = onClick
-                )
-            },
-            onClick = onClick,
-            modifier = modifier
-        )
+            }
+        } else {
+            ExpressiveButtonRow(
+                title = title,
+                description = description,
+                icon = {
+                    val density = LocalDensity.current
+                    var iconWidth by remember { mutableStateOf(0.dp) }
+                    Box {
+                        ExpressiveRowIcon(
+                            painter = painter,
+                            modifier = Modifier.onSizeChanged {
+                                iconWidth = with(density) { it.width.toDp() }
+                            }
+                        )
+                        language?.let {
+                            TranslationProgressIndicator(
+                                progress = it.translationProgress,
+                                isBase = baseLanguage.languageCode == language.languageCode,
+                                modifier = Modifier.clip(CircleShape).size(iconWidth)
+                            )
+                        }
+                    }
+                },
+                trailingComponent = {
+                    RadioButton(selected = selected, onClick = onClick)
+                },
+                onClick = onClick,
+                modifier = modifier
+            )
+        }
     }
 
     AppScaffoldNoContentPadding(
@@ -230,27 +259,30 @@ private fun TranslationProgressIndicator(
         },
         state = state
     ) {
-        CircularWavyProgressIndicator(
-            progress = { progress },
-            stroke = WavyProgressIndicatorDefaults.circularIndicatorStroke.copy(
-                width = with(density) {
-                    2.dp.toPx()
-                }
-            ),
-            amplitude = {
-                if (state.isVisible) 0.8f else 0f
-            },
-            waveSpeed = 5.dp,
-            modifier = modifier
-                .combinedClickable(
-                    onLongClick = {
-                        scope.launch { state.show() }
-                    },
-                    onClick = {
-                        scope.launch { state.show() }
-                    }
+        if (LocalMiuixUiEnabled.current) {
+            MiuixCircularProgressIndicator(
+                progress = progress,
+                modifier = modifier.combinedClickable(
+                    onLongClick = { scope.launch { state.show() } },
+                    onClick = { scope.launch { state.show() } }
+                ),
+                size = 40.dp,
+                strokeWidth = 2.dp
+            )
+        } else {
+            CircularWavyProgressIndicator(
+                progress = { progress },
+                stroke = WavyProgressIndicatorDefaults.circularIndicatorStroke.copy(
+                    width = with(density) { 2.dp.toPx() }
+                ),
+                amplitude = { if (state.isVisible) 0.8f else 0f },
+                waveSpeed = 5.dp,
+                modifier = modifier.combinedClickable(
+                    onLongClick = { scope.launch { state.show() } },
+                    onClick = { scope.launch { state.show() } }
                 )
-        )
+            )
+        }
     }
 }
 
@@ -260,44 +292,55 @@ fun TranslationHelp(
     crowdinURL: String
 ) {
     val uriHandler = LocalUriHandler.current
-    Card(
-        shape = AppComponentShape,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(
-                horizontal = 12.dp,
-                vertical = 8.dp
-            ),
-        onClick = { uriHandler.openUri(crowdinURL) }
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+    if (LocalMiuixUiEnabled.current) {
+        MiuixCard(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
+                .combinedClickable(onClick = { uriHandler.openUri(crowdinURL) }, onLongClick = { uriHandler.openUri(crowdinURL) })
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = rememberVectorPainter(Icons.Default.Handshake),
-                    contentDescription = null,
-                    modifier = Modifier.padding(end = 8.dp)
-                )
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painter = rememberVectorPainter(Icons.Default.Handshake), contentDescription = null)
+                    MiuixText(
+                        text = sharedStringResource(
+                            if (isDeviceLanguageAvailable) PFToolSharedString::settingsLanguageHelp
+                            else PFToolSharedString::settingsLanguageHelpDeviceNotAvailable
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
+                }
+                MiuixText(text = sharedStringResource(PFToolSharedString::settingsLanguageHelpDescription))
+            }
+        }
+    } else {
+        Card(
+            shape = AppComponentShape,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            onClick = { uriHandler.openUri(crowdinURL) }
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        painter = rememberVectorPainter(Icons.Default.Handshake),
+                        contentDescription = null,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+                    Text(
+                        text = sharedStringResource(
+                            if (isDeviceLanguageAvailable) PFToolSharedString::settingsLanguageHelp
+                            else PFToolSharedString::settingsLanguageHelpDeviceNotAvailable
+                        ),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
                 Text(
-                    text = sharedStringResource(
-                        if (isDeviceLanguageAvailable) PFToolSharedString::settingsLanguageHelp
-                        else PFToolSharedString::settingsLanguageHelpDeviceNotAvailable
-                    ),
-                    style = MaterialTheme.typography.titleMedium
+                    text = sharedStringResource(PFToolSharedString::settingsLanguageHelpDescription),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
-            Text(
-                text = sharedStringResource(PFToolSharedString::settingsLanguageHelpDescription),
-                style = MaterialTheme.typography.bodyMedium
-            )
         }
     }
 }
