@@ -28,10 +28,13 @@ import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.data.maps.MapMaterialData
 import com.aliernfrog.lactool.ui.viewmodel.MapsEditViewModel
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.ui.dialog.DeleteConfirmationDialog
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun MapMaterialSheetContent(
@@ -47,18 +50,28 @@ fun MapMaterialSheetContent(
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     Column {
-        ElevatedCard(
-            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
-        ) {
-            Text(
-                text = material.url,
-                style = MaterialTheme.typography.bodySmall,
-                fontFamily = FontFamily.Monospace,
-                maxLines = 4,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-            )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixCard(
+                modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
+            ) {
+                MiuixText(
+                    text = material.url,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
+        } else {
+            ElevatedCard(
+                modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
+            ) {
+                Text(
+                    text = material.url,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = FontFamily.Monospace,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
         }
 
         VerticalSegmentor(
