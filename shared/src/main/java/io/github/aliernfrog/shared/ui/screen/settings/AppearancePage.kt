@@ -396,13 +396,13 @@ private fun MiuixAppearanceContent(
                 ),
                 enabled = supportsMaterialYou,
                 checked = materialYouPref.value,
-                onCheckedChange = { materialYouPref.value = it }
+                onCheckedChange = { performSelectionHaptic(); materialYouPref.value = it }
             )
             CheckboxPreference(
                 title = sharedStringResource(SharedString::settingsAppearanceColorsPitchBlack),
                 summary = sharedStringResource(SharedString::settingsAppearanceColorsPitchBlackDescription),
                 checked = pitchBlackPref.value,
-                onCheckedChange = { pitchBlackPref.value = it }
+                onCheckedChange = { performSelectionHaptic(); pitchBlackPref.value = it }
             )
         }
         MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
@@ -414,7 +414,7 @@ private fun MiuixAppearanceContent(
                 title = sharedStringResource(SharedString::settingsAppearanceEffectsBlur),
                 summary = sharedStringResource(SharedString::settingsAppearanceEffectsBlurDescription),
                 checked = blurPref.value,
-                onCheckedChange = { blurPref.value = it }
+                onCheckedChange = { performSelectionHaptic(); blurPref.value = it }
             )
             bottomGradientPref?.let { pref ->
                 CheckboxPreference(
@@ -427,7 +427,7 @@ private fun MiuixAppearanceContent(
                         "Bottom gradient under the floating toolbar"
                     ),
                     checked = pref.value,
-                    onCheckedChange = { pref.value = it }
+                    onCheckedChange = { performSelectionHaptic(); pref.value = it }
                 )
             }
         }
