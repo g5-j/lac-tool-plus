@@ -54,6 +54,10 @@ import io.github.aliernfrog.shared.ui.component.AppModalBottomSheet
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.form.DividerRow
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
@@ -61,6 +65,7 @@ import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.extension.horizontalFadingEdge
 import io.github.aliernfrog.shared.util.sharedStringResource
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,24 +116,42 @@ fun LibsPage(
                         lib.licenses.joinToString(", ") { it.name }
                     }
 
-                    if (index != 0) DividerRow()
-                    ListItem(
-                        overlineContent = { Text(lib.name) },
-                        supportingContent = {
-                            SuggestionChip(
-                                onClick = onClick,
-                                label = { Text(licenses) },
-                                icon = {
-                                    Icon(
-                                        imageVector = Icons.Default.Balance,
-                                        contentDescription = sharedStringResource(SharedString::settingsAboutLibsLicense)
-                                    )
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixCard(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+                                .clickable(onClick = onClick)
+                        ) {
+                            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                                MiuixText(text = lib.name)
+                                lib.description?.let {
+                                    MiuixText(text = it, modifier = Modifier.padding(top = 4.dp))
                                 }
-                            )
-                        },
-                        modifier = Modifier.clickable(onClick = onClick)
-                    ) {
-                        lib.description?.let { Text(it) }
+                                MiuixText(
+                                    text = "${Icons.Default.Balance.let { "" }}$licenses",
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
+                        }
+                    } else {
+                        if (index != 0) DividerRow()
+                        ListItem(
+                            overlineContent = { Text(lib.name) },
+                            supportingContent = {
+                                SuggestionChip(
+                                    onClick = onClick,
+                                    label = { Text(licenses) },
+                                    icon = {
+                                        Icon(
+                                            imageVector = Icons.Default.Balance,
+                                            contentDescription = sharedStringResource(SharedString::settingsAboutLibsLicense)
+                                        )
+                                    }
+                                )
+                            },
+                            modifier = Modifier.clickable(onClick = onClick)
+                        ) {
+                            lib.description?.let { Text(it) }
+                        }
                     }
                 }
             }
@@ -144,23 +167,33 @@ fun LibsPage(
     AppModalBottomSheet(sheetState = librarySheetState) {
         selectedLibrary?.let { lib ->
             Column(Modifier.fillMaxWidth()) {
-                Text(
-                    text = lib.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(horizontal = 16.dp)
-                )
-                lib.description?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .padding(horizontal = 16.dp)
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixText(
+                        text = lib.name,
+                        modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp)
                     )
+                } else {
+                    Text(
+                        text = lib.name,
+                        style = MaterialTheme.typography.titleLarge,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp)
+                    )
+                }
+                lib.description?.let {
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixText(
+                            text = it,
+                            modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp)
+                        )
+                    } else {
+                        Text(
+                            text = it,
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp)
+                        )
+                    }
                 }
 
                 val buttonsScrollState = rememberScrollState()
@@ -172,33 +205,53 @@ fun LibsPage(
                         .horizontalScroll(buttonsScrollState)
                         .padding(horizontal = 16.dp)
                 ) {
-                    lib.website?.let {
-                        if (it.contains("://")) Button(
-                            shapes = ButtonDefaults.shapes(),
-                            onClick = { uriHandler.openUri(it) }
-                        ) {
-                            ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
-                            Text(sharedStringResource(SharedString::settingsAboutLibsWebsite))
+                    lib.website?.let { url ->
+                        if (url.contains("://")) {
+                            if (LocalMiuixUiEnabled.current) SizedButton(
+                                onClick = { uriHandler.openUri(url) },
+                                size = ButtonDefaults.MediumContainerHeight
+                            ) { textStyle, _, _ ->
+                                ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
+                                MiuixText(text = sharedStringResource(SharedString::settingsAboutLibsWebsite))
+                            } else Button(
+                                shapes = ButtonDefaults.shapes(),
+                                onClick = { uriHandler.openUri(url) }
+                            ) {
+                                ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
+                                Text(sharedStringResource(SharedString::settingsAboutLibsWebsite))
+                            }
                         }
                     }
-                    lib.organization?.url?.let {
-                        if (it.contains("://")) FilledTonalButton(
-                            shapes = ButtonDefaults.shapes(),
-                            onClick = {
-                                uriHandler.openUri(it)
+                    lib.organization?.url?.let { url ->
+                        if (url.contains("://")) {
+                            if (LocalMiuixUiEnabled.current) SizedButton(
+                                onClick = { uriHandler.openUri(url) },
+                                size = ButtonDefaults.MediumContainerHeight
+                            ) { _, _, _ ->
+                                ButtonIcon(rememberVectorPainter(Icons.Default.CorporateFare))
+                                MiuixText(text = sharedStringResource(SharedString::settingsAboutLibsOrganization))
+                            } else FilledTonalButton(
+                                shapes = ButtonDefaults.shapes(),
+                                onClick = { uriHandler.openUri(url) }
+                            ) {
+                                ButtonIcon(rememberVectorPainter(Icons.Default.CorporateFare))
+                                Text(sharedStringResource(SharedString::settingsAboutLibsOrganization))
                             }
-                        ) {
-                            ButtonIcon(rememberVectorPainter(Icons.Default.CorporateFare))
-                            Text(sharedStringResource(SharedString::settingsAboutLibsOrganization))
                         }
                     }
                     lib.developers.forEach { dev ->
-                        OutlinedButton(
+                        if (LocalMiuixUiEnabled.current) OutlinedSizedButton(
+                            onClick = {
+                                dev.organisationUrl?.let { if (it.contains("://")) uriHandler.openUri(it) }
+                            },
+                            size = ButtonDefaults.MediumContainerHeight
+                        ) { _, _, _ ->
+                            ButtonIcon(rememberVectorPainter(Icons.Default.Engineering))
+                            MiuixText(text = dev.name ?: "Developer")
+                        } else OutlinedButton(
                             shapes = ButtonDefaults.shapes(),
                             onClick = {
-                                dev.organisationUrl?.let {
-                                    if (it.contains("://")) uriHandler.openUri(it)
-                                }
+                                dev.organisationUrl?.let { if (it.contains("://")) uriHandler.openUri(it) }
                             }
                         ) {
                             ButtonIcon(rememberVectorPainter(Icons.Default.Engineering))
@@ -212,12 +265,21 @@ fun LibsPage(
                 ExpressiveSection(
                     title = license.name
                 ) {
-                    Text(
-                        text = license.licenseContent ?: "",
-                        fontFamily = FontFamily.Monospace,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                            MiuixText(
+                                text = license.licenseContent ?: "",
+                                modifier = Modifier.fillMaxWidth().padding(12.dp)
+                            )
+                        }
+                    } else {
+                        Text(
+                            text = license.licenseContent ?: "",
+                            fontFamily = FontFamily.Monospace,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                    }
                 }
             }
         }
