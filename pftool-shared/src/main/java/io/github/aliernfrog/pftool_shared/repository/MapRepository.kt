@@ -55,19 +55,32 @@ class MapRepository(
             state.value = emptyList()
             return
         }
+
         val previousByPath = state.value.associateBy { it.path }
-        val refreshed = directory.listFiles().asSequence()
-            .filter { finder.isMapFile(it) }
-            .map { file ->
-                val previous = previousByPath[file.path]
-                if (previous != null && previous.size == file.size &&
-                    previous.lastModified == file.lastModified) previous
-                else getFileAsMapFile(file, context)
-            }.toList()
+        val refreshed = mutableListOf<IMapFile>()
+
+        for (file in directory.listFiles()) {
+            if (!finder.isMapFile(file)) continue
+
+            val previous = previousByPath[file.path]
+            val mapFile = if (
+                previous != null &&
+                previous.size == file.size &&
+                previous.lastModified == file.lastModified
+            ) {
+                previous
+            } else {
+                getFileAsMapFile(file, context)
+            }
+            refreshed.add(mapFile)
+        }
+
         state.value = refreshed
     }
 
-    fun setSharedMaps(maps: List<IMapFile>) { _sharedMaps.value = maps }
+    fun setSharedMaps(maps: List<IMapFile>) {
+        _sharedMaps.value = maps
+    }
 }
 
 data class MapFileFinder(
