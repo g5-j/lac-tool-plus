@@ -14,6 +14,7 @@ import io.github.aliernfrog.pftool_shared.data.PermissionData
 import androidx.core.net.toUri
 import com.lazygeniouz.dfc.file.DocumentFileCompat
 import io.github.aliernfrog.pftool_shared.enum.StorageAccessType
+import io.github.aliernfrog.pftool_shared.impl.RootAccessManager
 import io.github.aliernfrog.pftool_shared.impl.ShizukuManager
 import io.github.aliernfrog.pftool_shared.util.extension.appHasPermissions
 import io.github.aliernfrog.shared.util.TAG
@@ -26,6 +27,7 @@ class IPermissionsViewModel(
     private val onSetStorageAccessType: (StorageAccessType) -> Unit,
     val topToastState: TopToastState,
     val shizukuManager: ShizukuManager,
+    private val rootAccessManager: RootAccessManager,
     context: Context
 ) : ViewModel() {
     val ignoreDocumentsUIRestrictions: Boolean
@@ -38,6 +40,8 @@ class IPermissionsViewModel(
     val currentShizukuVersion = shizukuManager.getCurrentShizukuVersionNameSimplified(context)
     val isShizukuFileServiceRunning
         get() = shizukuManager.fileServiceRunning
+    val isRootAvailable: Boolean
+        get() = rootAccessManager.isAvailable()
 
     var showShizukuIntroDialog by mutableStateOf(false)
     var showDocumentsUIDowngradeDialog by mutableStateOf(false)
@@ -47,7 +51,7 @@ class IPermissionsViewModel(
         get() = _showDocumentsUINotFoundDialog
         set(value) {
             _showDocumentsUINotFoundDialog = value
-            initialDocumentsUINotFoundDialogVisibilityPref().resetValue() // In case someone forgets they have this enabled
+            initialDocumentsUINotFoundDialogVisibilityPref().resetValue()
         }
 
     fun hasPermissions(
@@ -64,6 +68,7 @@ class IPermissionsViewModel(
                 val result = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
                 result == PackageManager.PERMISSION_GRANTED
             }
+            StorageAccessType.ROOT -> rootAccessManager.isAvailable()
         }
     }
 
@@ -80,7 +85,7 @@ class IPermissionsViewModel(
                 isDirectory
             } catch (e: Exception) {
                 Log.e(TAG, "getMissingUriPermissions: $uri", e)
-                true // let it pass if we get errors
+                true
             }
         }
     }
