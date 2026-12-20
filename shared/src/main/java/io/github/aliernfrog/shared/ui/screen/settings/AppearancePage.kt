@@ -47,6 +47,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -264,7 +266,7 @@ fun AppearancePage(
                         },
                         enabled = supportsMaterialYou,
                         checked = materialYouPref.value,
-                        onCheckedChange = { materialYouPref.value = it }
+                        onCheckedChange = { performSelectionHaptic(); materialYouPref.value = it }
                     )
                 }, {
                     ExpressiveSwitchRow(
@@ -277,7 +279,7 @@ fun AppearancePage(
                             )
                         },
                         checked = pitchBlackPref.value,
-                        onCheckedChange = { pitchBlackPref.value = it }
+                        onCheckedChange = { performSelectionHaptic(); pitchBlackPref.value = it }
                     )
                 },
                 modifier = Modifier.padding(horizontal = 12.dp)
@@ -299,7 +301,7 @@ fun AppearancePage(
                             )
                         },
                         checked = blurPref.value,
-                        onCheckedChange = { blurPref.value = it }
+                        onCheckedChange = { performSelectionHaptic(); blurPref.value = it }
                     )
                 },
                 bottomGradientPref?.let { pref ->
@@ -320,7 +322,7 @@ fun AppearancePage(
                                 )
                             },
                             checked = pref.value,
-                            onCheckedChange = { pref.value = it }
+                            onCheckedChange = { performSelectionHaptic(); pref.value = it }
                         )
                     }
                 }
@@ -343,6 +345,8 @@ private fun MiuixAppearanceContent(
     bottomGradientPref: BasePreferenceManager.Preference<Boolean>?,
     uiStylePref: BasePreferenceManager.Preference<Int>
 ) {
+    val haptic = LocalHapticFeedback.current
+    val performSelectionHaptic = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -353,7 +357,7 @@ private fun MiuixAppearanceContent(
                 summary = if (uiStylePref.value == 1) "Miuix UI" else "Current UI",
                 items = listOf("Current UI", "Miuix UI"),
                 selectedIndex = uiStylePref.value.coerceIn(0, 1),
-                onSelectedIndexChange = { uiStylePref.value = it }
+                onSelectedIndexChange = { performSelectionHaptic(); uiStylePref.value = it }
             )
         }
         MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
@@ -364,13 +368,13 @@ private fun MiuixAppearanceContent(
             Theme.entries.forEach { theme ->
                 Row(
                     modifier = Modifier.fillMaxWidth()
-                        .clickable { themePref.value = theme.ordinal }
+                        .clickable { performSelectionHaptic(); themePref.value = theme.ordinal }
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MiuixRadioButton(
                         selected = themePref.value == theme.ordinal,
-                        onClick = { themePref.value = theme.ordinal }
+                        onClick = { performSelectionHaptic(); themePref.value = theme.ordinal }
                     )
                     MiuixText(
                         text = sharedStringResource(theme.label),
