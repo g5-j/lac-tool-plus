@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 fun ExpressiveRowHeader(
@@ -54,9 +55,11 @@ fun ExpressiveRowHeader(
                 if (useMiuix) MiuixText(
                     text = it,
                     color = contentColor,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 19.sp,
-                    shadow = textShadow
+                    style = MiuixTheme.textStyles.headline1.copy(
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 19.sp,
+                        shadow = textShadow
+                    )
                 ) else Text(
                     text = it,
                     color = contentColor,
@@ -75,8 +78,10 @@ fun ExpressiveRowHeader(
                     if (useMiuix) MiuixText(
                         text = it,
                         color = contentColor,
-                        fontSize = 14.sp,
-                        shadow = textShadow,
+                        style = MiuixTheme.textStyles.body2.copy(
+                            fontSize = 14.sp,
+                            shadow = textShadow
+                        ),
                         modifier = Modifier.alpha(0.7f)
                     ) else Text(
                         text = it,
