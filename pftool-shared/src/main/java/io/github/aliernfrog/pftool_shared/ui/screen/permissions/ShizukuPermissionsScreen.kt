@@ -54,6 +54,7 @@ import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.MiuixInfiniteProgressIndicator
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.CardWithActions
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.SizedButton
@@ -147,24 +148,24 @@ fun ShizukuPermissionsScreen(
                                 .wrapContentWidth()
                                 .padding(16.dp),
                             buttons = {
-                                if (shizukuInstalled) TextButton(
-                                    shapes = ButtonDefaults.shapes(),
-                                    onClick = {
-                                        vm.shizukuManager.launchShizuku(context)
-                                    }
-                                ) {
+                                if (shizukuInstalled) OutlinedSizedButton(
+                                    onClick = { vm.shizukuManager.launchShizuku(context) },
+                                    size = ButtonDefaults.MediumContainerHeight
+                                ) { textStyle, _, _ ->
                                     ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
-                                    Text(sharedStringResource(PFToolSharedString::permissionsShizukuOpenShizuku))
+                                    if (LocalMiuixUiEnabled.current) MiuixText(text = sharedStringResource(PFToolSharedString::permissionsShizukuOpenShizuku))
+                                    else Text(sharedStringResource(PFToolSharedString::permissionsShizukuOpenShizuku), style = textStyle)
                                 }
-                                Button(
-                                    shapes = ButtonDefaults.shapes(),
+                                SizedButton(
                                     onClick = {
                                         vm.shizukuManager.disableShizukuNeverLoadPref()
                                         onRestartAppRequest()
-                                    }
-                                ) {
+                                    },
+                                    size = ButtonDefaults.MediumContainerHeight
+                                ) { textStyle, _, _ ->
                                     ButtonIcon(rememberVectorPainter(Icons.Default.RestartAlt))
-                                    Text(sharedStringResource(PFToolSharedString::permissionsShizukuWaitingServiceTimedOutRestart))
+                                    if (LocalMiuixUiEnabled.current) MiuixText(text = sharedStringResource(PFToolSharedString::permissionsShizukuWaitingServiceTimedOutRestart))
+                                    else Text(sharedStringResource(PFToolSharedString::permissionsShizukuWaitingServiceTimedOutRestart), style = textStyle)
                                 }
                             }
                         ) {
@@ -268,24 +269,25 @@ private fun ShizukuSetupGuide(
         CardWithActions(
             title = sharedStringResource(PFToolSharedString::permissionsShizukuRooted),
             buttons = {
-                OutlinedButton(
-                    shapes = ButtonDefaults.shapes(),
-                    onClick = {
-                        uriHandler.openUri(ShizukuManager.SUI_GITHUB)
-                    }
-                ) {
+                OutlinedSizedButton(
+                    onClick = { uriHandler.openUri(ShizukuManager.SUI_GITHUB) },
+                    size = ButtonDefaults.MediumContainerHeight
+                ) { textStyle, _, _ ->
                     ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
-                    Text(sharedStringResource(PFToolSharedString::permissionsShizukuSui))
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = sharedStringResource(PFToolSharedString::permissionsShizukuSui))
+                    else Text(sharedStringResource(PFToolSharedString::permissionsShizukuSui), style = textStyle)
                 }
-                Button(
-                    shapes = ButtonDefaults.shapes(),
-                    onClick = onLaunchShizukuRequest
-                ) {
+                SizedButton(
+                    onClick = onLaunchShizukuRequest,
+                    size = ButtonDefaults.MediumContainerHeight
+                ) { textStyle, _, _ ->
                     ButtonIcon(rememberVectorPainter(Icons.AutoMirrored.Filled.OpenInNew))
-                    Text(sharedStringResource(
+                    val label = sharedStringResource(
                         if (shizukuInstalled) PFToolSharedString::permissionsShizukuOpenShizuku
                         else PFToolSharedString::permissionsShizukuInstallShizuku
-                    ))
+                    )
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = label)
+                    else Text(label, style = textStyle)
                 }
             },
             modifier = Modifier.fillMaxWidth().padding(8.dp)
