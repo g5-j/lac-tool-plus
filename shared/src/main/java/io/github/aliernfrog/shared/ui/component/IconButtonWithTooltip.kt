@@ -18,6 +18,9 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import top.yukonga.miuix.kmp.glass.GlassIconButton
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -30,20 +33,34 @@ fun IconButtonWithTooltip(
     tooltipPositioning: TooltipAnchorPosition = TooltipAnchorPosition.Above,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors()
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
     PlainTextTooltipContainer(
         tooltipText = contentDescription,
         modifier = modifier,
         positioning = tooltipPositioning
     ) {
-        IconButton(
-            onClick = onClick,
-            shapes = IconButtonDefaults.shapes(),
-            enabled = enabled,
-            colors = colors
-        ) {
-            Icon(
-                painter = icon, contentDescription = contentDescription
-            )
+        if (useMiuix) {
+            GlassIconButton(
+                onClick = {
+                    if (enabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClick()
+                    }
+                },
+                enabled = enabled
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
+        } else {
+            IconButton(
+                onClick = onClick,
+                shapes = IconButtonDefaults.shapes(),
+                enabled = enabled,
+                colors = colors
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
         }
     }
 }
@@ -59,20 +76,34 @@ fun FilledIconButtonWithTooltip(
     tooltipPositioning: TooltipAnchorPosition = TooltipAnchorPosition.Above,
     colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors()
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
     PlainTextTooltipContainer(
         tooltipText = contentDescription,
         modifier = modifier,
         positioning = tooltipPositioning
     ) {
-        FilledIconButton(
-            onClick = onClick,
-            shapes = IconButtonDefaults.shapes(),
-            enabled = enabled,
-            colors = colors
-        ) {
-            Icon(
-                painter = icon, contentDescription = contentDescription
-            )
+        if (useMiuix) {
+            GlassIconButton(
+                onClick = {
+                    if (enabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClick()
+                    }
+                },
+                enabled = enabled
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
+        } else {
+            FilledIconButton(
+                onClick = onClick,
+                shapes = IconButtonDefaults.shapes(),
+                enabled = enabled,
+                colors = colors
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
         }
     }
 }
@@ -87,19 +118,33 @@ fun FilledTonalIconButtonWithTooltip(
     enabled: Boolean = true,
     colors: IconButtonColors = IconButtonDefaults.filledTonalIconButtonColors()
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
     PlainTextTooltipContainer(
         tooltipText = contentDescription,
         modifier = modifier
     ) {
-        FilledTonalIconButton(
-            onClick = onClick,
-            shapes = IconButtonDefaults.shapes(),
-            enabled = enabled,
-            colors = colors
-        ) {
-            Icon(
-                painter = icon, contentDescription = contentDescription
-            )
+        if (useMiuix) {
+            GlassIconButton(
+                onClick = {
+                    if (enabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClick()
+                    }
+                },
+                enabled = enabled
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
+        } else {
+            FilledTonalIconButton(
+                onClick = onClick,
+                shapes = IconButtonDefaults.shapes(),
+                enabled = enabled,
+                colors = colors
+            ) {
+                Icon(painter = icon, contentDescription = contentDescription)
+            }
         }
     }
 }
@@ -113,9 +158,6 @@ fun PlainTextTooltipContainer(
     content: @Composable () -> Unit
 ) {
     val tooltipState = rememberTooltipState()
-
-    // Passing modifier directly to TooltipBox will break .align()
-    // and possibly more modifiers. So wrap it in a Box.
     Box(modifier) {
         TooltipBox(
             tooltip = {
