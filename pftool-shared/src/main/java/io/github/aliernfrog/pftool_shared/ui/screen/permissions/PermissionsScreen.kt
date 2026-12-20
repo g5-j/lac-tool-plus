@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,12 +50,14 @@ import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppTopBar
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.util.SharedString
 import org.koin.androidx.compose.koinViewModel
 import io.github.aliernfrog.shared.util.sharedStringResource
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PermissionsScreen(
     vararg permissionsData: PermissionData,
@@ -168,14 +171,26 @@ fun PermissionsScreen(
             ),
         onDismissRequest = { vm.showDocumentsUIDowngradeDialog = false },
         confirmButton = {
-            Button(
-                shapes = ButtonDefaults.shapes(),
-                onClick = {
-                    PFToolSharedUtil.launchDocumentsUIAppInfoPage(context)
-                    vm.showDocumentsUIDowngradeDialog = false
+            if (LocalMiuixUiEnabled.current) {
+                SizedButton(
+                    onClick = {
+                        PFToolSharedUtil.launchDocumentsUIAppInfoPage(context)
+                        vm.showDocumentsUIDowngradeDialog = false
+                    },
+                    size = ButtonDefaults.MediumContainerHeight
+                ) { _, _, _ ->
+                    MiuixText(text = sharedStringResource(SharedString::actionOK))
                 }
-            ) {
-                Text(sharedStringResource(SharedString::actionOK))
+            } else {
+                Button(
+                    shapes = ButtonDefaults.shapes(),
+                    onClick = {
+                        PFToolSharedUtil.launchDocumentsUIAppInfoPage(context)
+                        vm.showDocumentsUIDowngradeDialog = false
+                    }
+                ) {
+                    Text(sharedStringResource(SharedString::actionOK))
+                }
             }
         }
     )
