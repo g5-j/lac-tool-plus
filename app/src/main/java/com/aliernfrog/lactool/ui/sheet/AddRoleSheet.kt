@@ -44,9 +44,12 @@ import io.github.aliernfrog.shared.ui.component.AppModalBottomSheet
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.form.DividerRow
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -133,30 +136,32 @@ fun AddRoleSheet(
                     vertical = 4.dp
                 )
         ) {
-            Crossfade(roleName.isNotBlank() || roleColor.isNotBlank()) {
-                OutlinedButton(
-                    enabled = it,
-                    shapes = ButtonDefaults.shapes(),
+            Crossfade(roleName.isNotBlank() || roleColor.isNotBlank()) { enabled ->
+                OutlinedSizedButton(
+                    enabled = enabled,
+                    size = ButtonDefaults.MediumContainerHeight,
                     onClick = {
                         roleName = ""
                         roleColor = ""
                     }
-                ) {
+                ) { textStyle, _, _ ->
                     ButtonIcon(rememberVectorPainter(Icons.Default.Close))
-                    Text(stringResource(R.string.action_clear))
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = stringResource(R.string.action_clear))
+                    else Text(stringResource(R.string.action_clear), style = textStyle)
                 }
             }
-            Crossfade(roleName.isNotBlank()) {
-                Button(
-                    enabled = it,
-                    shapes = ButtonDefaults.shapes(),
+            Crossfade(roleName.isNotBlank()) { enabled ->
+                SizedButton(
+                    enabled = enabled,
+                    size = ButtonDefaults.MediumContainerHeight,
                     onClick = {
                         onRoleAdd(roleHtml)
                         scope.launch { state.hide() }
                     }
-                ) {
+                ) { textStyle, _, _ ->
                     ButtonIcon(rememberVectorPainter(Icons.Default.Done))
-                    Text(stringResource(R.string.mapsRoles_addRole))
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = stringResource(R.string.mapsRoles_addRole))
+                    else Text(stringResource(R.string.mapsRoles_addRole), style = textStyle)
                 }
             }
         }
