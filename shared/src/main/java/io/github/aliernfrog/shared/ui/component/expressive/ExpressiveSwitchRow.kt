@@ -11,6 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 
 @Composable
 fun ExpressiveSwitchRow(
@@ -28,12 +30,16 @@ fun ExpressiveSwitchRow(
     onCheckedChange: (Boolean) -> Unit
 ) {
     if (LocalMiuixUiEnabled.current) {
+        val haptic = LocalHapticFeedback.current
         SwitchPreference(
             title = title,
             summary = description,
             enabled = enabled,
             checked = checked,
-            onCheckedChange = onCheckedChange
+            onCheckedChange = { value ->
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onCheckedChange(value)
+            }
         )
         return
     }
