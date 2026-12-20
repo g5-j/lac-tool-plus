@@ -27,7 +27,7 @@ class RootFile(val path: String) {
             "modified=$(stat -c %Y -- " + target + " 2>/dev/null || echo 0); " +
             "printf '%s\\t%s\\t%s\\n' \"\$kind\" \"\$bytes\" \"\$modified\"")
         if (!result.isSuccess) return null
-        val values = result.stdout.trim().split('\\t')
+        val values = result.stdout.trim().split('\t')
         if (values.size < 3) return null
         return RootMetadata(values[0] == "F", values[0] == "D",
             values[1].toLongOrNull() ?: 0L, (values[2].toLongOrNull() ?: 0L) * 1000L)
@@ -66,7 +66,7 @@ class RootFile(val path: String) {
             "printf '%s\\t%s\\t%s\\t%s\\n' \"\$entry\" \"\$kind\" \"\$bytes\" \"\$modified\"; done")
         if (!result.isSuccess) return emptyList()
         return result.stdout.lineSequence().mapNotNull { line ->
-            val fields = line.split('\\t')
+            val fields = line.split('\t')
             if (fields.size < 4) return@mapNotNull null
             RootFile(fields[0]).apply {
                 setMetadata(fields[1] == "F", fields[1] == "D",
