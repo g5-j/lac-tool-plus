@@ -40,12 +40,12 @@ import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.toggledHazeBlur
-
-val LocalMiuixUiEnabled = staticCompositionLocalOf { false }
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+
+val LocalMiuixUiEnabled = staticCompositionLocalOf { false }
 
 @Composable
 fun AppScaffold(
