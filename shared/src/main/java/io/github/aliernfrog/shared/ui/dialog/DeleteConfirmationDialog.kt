@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
@@ -43,7 +44,7 @@ fun DeleteConfirmationDialog(
         GlassDialog(
             show = true,
             onDismissRequest = onDismissRequest,
-            backdrop = LocalMiuixBackdrop.current,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
             title = sharedStringResource(SharedString::actionDelete)
         ) {
             Column(
