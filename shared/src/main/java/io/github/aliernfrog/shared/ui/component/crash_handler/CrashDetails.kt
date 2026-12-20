@@ -56,6 +56,8 @@ import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixGlassTextInput
+import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.MiuixInfiniteProgressIndicator
 import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
@@ -132,11 +134,18 @@ fun CrashDetails(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
-        Text(
-            text = sharedStringResource(SharedString::crashHandlerReport),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)
-        )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixText(
+                text = sharedStringResource(SharedString::crashHandlerReport),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)
+            )
+        } else {
+            Text(
+                text = sharedStringResource(SharedString::crashHandlerReport),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)
+            )
+        }
 
         SizedButton(
             onClick = { showSubmitDialog = true },
@@ -160,18 +169,21 @@ fun CrashDetails(
                         modifier = Modifier.size(iconSize)
                     )
                     Spacer(Modifier.width(iconSpacing))
-                    Text(
-                        text = sharedStringResource(
-                            if (reportState is ReportState.Sent) SharedString::crashHandlerSendReportSent
-                            else SharedString::crashHandlerSendReport
-                        ),
-                        style = textStyle
+                    val sendLabel = sharedStringResource(
+                        if (reportState is ReportState.Sent) SharedString::crashHandlerSendReportSent
+                        else SharedString::crashHandlerSendReport
                     )
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = sendLabel)
+                    else Text(text = sendLabel, style = textStyle)
                 }
 
-                if (isSending) CircularProgressIndicator(
-                    modifier = Modifier.size(iconSize)
-                )
+                if (isSending) {
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixInfiniteProgressIndicator(modifier = Modifier.size(iconSize), size = iconSize)
+                    } else {
+                        CircularProgressIndicator(modifier = Modifier.size(iconSize))
+                    }
+                }
             }
         }
 
@@ -246,21 +258,29 @@ fun CrashDetails(
         ExpressiveSection(
             title = sharedStringResource(SharedString::crashHandlerStackTrace)
         ) {
-            ElevatedCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp)
-            ) {
-                SelectionContainer(
-                    modifier = Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
+            if (LocalMiuixUiEnabled.current) {
+                MiuixCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                    SelectionContainer(
+                        modifier = Modifier.horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        MiuixText(text = stackTrace)
+                    }
+                }
+            } else {
+                ElevatedCard(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
                 ) {
-                    Text(
-                        text = stackTrace,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = FontFamily.Monospace
-                    )
+                    SelectionContainer(
+                        modifier = Modifier.horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = stackTrace,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontFamily = FontFamily.Monospace
+                        )
+                    }
                 }
             }
         }
