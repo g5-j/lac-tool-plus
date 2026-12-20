@@ -66,6 +66,8 @@ import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixGlassMenuItem
 import io.github.aliernfrog.shared.ui.component.MiuixGlassPopupMenu
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.ToggleFloatingActionButton
 import io.github.aliernfrog.shared.util.SharedString
@@ -76,6 +78,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import org.koin.compose.koinInject
 import java.io.File
 
@@ -278,6 +284,75 @@ private fun DownloadMapFromURLDialog(
             clipboardUrl = clipboardText
     }
 
+    if (LocalMiuixUiEnabled.current) {
+        GlassDialog(
+            show = true,
+            onDismissRequest = { if (!isDownloading) onDismissRequest() },
+            backdrop = LocalMiuixBackdrop.current,
+            title = sharedStringResource(PFToolSharedString::mapsListDownload)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                MiuixTextInput(
+                    value = url,
+                    onValueChange = { url = it },
+                    label = sharedStringResource(PFToolSharedString::mapsListDownloadPlaceholder),
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !isDownloading,
+                    singleLine = true
+                )
+                top.yukonga.miuix.kmp.basic.Text(
+                    text = sharedStringResource(PFToolSharedString::mapsListDownloadFooter)
+                        .format(supportedFileExtensions.joinToString { it.extension })
+                )
+                clipboardUrl?.let { clipUrl ->
+                    ArrowPreference(
+                        title = clipUrl,
+                        summary = sharedStringResource(PFToolSharedString::mapsListDownloadClipboard),
+                        onClick = {
+                            url = clipUrl
+                            clipboardUrl = null
+                        }
+                    )
+                }
+                if (isDownloading) MiuixProgressIndicator(progress = progress)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GlassDialogButton(
+                        onClick = onDismissRequest,
+                        enabled = !isDownloading,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        top.yukonga.miuix.kmp.basic.Text(
+                            io.github.aliernfrog.shared.util.sharedStringResource(SharedString::actionCancel)
+                        )
+                    }
+                    GlassDialogButton(
+                        onClick = {
+                            if (!isUrlValid || isDownloading) return@GlassDialogButton
+                            scope.launch(Dispatchers.IO) {
+                                PFToolSharedUtil.cacheFile(
+                                    uri = url.toUri(),
+                                    parentName = "downloaded_maps",
+                                    context = context,
+                                    onProgress = { progress = it }
+                                ).let { onDownloadFinish(it) }
+                            }
+                        },
+                        enabled = isUrlValid && !isDownloading,
+                        modifier = Modifier.weight(1f),
+                        role = GlassDialogButtonRole.Primary
+                    ) {
+                        top.yukonga.miuix.kmp.basic.Text(
+                            sharedStringResource(PFToolSharedString::actionDownload)
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     AlertDialog(
         properties = DialogProperties(
             dismissOnBackPress = !isDownloading,
