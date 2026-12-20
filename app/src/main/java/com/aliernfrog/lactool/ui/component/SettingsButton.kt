@@ -10,10 +10,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.domain.AppState
 import io.github.aliernfrog.shared.ui.component.PlainTextTooltipContainer
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixStatusBadge
+import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
+import top.yukonga.miuix.kmp.glass.GlassIconButton
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,11 +37,27 @@ fun SettingsButton(
         )
     }
 
+    val hapticFeedback = LocalHapticFeedback.current
     PlainTextTooltipContainer(
         tooltipText = stringResource(R.string.settings),
         modifier = modifier
     ) {
-        IconButton(
+        if (LocalMiuixUiEnabled.current) {
+            MiuixStatusBadge(if (appState.showUpdateNotification) "NEW" else null) {
+                GlassIconButton(
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClick()
+                        appState.showUpdateNotification = false
+                    }
+                ) {
+                    MiuixIcon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = stringResource(R.string.settings)
+                    )
+                }
+            }
+        } else IconButton(
             shapes = IconButtonDefaults.shapes(),
             onClick = {
                 onClick()
