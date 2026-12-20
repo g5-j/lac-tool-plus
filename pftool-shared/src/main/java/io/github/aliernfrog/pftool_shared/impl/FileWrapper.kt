@@ -99,7 +99,7 @@ class FileWrapper(
         get() =  if (isFile) when (file) {
             is File, is DocumentFileCompat -> path
             is ServiceFile -> getByteArray()
-            is RootFile -> path
+            is RootFile -> file.inputStream()?.use { it.readBytes() }
             else -> throw invalidFileClassException
         } else null
 
