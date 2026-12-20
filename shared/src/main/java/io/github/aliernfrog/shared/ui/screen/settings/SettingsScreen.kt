@@ -54,8 +54,6 @@ import io.github.aliernfrog.shared.util.SharedStringResolvable
 import io.github.aliernfrog.shared.util.resolve
 import io.github.aliernfrog.shared.util.sharedStringResource
 import org.koin.androidx.compose.koinViewModel
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-
 @Composable
 fun SettingsRootPage(
     categories: List<SettingsCategory>,
