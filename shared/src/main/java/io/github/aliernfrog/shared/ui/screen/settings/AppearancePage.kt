@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
@@ -63,7 +64,6 @@ import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.nullableSharedStringResource
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.preference.CheckboxPreference
@@ -347,7 +347,7 @@ private fun MiuixAppearanceContent(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+        MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
             WindowDropdownPreference(
                 title = "UI Style",
                 summary = if (uiStylePref.value == 1) "Miuix UI" else "Current UI",
@@ -356,7 +356,7 @@ private fun MiuixAppearanceContent(
                 onSelectedIndexChange = { uiStylePref.value = it }
             )
         }
-        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+        MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
             MiuixText(
                 text = sharedStringResource(SharedString::settingsAppearanceTheme),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -379,7 +379,7 @@ private fun MiuixAppearanceContent(
                 }
             }
         }
-        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+        MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
             MiuixText(
                 text = sharedStringResource(SharedString::settingsAppearanceColors),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -401,7 +401,7 @@ private fun MiuixAppearanceContent(
                 onCheckedChange = { pitchBlackPref.value = it }
             )
         }
-        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+        MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
             MiuixText(
                 text = sharedStringResource(SharedString::settingsAppearanceEffects),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
