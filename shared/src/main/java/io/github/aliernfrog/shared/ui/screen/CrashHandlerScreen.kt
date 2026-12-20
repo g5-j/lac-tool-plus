@@ -22,6 +22,7 @@ import io.github.aliernfrog.shared.data.Social
 import io.github.aliernfrog.shared.ui.component.AppScaffold
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.crash_handler.CrashDetails
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
 import io.github.aliernfrog.shared.util.SharedString
@@ -66,10 +67,10 @@ fun CrashHandlerScreen(
                 debugInfo = debugInfo,
                 supportLinks = supportLinks,
                 secondaryOption = {
-                    OutlinedButton(
+                    OutlinedSizedButton(
                         onClick = onRestartAppRequest,
-                        shapes = ButtonDefaults.shapes()
-                    ) {
+                        size = 48.dp
+                    ) { _, _, _ ->
                         ButtonIcon(rememberVectorPainter(Icons.Default.RestartAlt))
                         Text(sharedStringResource(SharedString::crashHandlerRestartApp))
                     }
