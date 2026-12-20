@@ -24,6 +24,12 @@ enum class StorageAccessType(
         }
     ),
 
+    ROOT(
+        label = PFToolSharedString::settingsStorageStorageAccessTypeRoot,
+        description = PFToolSharedString::settingsStorageStorageAccessTypeRootDescription,
+        isCompatible = { true }
+    ),
+
     ALL_FILES(
         label = PFToolSharedString::settingsStorageStorageAccessTypeAllFiles,
         description = PFToolSharedString::settingsStorageStorageAccessTypeAllFilesDescription,
