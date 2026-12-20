@@ -11,7 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
-import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixCard
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +29,7 @@ fun ExpressiveSection(
 ) {
     if (LocalMiuixUiEnabled.current) {
         Column(modifier.fillMaxWidth()) {
-            MiuixGlassCard(modifier = Modifier.fillMaxWidth()) {
+            MiuixCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                     if (title != null || leadingIcon != null) {
                         Row(
