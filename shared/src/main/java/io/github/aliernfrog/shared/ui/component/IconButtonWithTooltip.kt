@@ -48,7 +48,6 @@ fun IconButtonWithTooltip(
                         onClick()
                     }
                 },
-                enabled = enabled
             ) {
                 Icon(painter = icon, contentDescription = contentDescription)
             }
@@ -91,7 +90,6 @@ fun FilledIconButtonWithTooltip(
                         onClick()
                     }
                 },
-                enabled = enabled
             ) {
                 Icon(painter = icon, contentDescription = contentDescription)
             }
@@ -132,7 +130,6 @@ fun FilledTonalIconButtonWithTooltip(
                         onClick()
                     }
                 },
-                enabled = enabled
             ) {
                 Icon(painter = icon, contentDescription = contentDescription)
             }
