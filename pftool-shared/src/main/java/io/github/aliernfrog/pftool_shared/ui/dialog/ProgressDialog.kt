@@ -35,6 +35,7 @@ import io.github.aliernfrog.pftool_shared.ui.component.HorizontalProgressIndicat
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import kotlinx.coroutines.delay
@@ -67,7 +68,7 @@ fun ProgressDialog(
         GlassDialog(
             show = true,
             onDismissRequest = {},
-            backdrop = LocalMiuixBackdrop.current,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
             title = sharedStringResource(SharedString::infoPleaseWait)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
