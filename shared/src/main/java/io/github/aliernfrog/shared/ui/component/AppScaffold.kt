@@ -41,6 +41,7 @@ import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.toggledHazeBlur
+import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.ScrollBehavior as MiuixScrollBehaviorBase
@@ -48,6 +49,7 @@ import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 
 val LocalMiuixUiEnabled = staticCompositionLocalOf { false }
+val LocalMiuixBackdrop = staticCompositionLocalOf<Backdrop?> { null }
 private val LocalMiuixScrollBehavior = staticCompositionLocalOf<MiuixScrollBehaviorBase?> { null }
 
 @Composable
@@ -272,6 +274,8 @@ private fun MiuixAppTopBar(
         modifier = modifier,
         expandable = expandable,
         scrollBehavior = scrollBehavior,
+        backdrop = LocalMiuixBackdrop.current,
+        progressiveBlur = true,
         navigationIcon = {
             onNavigationClick?.let { onClick ->
                 GlassIconButton(onClick = onClick) {
