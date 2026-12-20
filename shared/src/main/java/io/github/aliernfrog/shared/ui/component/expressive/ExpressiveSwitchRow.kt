@@ -5,14 +5,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
-import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
-import top.yukonga.miuix.kmp.preference.SwitchPreference
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.preference.SwitchPreference
 
 @Composable
 fun ExpressiveSwitchRow(
@@ -34,6 +34,7 @@ fun ExpressiveSwitchRow(
         SwitchPreference(
             title = title,
             summary = description,
+            modifier = modifier,
             enabled = enabled,
             checked = checked,
             onCheckedChange = { value ->
@@ -45,7 +46,6 @@ fun ExpressiveSwitchRow(
     }
 
     val interactionSource = remember { MutableInteractionSource() }
-
     ExpressiveButtonRow(
         title = title,
         modifier = modifier,
@@ -64,8 +64,6 @@ fun ExpressiveSwitchRow(
         contentColor = contentColor,
         iconSize = iconSize,
         interactionSource = interactionSource,
-        onClick = {
-            onCheckedChange(!checked)
-        }
+        onClick = { onCheckedChange(!checked) }
     )
 }
