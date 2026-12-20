@@ -15,6 +15,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -301,6 +311,53 @@ fun MediaOverlay(
 private fun GuideDialog(
     onDismissRequest: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
+    if (LocalMiuixUiEnabled.current) {
+        GlassDialog(
+            show = true,
+            onDismissRequest = onDismissRequest,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+            title = sharedStringResource(SharedString::mediaOverlayGuide)
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                listOf(
+                    Icons.Default.TouchApp to SharedString::mediaOverlayGuideToggleOverlay,
+                    Icons.Default.ZoomInMap to SharedString::mediaOverlayGuideToggleZoom,
+                    Icons.Default.Pinch to SharedString::mediaOverlayGuideZoom
+                ).forEach { pair ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(vertical = 12.dp)
+                    ) {
+                        Icon(
+                            imageVector = pair.first,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 16.dp)
+                        )
+                        MiuixText(sharedStringResource(pair.second))
+                    }
+                }
+                Row(
+                    horizontalArrangement = Arrangement.End,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    GlassDialogButton(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onDismissRequest()
+                        },
+                        role = GlassDialogButtonRole.Primary
+                    ) {
+                        MiuixText(sharedStringResource(SharedString::actionOK))
+                    }
+                }
+            }
+        }
+        return
+    }
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
