@@ -8,6 +8,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import top.yukonga.miuix.kmp.basic.Button as MiuixButton
@@ -23,8 +25,12 @@ fun SizedButton(
     content: @Composable RowScope.(textStyle: TextStyle, iconSpacing: Dp, iconSize: Dp) -> Unit
 ) {
     if (LocalMiuixUiEnabled.current) {
+        val hapticFeedback = LocalHapticFeedback.current
         MiuixButton(
-            onClick = onClick,
+            onClick = {
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                onClick()
+            },
             enabled = enabled,
             modifier = modifier.sizeIn(minWidth = size, minHeight = size),
             colors = MiuixButtonDefaults.buttonColorsPrimary()
