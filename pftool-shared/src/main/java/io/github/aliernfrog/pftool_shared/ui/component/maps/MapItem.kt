@@ -83,7 +83,7 @@ fun ListMapItem(
             )
     ) {
         if (showMapThumbnail) AsyncImage(
-            model = crossfadeModel(context, map),
+            model = thumbnailRequest(context, map),
             contentDescription = null,
             modifier = Modifier.height(headerHeight).fillMaxWidth(),
             placeholder = ColorPainter(containerColor),
@@ -96,9 +96,7 @@ fun ListMapItem(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .background(Brush.horizontalGradient(
-                    invertIfRTL(
-                        listOf(containerColor, Color.Transparent)
-                    )
+                    invertIfRTL(listOf(containerColor, Color.Transparent))
                 ))
         ) {
             MapHeader(
@@ -109,9 +107,7 @@ fun ListMapItem(
                 modifier = Modifier
                     .heightIn(56.dp)
                     .onSizeChanged {
-                        density.run {
-                            headerHeight = it.height.toDp()
-                        }
+                        density.run { headerHeight = it.height.toDp() }
                     }
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 8.dp)
@@ -149,13 +145,8 @@ fun GridMapItem(
     CompositionLocalProvider(LocalContentColor provides contentColor) {
         Box(
             modifier = modifier
-                .onSizeChanged {
-                    width = with(density) { it.width.toDp() }
-                }
-                .then(
-                    if (aspectRatio != null) Modifier.aspectRatio(aspectRatio)
-                    else Modifier
-                )
+                .onSizeChanged { width = with(density) { it.width.toDp() } }
+                .then(if (aspectRatio != null) Modifier.aspectRatio(aspectRatio) else Modifier)
                 .background(containerColor)
                 .combinedClickableWithColor(
                     onClick = onClick,
@@ -167,22 +158,14 @@ fun GridMapItem(
                 imageVector = placeholderIcon,
                 contentDescription = null,
                 modifier = Modifier
-                    .then(
-                        if (aspectRatio != null) Modifier.aspectRatio(aspectRatio)
-                        else Modifier
-                    )
+                    .then(if (aspectRatio != null) Modifier.aspectRatio(aspectRatio) else Modifier)
                     .fillMaxSize()
-                    .padding(
-                        top = 16.dp,
-                        bottom = 40.dp,
-                        start = 16.dp,
-                        end = 16.dp
-                    )
+                    .padding(top = 16.dp, bottom = 40.dp, start = 16.dp, end = 16.dp)
                     .alpha(0.3f)
             )
 
             if (showMapThumbnail) AsyncImage(
-                model = crossfadeModel(context, map),
+                model = thumbnailRequest(context, map),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth()
@@ -193,16 +176,8 @@ fun GridMapItem(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(
-                        Color.Transparent,
-                        containerColor
-                    )))
-                    .padding(
-                        top = 18.dp,
-                        bottom = 8.dp,
-                        start = 16.dp,
-                        end = 16.dp
-                    )
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, containerColor)))
+                    .padding(top = 18.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
             ) {
                 Text(
                     text = map.name,
@@ -224,9 +199,7 @@ fun GridMapItem(
 
             AnimatedContent(
                 targetState = selected != null,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
+                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
             ) {
                 if (it) Checkbox(
                     checked = selected == true,
@@ -238,11 +211,14 @@ fun GridMapItem(
 }
 
 @Composable
-private fun crossfadeModel(context: Context, map: IMapFile): ImageRequest {
+private fun thumbnailRequest(context: Context, map: IMapFile): ImageRequest {
     val model = remember(map.path, map.thumbnailModel) { map.thumbnailModel }
-    return remember(context, model) {
+    val cacheKey = "map-thumbnail:${map.path}"
+    return remember(context, model, cacheKey) {
         ImageRequest.Builder(context)
             .data(model)
+            .memoryCacheKey(cacheKey)
+            .diskCacheKey(cacheKey)
             .build()
     }
 }
