@@ -68,8 +68,12 @@ fun OutlinedSizedButton(
     content: @Composable RowScope.(textStyle: TextStyle, iconSpacing: Dp, iconSize: Dp) -> Unit
 ) {
     if (LocalMiuixUiEnabled.current) {
+        val hapticFeedback = LocalHapticFeedback.current
         MiuixButton(
-            onClick = onClick,
+            onClick = {
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                onClick()
+            },
             enabled = enabled,
             modifier = modifier.sizeIn(minWidth = size, minHeight = size),
             colors = MiuixButtonDefaults.buttonColors()
