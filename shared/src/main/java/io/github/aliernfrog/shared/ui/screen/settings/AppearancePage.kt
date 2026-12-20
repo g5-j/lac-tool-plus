@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
@@ -62,6 +63,12 @@ import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.nullableSharedStringResource
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.preference.CheckboxPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
 
 @Composable
 fun AppearancePage(
@@ -76,6 +83,19 @@ fun AppearancePage(
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     var uiStyleExpanded by remember { mutableStateOf(false) }
+
+    if (LocalMiuixUiEnabled.current) {
+        SettingsPageContainer(
+            title = sharedStringResource(SharedString::settingsAppearance),
+            onNavigateBackRequest = onNavigateBackRequest
+        ) {
+            MiuixAppearanceContent(
+                themePref, materialYouPref, pitchBlackPref, blurPref,
+                bottomGradientPref, uiStylePref
+            )
+        }
+        return
+    }
 
     SettingsPageContainer(
         title = sharedStringResource(SharedString::settingsAppearance),
@@ -310,6 +330,102 @@ fun AppearancePage(
                 *effectsOptions.filterNotNull().toTypedArray(),
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
+        }
+    }
+}
+
+@Composable
+private fun MiuixAppearanceContent(
+    themePref: BasePreferenceManager.Preference<Int>,
+    materialYouPref: BasePreferenceManager.Preference<Boolean>,
+    pitchBlackPref: BasePreferenceManager.Preference<Boolean>,
+    blurPref: BasePreferenceManager.Preference<Boolean>,
+    bottomGradientPref: BasePreferenceManager.Preference<Boolean>?,
+    uiStylePref: BasePreferenceManager.Preference<Int>
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+            WindowDropdownPreference(
+                title = "UI Style",
+                summary = if (uiStylePref.value == 1) "Miuix UI" else "Current UI",
+                items = listOf("Current UI", "Miuix UI"),
+                selectedIndex = uiStylePref.value.coerceIn(0, 1),
+                onSelectedIndexChange = { uiStylePref.value = it }
+            )
+        }
+        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+            MiuixText(
+                text = sharedStringResource(SharedString::settingsAppearanceTheme),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            )
+            Theme.entries.forEach { theme ->
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                        .clickable { themePref.value = theme.ordinal }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    MiuixRadioButton(
+                        selected = themePref.value == theme.ordinal,
+                        onClick = { themePref.value = theme.ordinal }
+                    )
+                    MiuixText(
+                        text = sharedStringResource(theme.label),
+                        modifier = Modifier.padding(start = 12.dp)
+                    )
+                }
+            }
+        }
+        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+            MiuixText(
+                text = sharedStringResource(SharedString::settingsAppearanceColors),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            )
+            SwitchPreference(
+                title = sharedStringResource(SharedString::settingsAppearanceColorsMaterialYou),
+                summary = sharedStringResource(
+                    if (supportsMaterialYou) SharedString::settingsAppearanceColorsMaterialYouDescription
+                    else SharedString::settingsAppearanceColorsMaterialYouUnavailable
+                ),
+                enabled = supportsMaterialYou,
+                checked = materialYouPref.value,
+                onCheckedChange = { materialYouPref.value = it }
+            )
+            CheckboxPreference(
+                title = sharedStringResource(SharedString::settingsAppearanceColorsPitchBlack),
+                summary = sharedStringResource(SharedString::settingsAppearanceColorsPitchBlackDescription),
+                checked = pitchBlackPref.value,
+                onCheckedChange = { pitchBlackPref.value = it }
+            )
+        }
+        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+            MiuixText(
+                text = sharedStringResource(SharedString::settingsAppearanceEffects),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            )
+            SwitchPreference(
+                title = sharedStringResource(SharedString::settingsAppearanceEffectsBlur),
+                summary = sharedStringResource(SharedString::settingsAppearanceEffectsBlurDescription),
+                checked = blurPref.value,
+                onCheckedChange = { blurPref.value = it }
+            )
+            bottomGradientPref?.let { pref ->
+                CheckboxPreference(
+                    title = nullableSharedStringResource(
+                        SharedString::settingsAppearanceEffectsBottomGradient,
+                        "Bottom gradient"
+                    ),
+                    summary = nullableSharedStringResource(
+                        SharedString::settingsAppearanceEffectsBottomGradientDescription,
+                        "Bottom gradient under the floating toolbar"
+                    ),
+                    checked = pref.value,
+                    onCheckedChange = { pref.value = it }
+                )
+            }
         }
     }
 }
