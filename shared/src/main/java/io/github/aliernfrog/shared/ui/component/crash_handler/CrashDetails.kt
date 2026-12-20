@@ -53,6 +53,9 @@ import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.data.Social
 import io.github.aliernfrog.shared.data.getIconPainter
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassTextInput
 import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
@@ -66,6 +69,7 @@ import io.github.aliernfrog.shared.util.TAG
 import io.github.aliernfrog.shared.util.extension.resolveString
 import io.github.aliernfrog.shared.util.getSharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaType
@@ -74,6 +78,10 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.net.URL
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -265,6 +273,45 @@ private fun SubmitReportDialog(
     onSubmit: (String) -> Unit
 ) {
     var message by rememberSaveable { mutableStateOf("") }
+    if (LocalMiuixUiEnabled.current) {
+        GlassDialog(
+            show = true,
+            onDismissRequest = onDismissRequest,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+            title = sharedStringResource(SharedString::crashHandlerSendReport),
+            summary = sharedStringResource(SharedString::crashHandlerMessageDescription)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                MiuixGlassTextInput(
+                    value = message,
+                    onValueChange = { message = it.take(2000) },
+                    label = sharedStringResource(SharedString::crashHandlerMessagePlaceholder),
+                    maxLines = 5,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    GlassDialogButton(
+                        onClick = onDismissRequest,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        MiuixText(text = sharedStringResource(SharedString::actionCancel))
+                    }
+                    GlassDialogButton(
+                        onClick = { onSubmit(message) },
+                        modifier = Modifier.weight(1f),
+                        role = GlassDialogButtonRole.Primary
+                    ) {
+                        MiuixText(text = sharedStringResource(SharedString::crashHandlerSendReport))
+                    }
+                }
+            }
+        }
+        return
+    }
+
     AlertDialog(
         onDismissRequest = {},
         confirmButton = {
