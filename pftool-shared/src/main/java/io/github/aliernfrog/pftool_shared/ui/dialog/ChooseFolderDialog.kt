@@ -32,6 +32,8 @@ import io.github.aliernfrog.pftool_shared.util.externalStorageRoot
 import io.github.aliernfrog.pftool_shared.util.folderPickerSupportsInitialUri
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 
@@ -155,7 +157,14 @@ fun UnrecommendedFolderDialog(
 
 @Composable
 private fun PathCard(path: String) {
-    Card(
+    if (LocalMiuixUiEnabled.current) MiuixGlassCard(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        top.yukonga.miuix.kmp.basic.Text(
+            text = path.removePrefix(externalStorageRoot),
+            modifier = Modifier.padding(8.dp)
+        )
+    } else Card(
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
