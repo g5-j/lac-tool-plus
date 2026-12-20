@@ -22,6 +22,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import top.yukonga.miuix.kmp.glass.GlassIconButton
 import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -161,7 +162,11 @@ fun PlainTextTooltipContainer(
         TooltipBox(
             tooltip = {
                 PlainTooltip {
-                    Text(tooltipText)
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixText(text = tooltipText)
+                    } else {
+                        Text(tooltipText)
+                    }
                 }
             },
             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
