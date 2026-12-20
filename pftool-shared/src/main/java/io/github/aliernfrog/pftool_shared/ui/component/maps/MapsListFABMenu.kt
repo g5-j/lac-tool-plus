@@ -71,6 +71,7 @@ import io.github.aliernfrog.shared.ui.component.MiuixGlassPopupMenu
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.ui.component.MiuixGlassTextInput
 import io.github.aliernfrog.shared.ui.component.ToggleFloatingActionButton
 import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
@@ -304,13 +305,16 @@ private fun DownloadMapFromURLDialog(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                MiuixTextInput(
+                MiuixGlassTextInput(
                     value = url,
                     onValueChange = { url = it },
                     label = sharedStringResource(PFToolSharedString::mapsListDownloadPlaceholder),
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !isDownloading,
-                    singleLine = true
+                    singleLine = true,
+                    leadingIcon = {
+                        MiuixIcon(Icons.Default.Link, contentDescription = null)
+                    }
                 )
                 top.yukonga.miuix.kmp.basic.Text(
                     text = sharedStringResource(PFToolSharedString::mapsListDownloadFooter)
