@@ -89,7 +89,7 @@ private fun CircularProgress(
 ) {
     if (LocalMiuixUiEnabled.current) {
         MiuixProgressIndicator(
-            progress = progress?.float?.takeUnless { progress.finished },
+            progress = progress?.let { current -> current.float.takeUnless { current.finished } },
             modifier = modifier
         )
         return
