@@ -28,15 +28,21 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import com.aliernfrog.laclib.util.LACLibUtil
 import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.impl.laclib.MutableMapToMerge
-import com.aliernfrog.lactool.ui.component.ChipIcon
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.form.ExpandableRow
 import io.github.aliernfrog.shared.ui.component.form.getExpandableRowDefaultExpandedContainerColor
+import top.yukonga.miuix.kmp.preference.CheckboxPreference
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -51,6 +57,8 @@ fun MapToMerge(
     onClickHeader: () -> Unit
 ) {
     val isCoordsValid = LACLibUtil.parseAsXYZ(mapToMerge.mergePosition) != null
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
     ExpandableRow(
         expanded = expanded,
         title = mapToMerge.mapName,
@@ -69,73 +77,112 @@ fun MapToMerge(
         modifier = modifier
     ) {
         Column {
-            if (!isBaseMap) OutlinedTextField(
-                value = mapToMerge.mergePosition,
-                onValueChange = {
-                    mapToMerge.mergePosition = it
-                    onUpdateState()
-                },
-                label = { Text(stringResource(R.string.mapsMerge_map_position)) },
-                supportingText = { Text(stringResource(
-                    if (isCoordsValid) R.string.mapsMerge_map_position_description
-                    else R.string.mapsMerge_map_position_invalid
-                )) },
-                isError = !isCoordsValid,
-                keyboardOptions = KeyboardOptions.Default.copy(
-                    keyboardType = KeyboardType.Decimal,
-                    autoCorrectEnabled = false
-                ),
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = 16.dp,
-                        vertical = 8.dp
-                    )
-            )
+            if (!isBaseMap) {
+                if (useMiuix) {
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        MiuixTextInput(
+                            value = mapToMerge.mergePosition,
+                            onValueChange = {
+                                mapToMerge.mergePosition = it
+                                onUpdateState()
+                            },
+                            label = stringResource(R.string.mapsMerge_map_position),
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        MiuixText(
+                            text = stringResource(
+                                if (isCoordsValid) R.string.mapsMerge_map_position_description
+                                else R.string.mapsMerge_map_position_invalid
+                            ),
+                            modifier = Modifier.padding(start = 12.dp, top = 4.dp)
+                        )
+                    }
+                } else OutlinedTextField(
+                    value = mapToMerge.mergePosition,
+                    onValueChange = {
+                        mapToMerge.mergePosition = it
+                        onUpdateState()
+                    },
+                    label = { Text(stringResource(R.string.mapsMerge_map_position)) },
+                    supportingText = { Text(stringResource(
+                        if (isCoordsValid) R.string.mapsMerge_map_position_description
+                        else R.string.mapsMerge_map_position_invalid
+                    )) },
+                    isError = !isCoordsValid,
+                    keyboardOptions = KeyboardOptions.Default.copy(
+                        keyboardType = KeyboardType.Decimal,
+                        autoCorrectEnabled = false
+                    ),
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
 
-            ExpressiveSection(stringResource(R.string.mapsMerge_map_objects)) {
+            if (useMiuix) {
+                MiuixGlassCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    MiuixText(
+                        text = stringResource(R.string.mapsMerge_map_objects),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                    CheckboxPreference(
+                        title = stringResource(R.string.mapsMerge_map_objects_spawnpoints),
+                        checked = mapToMerge.mergeSpawnpoints,
+                        onCheckedChange = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            mapToMerge.mergeSpawnpoints = it
+                            onUpdateState()
+                        }
+                    )
+                    CheckboxPreference(
+                        title = stringResource(R.string.mapsMerge_map_objects_racingCheckpoints),
+                        checked = mapToMerge.mergeRacingCheckpoints,
+                        onCheckedChange = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            mapToMerge.mergeRacingCheckpoints = it
+                            onUpdateState()
+                        }
+                    )
+                    CheckboxPreference(
+                        title = stringResource(R.string.mapsMerge_map_objects_tdmSpawnpoints),
+                        checked = mapToMerge.mergeTDMSpawnpoints,
+                        onCheckedChange = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            mapToMerge.mergeTDMSpawnpoints = it
+                            onUpdateState()
+                        }
+                    )
+                }
+            } else ExpressiveSection(stringResource(R.string.mapsMerge_map_objects)) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier
-                        .padding(horizontal = 12.dp)
+                    modifier = Modifier.padding(horizontal = 12.dp)
                 ) {
-                    fun chipLeadingIcon(checked: Boolean): (@Composable () -> Unit)? = if (checked) { {
-                        ChipIcon(
-                            painter = rememberVectorPainter(Icons.Default.Check)
-                        )
-                    } } else null
-
                     FilterChip(
                         selected = mapToMerge.mergeSpawnpoints,
-                        label = {
-                            Text(stringResource(R.string.mapsMerge_map_objects_spawnpoints))
-                        },
-                        leadingIcon = chipLeadingIcon(mapToMerge.mergeSpawnpoints),
+                        label = { Text(stringResource(R.string.mapsMerge_map_objects_spawnpoints)) },
                         onClick = {
                             mapToMerge.mergeSpawnpoints = !mapToMerge.mergeSpawnpoints
                             onUpdateState()
                         }
                     )
-
                     FilterChip(
                         selected = mapToMerge.mergeRacingCheckpoints,
-                        label = {
-                            Text(stringResource(R.string.mapsMerge_map_objects_racingCheckpoints))
-                        },
-                        leadingIcon = chipLeadingIcon(mapToMerge.mergeRacingCheckpoints),
+                        label = { Text(stringResource(R.string.mapsMerge_map_objects_racingCheckpoints)) },
                         onClick = {
                             mapToMerge.mergeRacingCheckpoints = !mapToMerge.mergeRacingCheckpoints
                             onUpdateState()
                         }
                     )
-
                     FilterChip(
                         selected = mapToMerge.mergeTDMSpawnpoints,
-                        label = {
-                            Text(stringResource(R.string.mapsMerge_map_objects_tdmSpawnpoints))
-                        },
-                        leadingIcon = chipLeadingIcon(mapToMerge.mergeTDMSpawnpoints),
+                        label = { Text(stringResource(R.string.mapsMerge_map_objects_tdmSpawnpoints)) },
                         onClick = {
                             mapToMerge.mergeTDMSpawnpoints = !mapToMerge.mergeTDMSpawnpoints
                         }
