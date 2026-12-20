@@ -37,6 +37,7 @@ import dev.chrisbanes.haze.rememberHazeState
 import io.github.aliernfrog.shared.data.ReleaseInfo
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixStatusBadge
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
 import io.github.aliernfrog.shared.ui.component.AppTopBar
@@ -191,29 +192,20 @@ private fun UpdateNotification(
     ) {
         val latestUpdate = availableUpdates.firstOrNull()
         if (LocalMiuixUiEnabled.current) {
-            androidx.compose.foundation.layout.Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                MiuixStatusBadge("NEW") {
-                    androidx.compose.material.icons.Icons.Rounded.Update.let { icon ->
-                        top.yukonga.miuix.kmp.basic.Icon(imageVector = icon, contentDescription = null)
+            ArrowPreference(
+                title = sharedStringResource(SharedString::settingsUpdateNotificationUpdateAvailable)
+                    .replace("{VERSION}", latestUpdate?.versionName.toString()),
+                summary = sharedStringResource(SharedString::settingsUpdateNotificationDescription),
+                startAction = {
+                    MiuixStatusBadge("NEW") {
+                        top.yukonga.miuix.kmp.basic.Icon(
+                            imageVector = Icons.Rounded.Update,
+                            contentDescription = null
+                        )
                     }
-                }
-                androidx.compose.foundation.layout.Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
-                    top.yukonga.miuix.kmp.basic.Text(
-                        text = sharedStringResource(SharedString::settingsUpdateNotificationUpdateAvailable)
-                            .replace("{VERSION}", latestUpdate?.versionName.toString())
-                    )
-                    top.yukonga.miuix.kmp.basic.Text(
-                        text = sharedStringResource(SharedString::settingsUpdateNotificationDescription)
-                    )
-                }
-                top.yukonga.miuix.kmp.basic.TextButton(
-                    text = sharedStringResource(SharedString::actionView),
-                    onClick = onClick
-                )
-            }
+                },
+                onClick = onClick
+            )
         } else ExpressiveButtonRow(
             title = sharedStringResource(SharedString::settingsUpdateNotificationUpdateAvailable)
                 .replace("{VERSION}", latestUpdate?.versionName.toString()),
