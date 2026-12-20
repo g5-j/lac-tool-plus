@@ -5,12 +5,15 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Rect
 import top.yukonga.miuix.kmp.basic.Badge
 import top.yukonga.miuix.kmp.basic.BadgedBox
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.glass.GlassCard
+import top.yukonga.miuix.kmp.glass.GlassPopup
+import top.yukonga.miuix.kmp.glass.GlassPopupItem
 
 @Composable
 fun MiuixTextInput(
@@ -68,4 +71,43 @@ fun MiuixGlassCard(
     content: @Composable () -> Unit
 ) {
     GlassCard(modifier = modifier) { content() }
+}
+
+data class MiuixGlassMenuItem(
+    val text: String,
+    val onClick: () -> Unit,
+    val summary: String? = null,
+    val enabled: Boolean = true,
+    val selected: Boolean = false
+)
+
+@Composable
+fun MiuixGlassPopupMenu(
+    show: Boolean,
+    anchorBounds: Rect,
+    items: List<MiuixGlassMenuItem>,
+    onDismissRequest: () -> Unit
+) {
+    if (!LocalMiuixUiEnabled.current) return
+    GlassPopup(
+        show = show,
+        onDismissRequest = onDismissRequest,
+        anchorBounds = anchorBounds,
+        backdrop = LocalMiuixBackdrop.current
+    ) {
+        items.forEach { item ->
+            GlassPopupItem(
+                text = item.text,
+                summary = item.summary,
+                enabled = item.enabled,
+                selected = item.selected,
+                onClick = {
+                    if (item.enabled) {
+                        item.onClick()
+                        onDismissRequest()
+                    }
+                }
+            )
+        }
+    }
 }
