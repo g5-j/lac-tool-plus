@@ -34,11 +34,11 @@ import io.github.aliernfrog.pftool_shared.impl.Progress
 import io.github.aliernfrog.pftool_shared.ui.component.HorizontalProgressIndicatorWithText
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
-import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
@@ -74,7 +74,7 @@ fun ProgressDialog(
                 MiuixText(
                     text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait)
                 )
-                LinearProgressIndicator(
+                MiuixProgressIndicator(
                     progress = progress?.takeIf { !it.finished }?.float,
                     modifier = Modifier.padding(top = 16.dp)
                 )
