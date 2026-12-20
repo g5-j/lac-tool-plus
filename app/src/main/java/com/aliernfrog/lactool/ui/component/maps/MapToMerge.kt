@@ -185,6 +185,7 @@ fun MapToMerge(
                         label = { Text(stringResource(R.string.mapsMerge_map_objects_tdmSpawnpoints)) },
                         onClick = {
                             mapToMerge.mergeTDMSpawnpoints = !mapToMerge.mergeTDMSpawnpoints
+                            onUpdateState()
                         }
                     )
                 }
