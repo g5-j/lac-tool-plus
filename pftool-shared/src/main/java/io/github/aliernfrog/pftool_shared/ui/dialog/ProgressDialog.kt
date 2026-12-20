@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.pftool_shared.impl.Progress
@@ -51,6 +53,7 @@ fun ProgressDialog(
     progress: Progress?,
     onDismissRequest: () -> Unit
 ) {
+    val hapticFeedback = LocalHapticFeedback.current
     var showDismissButton by remember { mutableStateOf(false) }
     val isIndeterminate = progress?.percentage == null || progress.finished
 
@@ -86,7 +89,10 @@ fun ProgressDialog(
                     modifier = Modifier.align(Alignment.End)
                 ) {
                     GlassDialogButton(
-                        onClick = ::dismissDialog,
+                        onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                            dismissDialog()
+                        },
                         role = GlassDialogButtonRole.Destructive
                     ) {
                         MiuixText(sharedStringResource(SharedString::actionCancel))
