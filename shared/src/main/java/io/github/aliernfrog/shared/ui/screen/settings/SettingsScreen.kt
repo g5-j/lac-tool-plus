@@ -36,6 +36,7 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.aliernfrog.shared.data.ReleaseInfo
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixStatusBadge
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
 import io.github.aliernfrog.shared.ui.component.AppTopBar
@@ -189,7 +190,31 @@ private fun UpdateNotification(
         exit = fadeOut() + shrinkVertically()
     ) {
         val latestUpdate = availableUpdates.firstOrNull()
-        ExpressiveButtonRow(
+        if (LocalMiuixUiEnabled.current) {
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                MiuixStatusBadge("NEW") {
+                    androidx.compose.material.icons.Icons.Rounded.Update.let { icon ->
+                        top.yukonga.miuix.kmp.basic.Icon(imageVector = icon, contentDescription = null)
+                    }
+                }
+                androidx.compose.foundation.layout.Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+                    top.yukonga.miuix.kmp.basic.Text(
+                        text = sharedStringResource(SharedString::settingsUpdateNotificationUpdateAvailable)
+                            .replace("{VERSION}", latestUpdate?.versionName.toString())
+                    )
+                    top.yukonga.miuix.kmp.basic.Text(
+                        text = sharedStringResource(SharedString::settingsUpdateNotificationDescription)
+                    )
+                }
+                top.yukonga.miuix.kmp.basic.TextButton(
+                    text = sharedStringResource(SharedString::actionView),
+                    onClick = onClick
+                )
+            }
+        } else ExpressiveButtonRow(
             title = sharedStringResource(SharedString::settingsUpdateNotificationUpdateAvailable)
                 .replace("{VERSION}", latestUpdate?.versionName.toString()),
             description = sharedStringResource(SharedString::settingsUpdateNotificationDescription),
