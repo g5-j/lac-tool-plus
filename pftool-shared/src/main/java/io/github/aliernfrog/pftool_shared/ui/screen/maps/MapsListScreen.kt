@@ -380,14 +380,24 @@ fun MapsListScreen(
                 modifier = Modifier.fillMaxSize()
             ) { page ->
                 val segment = mapsListSegments[page]
-                val mapsToShow = vm.getMapsForSegment(segment)
-                    .filter { it.name.contains(searchQuery, ignoreCase = true) }
-                    .sortedWith { m1, m2 ->
-                        ListSorting.entries[listViewOptions.sorting.value].comparator.compare(m1.file, m2.file)
-                    }
-                    .let {
-                        if (listViewOptions.sortingReversed.value) it.reversed() else it
-                    }
+                val segmentMaps = vm.getMapsForSegment(segment)
+                val sorting = listViewOptions.sorting.value
+                val sortingReversed = listViewOptions.sortingReversed.value
+                val mapsToShow = remember(
+                    segmentMaps,
+                    searchQuery,
+                    sorting,
+                    sortingReversed
+                ) {
+                    segmentMaps
+                        .filter { it.name.contains(searchQuery, ignoreCase = true) }
+                        .sortedWith { m1, m2 ->
+                            ListSorting.entries[sorting].comparator.compare(m1.file, m2.file)
+                        }
+                        .let {
+                            if (sortingReversed) it.reversed() else it
+                        }
+                }
 
                 val lazyListState = rememberLazyListState()
                 val lazyGridState = rememberLazyGridState()
