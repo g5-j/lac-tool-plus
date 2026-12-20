@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Rect
 import top.yukonga.miuix.kmp.basic.Badge
@@ -90,6 +92,7 @@ fun MiuixGlassPopupMenu(
     onDismissRequest: () -> Unit
 ) {
     if (!LocalMiuixUiEnabled.current) return
+    val haptic = LocalHapticFeedback.current
     GlassPopup(
         show = show,
         onDismissRequest = onDismissRequest,
@@ -104,6 +107,7 @@ fun MiuixGlassPopupMenu(
                 selected = item.selected,
                 onClick = {
                     if (item.enabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         item.onClick()
                         onDismissRequest()
                     }
