@@ -22,9 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
-import top.yukonga.miuix.kmp.utils.PressFeedbackType
 
 @Composable
 fun CardWithActions(
@@ -36,10 +35,8 @@ fun CardWithActions(
     content: @Composable ColumnScope.() -> Unit
 ) {
     if (LocalMiuixUiEnabled.current) {
-        MiuixCard(
+        MiuixGlassCard(
             modifier = modifier.width(IntrinsicSize.Max),
-            pressFeedbackType = PressFeedbackType.Sink,
-            showIndication = true
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
