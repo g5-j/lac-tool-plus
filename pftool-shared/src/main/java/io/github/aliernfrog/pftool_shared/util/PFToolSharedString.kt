@@ -140,6 +140,8 @@ data class PFToolSharedString(
     @StringRes val settingsStorageStorageAccessTypeShizukuDescription : Int,
     @StringRes val settingsStorageStorageAccessTypeAllFiles : Int,
     @StringRes val settingsStorageStorageAccessTypeAllFilesDescription : Int,
+    @StringRes val settingsStorageStorageAccessTypeRoot : Int,
+    @StringRes val settingsStorageStorageAccessTypeRootDescription : Int,
     @StringRes val settingsStorageFolders : Int,
     @StringRes val settingsStorageFoldersChoose : Int,
     @StringRes val settingsStorageFoldersRestoreDefault : Int,
