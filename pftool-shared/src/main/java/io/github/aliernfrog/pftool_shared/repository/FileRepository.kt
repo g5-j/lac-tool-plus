@@ -43,6 +43,7 @@ class FileRepository(
                 if (!rootAccessManager.isAvailable()) return null
                 val rootFile = RootFile(path)
                 if (!rootFile.isDirectory() && !rootFile.mkdirs()) return null
+                if (!rootFile.canReadWrite()) return null
                 rootFile
             }
 
