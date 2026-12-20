@@ -11,8 +11,11 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import top.yukonga.miuix.kmp.basic.Badge
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator as MiuixCircularProgressIndicatorBase
+import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator as MiuixInfiniteProgressIndicatorBase
 import top.yukonga.miuix.kmp.basic.BadgedBox
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.Text
@@ -71,6 +74,34 @@ fun MiuixProgressIndicator(
     LinearProgressIndicator(
         progress = progress?.coerceIn(0f, 1f),
         modifier = modifier
+    )
+}
+
+@Composable
+fun MiuixCircularProgressIndicator(
+    progress: Float?,
+    modifier: Modifier = Modifier,
+    size: Dp = 30.dp,
+    strokeWidth: Dp = 4.dp
+) {
+    MiuixCircularProgressIndicatorBase(
+        progress = progress?.coerceIn(0f, 1f),
+        modifier = modifier,
+        size = size,
+        strokeWidth = strokeWidth
+    )
+}
+
+@Composable
+fun MiuixInfiniteProgressIndicator(
+    modifier: Modifier = Modifier,
+    size: Dp = 20.dp,
+    color: Color = Color.Gray
+) {
+    MiuixInfiniteProgressIndicatorBase(
+        modifier = modifier,
+        size = size,
+        color = color
     )
 }
 
