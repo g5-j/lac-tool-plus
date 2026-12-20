@@ -80,7 +80,6 @@ class RootFile(val path: String) {
     fun createFile(name: String): RootFile? {
         val target = RootFile(path.trimEnd('/') + "/" + name)
         if (!command("touch -- " + RootAccessManager.quote(target.path)).isSuccess) return null
-        target.setMetadata(true, false)
         return target
     }
 
