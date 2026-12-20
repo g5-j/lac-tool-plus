@@ -77,6 +77,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -93,6 +95,8 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.aliernfrog.shared.ui.component.util.AnimatedContentShadowWorkaround
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.ui.theme.AppFABPadding
 import io.github.aliernfrog.shared.util.toggledHazeBlur
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
@@ -262,6 +266,7 @@ private fun MiuixFloatingBottomBar(
     floatingActionButton: (@Composable (Modifier, Boolean) -> Unit)?,
     fabMenu: (@Composable (Modifier) -> Unit)?
 ) {
+    val haptic = LocalHapticFeedback.current
     AnimatedVisibility(
         visible = visible,
         enter = slideInVertically(
@@ -300,9 +305,12 @@ private fun MiuixFloatingBottomBar(
                     },
                     selectedIndex = destinations.indexOf(selectedDestination).coerceAtLeast(0),
                     onSelect = { index ->
-                        destinations.getOrNull(index)?.let(onNavigateRequest)
+                        destinations.getOrNull(index)?.let {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onNavigateRequest(it)
+                        }
                     },
-                    backdrop = null,
+                    backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
                     modifier = Modifier
                         .padding(horizontal = 16.dp)
                         .then(if (floatingActionButton != null) Modifier.padding(end = 64.dp) else Modifier)
