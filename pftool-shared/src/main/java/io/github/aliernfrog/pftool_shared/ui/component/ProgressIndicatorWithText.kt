@@ -16,8 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.pftool_shared.impl.Progress
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun HorizontalProgressIndicatorWithText(
@@ -26,19 +29,24 @@ fun HorizontalProgressIndicatorWithText(
     textColor: Color = Color.Unspecified,
     indicatorColor: Color? = null
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
     ) {
-        CircularProgress(
-            progress = progress,
-            color = indicatorColor
-        )
-        Text(
-            text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
-            color = textColor
-        )
+        CircularProgress(progress = progress, color = indicatorColor)
+        if (useMiuix) {
+            MiuixText(
+                text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
+                color = textColor
+            )
+        } else {
+            Text(
+                text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
+                color = textColor
+            )
+        }
     }
 }
 
@@ -49,20 +57,26 @@ fun VerticalProgressIndicatorWithText(
     textColor: Color = Color.Unspecified,
     indicatorColor: Color? = null
 ) {
+    val useMiuix = LocalMiuixUiEnabled.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = modifier
     ) {
-        CircularProgress(
-            progress = progress,
-            color = indicatorColor
-        )
-        Text(
-            text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
-            color = textColor,
-            modifier = Modifier.padding(top = 8.dp)
-        )
+        CircularProgress(progress = progress, color = indicatorColor)
+        if (useMiuix) {
+            MiuixText(
+                text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
+                color = textColor,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        } else {
+            Text(
+                text = progress?.description ?: sharedStringResource(SharedString::infoPleaseWait),
+                color = textColor,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
     }
 }
 
@@ -73,6 +87,14 @@ private fun CircularProgress(
     modifier: Modifier = Modifier,
     color: Color? = null
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        MiuixProgressIndicator(
+            progress = progress?.float?.takeUnless { progress.finished },
+            modifier = modifier
+        )
+        return
+    }
+
     progress?.float.let {
         if (it == null || progress?.finished == true) return@let CircularWavyProgressIndicator(
             trackColor = color ?: ProgressIndicatorDefaults.circularIndeterminateTrackColor,
