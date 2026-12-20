@@ -349,6 +349,8 @@
     <string name="settings_storage_storageAccessType_shizuku_description">Use Shizuku or Sui to access storage</string>
     <string name="settings_storage_storageAccessType_allFiles">All files access (legacy)</string>
     <string name="settings_storage_storageAccessType_allFiles_description">Access all files, this may be easier to setup</string>
+    <string name="settings_storage_storageAccessType_root">Root (su)</string>
+    <string name="settings_storage_storageAccessType_root_description">Use an authorized su service such as KernelSU, APatch or Magisk to access Android/data and other selected folders</string>
     <string name="settings_storage_folders">Folders</string>
     <string name="settings_storage_folders_notSet">Not configured</string>
     <string name="settings_storage_folders_recommendedFolder">Recommended folder</string>
