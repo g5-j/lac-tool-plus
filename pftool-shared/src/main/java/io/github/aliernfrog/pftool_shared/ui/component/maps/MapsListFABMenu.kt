@@ -258,6 +258,7 @@ private fun DownloadMapFromURLDialog(
     onDownloadFinish: (File?) -> Unit
 ) {
     val context = LocalContext.current
+    val hapticFeedback = LocalHapticFeedback.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
 
@@ -328,7 +329,7 @@ private fun DownloadMapFromURLDialog(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassDialogButton(
                         onClick = {
-                            LocalHapticFeedback.current.performHapticFeedback(HapticFeedbackType.LongPress)
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                             onDismissRequest()
                         },
                         enabled = !isDownloading,
@@ -340,7 +341,7 @@ private fun DownloadMapFromURLDialog(
                     }
                     GlassDialogButton(
                         onClick = {
-                            LocalHapticFeedback.current.performHapticFeedback(HapticFeedbackType.LongPress)
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                             if (!isUrlValid || isDownloading) return@GlassDialogButton
                             scope.launch(Dispatchers.IO) {
                                 PFToolSharedUtil.cacheFile(
