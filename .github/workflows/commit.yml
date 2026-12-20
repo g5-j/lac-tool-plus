@@ -20,6 +20,23 @@ jobs:
           java-version: 25
           cache: gradle
 
+      - name: Prepare stable signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          test -n "$KEYSTORE_PASSWORD"
+          test -n "$KEYSTORE_ALIAS"
+          test -n "$KEY_PASSWORD"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/lactool-signing.jks"
+          echo "STABLE_SIGNING_STORE_PATH=$RUNNER_TEMP/lactool-signing.jks" >> "$GITHUB_ENV"
+          echo "STABLE_SIGNING_STORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "STABLE_SIGNING_KEY_ALIAS=$KEYSTORE_ALIAS" >> "$GITHUB_ENV"
+          echo "STABLE_SIGNING_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
 
