@@ -3,7 +3,6 @@ package io.github.aliernfrog.pftool_shared.impl
 import java.io.FilterOutputStream
 import java.io.InputStream
 import java.io.OutputStream
-import java.util.concurrent.TimeUnit
 
 class RootFile(val path: String) {
     val name: String get() = path.trimEnd('/').substringAfterLast('/')
@@ -71,7 +70,7 @@ class RootFile(val path: String) {
             object : java.io.FilterInputStream(process.inputStream) {
                 override fun close() {
                     super.close()
-                    if (!process.waitFor(30, TimeUnit.SECONDS)) process.destroy()
+                    process.waitFor()
                 }
             }
         } catch (_: Exception) { null }
@@ -86,7 +85,7 @@ class RootFile(val path: String) {
             object : FilterOutputStream(process.outputStream) {
                 override fun close() {
                     super.close()
-                    if (!process.waitFor(30, TimeUnit.SECONDS)) { process.destroy(); process.waitFor() }
+                    process.waitFor()
                     if (process.exitValue() != 0) throw java.io.IOException("Root write failed: exit ${process.exitValue()}")
                 }
             }
