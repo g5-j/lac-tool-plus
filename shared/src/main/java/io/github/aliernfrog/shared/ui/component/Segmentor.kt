@@ -146,9 +146,6 @@ fun Modifier.verticalSegmentedShape(
 ): Modifier {
     val isStart = index == 0
     val isEnd = index == totalSize - 1
-    if (LocalMiuixUiEnabled.current) {
-        return this.padding(top = if (isStart) 0.dp else 8.dp)
-    }
     return this
         .padding(top = if (isStart) 0.dp else spacing)
         .clip(RoundedCornerShape(
