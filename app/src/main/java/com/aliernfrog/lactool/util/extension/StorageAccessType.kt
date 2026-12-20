@@ -2,10 +2,12 @@ package com.aliernfrog.lactool.util.extension
 
 import com.aliernfrog.lactool.util.manager.PreferenceManager
 import io.github.aliernfrog.pftool_shared.enum.StorageAccessType
+import io.github.aliernfrog.pftool_shared.impl.RootAccessManager
 import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.di.getKoinInstance
 
 fun StorageAccessType.enable() {
+    if (this == StorageAccessType.ROOT && !getKoinInstance<RootAccessManager>().isAvailable()) return
     val prefs = getKoinInstance<PreferenceManager>()
     prefs.storageAccessType.value = this.ordinal
 
