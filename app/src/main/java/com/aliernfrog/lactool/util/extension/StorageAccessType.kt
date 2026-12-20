@@ -16,7 +16,7 @@ fun StorageAccessType.enable() {
     folderPrefs.forEach { pref ->
         pref.value = when (this) {
             StorageAccessType.SAF -> PFToolSharedUtil.getTreeUriForPath(pref.value).toString()
-            StorageAccessType.SHIZUKU, StorageAccessType.ALL_FILES -> PFToolSharedUtil.getFilePath(pref.value)
+            StorageAccessType.SHIZUKU, StorageAccessType.ROOT, StorageAccessType.ALL_FILES -> PFToolSharedUtil.getFilePath(pref.value)
         }
     }
 }
