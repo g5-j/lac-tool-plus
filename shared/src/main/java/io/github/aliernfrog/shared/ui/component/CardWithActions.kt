@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
+import top.yukonga.miuix.kmp.basic.Card as MiuixCard
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.utils.PressFeedbackType
 
 @Composable
 fun CardWithActions(
@@ -32,45 +35,62 @@ fun CardWithActions(
     buttons: (@Composable RowScope.() -> Unit)?,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
-        shape = AppComponentShape,
-        colors = colors,
-        modifier = modifier.width(IntrinsicSize.Max)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+    if (LocalMiuixUiEnabled.current) {
+        MiuixCard(
+            modifier = modifier.width(IntrinsicSize.Max),
+            pressFeedbackType = PressFeedbackType.Sink,
+            showIndication = true
         ) {
-            if (title != null || icon != null) Row(
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                icon?.let {
-                    Icon(
-                        painter = it,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 8.dp)
-                    )
+                if (title != null || icon != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                    icon?.let {
+                        Icon(painter = it, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                    }
+                    title?.let { MiuixText(text = it) }
                 }
-                title?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.titleLarge
+                content()
+                buttons?.let {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.align(Alignment.End),
+                        content = it
                     )
                 }
             }
-
-            content()
-
-            buttons?.let {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.align(Alignment.End),
-                    content = it
-                )
+        }
+    } else {
+        Card(
+            shape = AppComponentShape,
+            colors = colors,
+            modifier = modifier.width(IntrinsicSize.Max)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (title != null || icon != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                    icon?.let {
+                        Icon(painter = it, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                    }
+                    title?.let {
+                        Text(text = it, style = MaterialTheme.typography.titleLarge)
+                    }
+                }
+                content()
+                buttons?.let {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.align(Alignment.End),
+                        content = it
+                    )
+                }
             }
         }
     }
