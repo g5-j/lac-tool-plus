@@ -14,6 +14,17 @@ try {
     logger.warn("Failed to load local.properties: ", t)
 }
 
+val stableSigningStorePath = System.getenv("STABLE_SIGNING_STORE_PATH")
+val stableSigningStorePassword = System.getenv("STABLE_SIGNING_STORE_PASSWORD")
+val stableSigningKeyAlias = System.getenv("STABLE_SIGNING_KEY_ALIAS")
+val stableSigningKeyPassword = System.getenv("STABLE_SIGNING_KEY_PASSWORD")
+val hasStableSigning = listOf(
+    stableSigningStorePath,
+    stableSigningStorePassword,
+    stableSigningKeyAlias,
+    stableSigningKeyPassword
+).all { !it.isNullOrBlank() }
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -41,6 +52,15 @@ android {
         generateLocaleConfig = true
     }
 
+    signingConfigs {
+        if (hasStableSigning) create("stable") {
+            storeFile = file(stableSigningStorePath!!)
+            storePassword = stableSigningStorePassword
+            keyAlias = stableSigningKeyAlias
+            keyPassword = stableSigningKeyPassword
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -49,6 +69,8 @@ android {
         }
 
         debug {
+            signingConfig = signingConfigs.findByName("stable")
+                ?: signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             resValue("string", "app_name", "LAC Tool Debug")
             versionNameSuffix = "-debug"
