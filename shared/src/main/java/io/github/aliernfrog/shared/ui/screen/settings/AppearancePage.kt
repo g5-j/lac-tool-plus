@@ -266,7 +266,7 @@ fun AppearancePage(
                         },
                         enabled = supportsMaterialYou,
                         checked = materialYouPref.value,
-                        onCheckedChange = { performSelectionHaptic(); materialYouPref.value = it }
+                        onCheckedChange = { materialYouPref.value = it }
                     )
                 }, {
                     ExpressiveSwitchRow(
@@ -279,7 +279,7 @@ fun AppearancePage(
                             )
                         },
                         checked = pitchBlackPref.value,
-                        onCheckedChange = { performSelectionHaptic(); pitchBlackPref.value = it }
+                        onCheckedChange = { pitchBlackPref.value = it }
                     )
                 },
                 modifier = Modifier.padding(horizontal = 12.dp)
@@ -301,7 +301,7 @@ fun AppearancePage(
                             )
                         },
                         checked = blurPref.value,
-                        onCheckedChange = { performSelectionHaptic(); blurPref.value = it }
+                        onCheckedChange = { blurPref.value = it }
                     )
                 },
                 bottomGradientPref?.let { pref ->
@@ -322,7 +322,7 @@ fun AppearancePage(
                                 )
                             },
                             checked = pref.value,
-                            onCheckedChange = { performSelectionHaptic(); pref.value = it }
+                            onCheckedChange = { pref.value = it }
                         )
                     }
                 }
