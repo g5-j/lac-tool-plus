@@ -1,6 +1,7 @@
 package io.github.aliernfrog.pftool_shared.ui.screen.maps
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +58,9 @@ import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppSmallTopBar
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.FilledIconButtonWithTooltip
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
@@ -65,6 +69,7 @@ import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
 import io.github.aliernfrog.shared.ui.theme.AppComponentShape
 import io.github.aliernfrog.shared.util.extension.clickableWithColor
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun MapDetailsScreen(
@@ -127,24 +132,30 @@ fun MapDetailsScreen(
                         .heightIn(min = 150.dp, max = 150.dp)
                 )
             }, {
-                TextField(
-                    value = mapNameEdit.value,
-                    onValueChange = {
-                        mapNameEdit.value = it.replace("\n", "")
-                    },
-                    label = {
-                        Text(sharedStringResource(PFToolSharedString::mapsMapName))
-                    },
-                    placeholder = { Text(map.name) },
-                    singleLine = true,
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.TextFields,
-                            contentDescription = null
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixTextInput(
+                        value = mapNameEdit.value,
+                        onValueChange = { mapNameEdit.value = it.replace("\n", "") },
+                        label = sharedStringResource(PFToolSharedString::mapsMapName),
+                        singleLine = true,
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Rounded.TextFields, contentDescription = null)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                } else {
+                    TextField(
+                        value = mapNameEdit.value,
+                        onValueChange = { mapNameEdit.value = it.replace("\n", "") },
+                        label = { Text(sharedStringResource(PFToolSharedString::mapsMapName)) },
+                        placeholder = { Text(map.name) },
+                        singleLine = true,
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Rounded.TextFields, contentDescription = null)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }, modifier = Modifier.padding(
                 start = 12.dp,
                 end = 12.dp,
@@ -152,35 +163,46 @@ fun MapDetailsScreen(
             ))
 
             FadeVisibility(visible = showMapNameFieldGuide) {
-                OutlinedCard(
-                    onClick = onDismissMapNameFieldGuide,
-                    shape = AppComponentShape,
-                    modifier = Modifier.padding(
-                        horizontal = 12.dp,
-                        vertical = 4.dp
-                    )
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(
-                            horizontal = 12.dp,
-                            vertical = 8.dp
-                        )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixGlassCard(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                            .clickable(onClick = onDismissMapNameFieldGuide)
                     ) {
-                        Icon(Icons.Rounded.TipsAndUpdates, contentDescription = null)
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(1.dp)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                         ) {
-                            Text(
-                                text = sharedStringResource(PFToolSharedString::mapsMapNameGuide),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                            Text(
-                                text = sharedStringResource(PFToolSharedString::actionTapToDismiss),
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.alpha(0.7f)
-                            )
+                            Icon(Icons.Rounded.TipsAndUpdates, contentDescription = null)
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                MiuixText(text = sharedStringResource(PFToolSharedString::mapsMapNameGuide))
+                                MiuixText(text = sharedStringResource(PFToolSharedString::actionTapToDismiss))
+                            }
+                        }
+                    }
+                } else {
+                    OutlinedCard(
+                        onClick = onDismissMapNameFieldGuide,
+                        shape = AppComponentShape,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Icon(Icons.Rounded.TipsAndUpdates, contentDescription = null)
+                            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(
+                                    text = sharedStringResource(PFToolSharedString::mapsMapNameGuide),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                Text(
+                                    text = sharedStringResource(PFToolSharedString::actionTapToDismiss),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.alpha(0.7f)
+                                )
+                            }
                         }
                     }
                 }
@@ -241,24 +263,51 @@ fun MapDetailsScreen(
                 action != renameAction && action != duplicateAction
             }.map { action -> {
                 FadeVisibility(visible = action.availableFor(map)) {
-                    ExpressiveButtonRow(
-                        title = stringResource(action.longLabel),
-                        description = action.description?.let {
-                            stringResource(it)
-                        },
-                        icon = {
-                            ExpressiveRowIcon(
-                                painter = rememberVectorPainter(action.icon),
-                                containerColor = if (action.destructive) MaterialTheme.colorScheme.error
-                                else MaterialTheme.colorScheme.primaryContainer
-                            )
-                        },
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = if (action.destructive) MaterialTheme.colorScheme.error
-                        else contentColorFor(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    ) { scope.launch {
-                        action.execute(context, listOf(map), DefaultMapActionArguments(mapName = mapNameEdit.value))
-                    } }
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixGlassCard(
+                            modifier = Modifier.fillMaxWidth().clickable {
+                                scope.launch {
+                                    action.execute(context, listOf(map), DefaultMapActionArguments(mapName = mapNameEdit.value))
+                                }
+                            }
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = action.icon,
+                                    contentDescription = null,
+                                    tint = if (action.destructive) MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.primary
+                                )
+                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    MiuixText(text = stringResource(action.longLabel))
+                                    action.description?.let { MiuixText(text = stringResource(it)) }
+                                }
+                            }
+                        }
+                    } else {
+                        ExpressiveButtonRow(
+                            title = stringResource(action.longLabel),
+                            description = action.description?.let { stringResource(it) },
+                            icon = {
+                                ExpressiveRowIcon(
+                                    painter = rememberVectorPainter(action.icon),
+                                    containerColor = if (action.destructive) MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.primaryContainer
+                                )
+                            },
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = if (action.destructive) MaterialTheme.colorScheme.error
+                            else contentColorFor(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        ) {
+                            scope.launch {
+                                action.execute(context, listOf(map), DefaultMapActionArguments(mapName = mapNameEdit.value))
+                            }
+                        }
+                    }
                 }
             } }
 
