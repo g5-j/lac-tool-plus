@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.pftool_shared.impl.Progress
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
-import io.github.aliernfrog.shared.ui.component.MiuixProgressIndicator
+import io.github.aliernfrog.shared.ui.component.MiuixCircularProgressIndicator
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
@@ -88,7 +88,7 @@ private fun CircularProgress(
     color: Color? = null
 ) {
     if (LocalMiuixUiEnabled.current) {
-        MiuixProgressIndicator(
+        MiuixCircularProgressIndicator(
             progress = progress?.let { current -> current.float.takeUnless { current.finished } },
             modifier = modifier
         )
