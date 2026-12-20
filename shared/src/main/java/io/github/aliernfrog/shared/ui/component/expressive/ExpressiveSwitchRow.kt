@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.preference.SwitchPreference
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,6 +27,17 @@ fun ExpressiveSwitchRow(
     iconSize: Dp = ROW_DEFAULT_ICON_SIZE,
     onCheckedChange: (Boolean) -> Unit
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        SwitchPreference(
+            title = title,
+            summary = description,
+            enabled = enabled,
+            checked = checked,
+            onCheckedChange = onCheckedChange
+        )
+        return
+    }
+
     val interactionSource = remember { MutableInteractionSource() }
 
     ExpressiveButtonRow(
