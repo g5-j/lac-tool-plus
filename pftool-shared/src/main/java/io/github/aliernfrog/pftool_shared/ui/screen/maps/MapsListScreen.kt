@@ -77,12 +77,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -111,6 +114,8 @@ import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixInfiniteProgressIndicator
+import io.github.aliernfrog.shared.ui.component.MiuixGlassMenuItem
+import io.github.aliernfrog.shared.ui.component.MiuixGlassPopupMenu
 import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.SEGMENTOR_DEFAULT_ROUNDNESS
 import io.github.aliernfrog.shared.ui.component.SEGMENTOR_SMALL_ROUNDNESS
@@ -170,6 +175,7 @@ fun MapsListScreen(
     val gridMaxLineSpanPref = listViewOptions.gridMaxLineSpanGroup.getCurrent()
     val listStyle = ListStyle.entries[listStylePref.value]
     var multiSelectionDropdownShown by remember { mutableStateOf(false) }
+    var multiSelectionAnchorBounds by remember { mutableStateOf(Rect.Zero) }
     var areAllShownMapsSelected by remember { mutableStateOf(false) }
     var showFABLabel by remember { mutableStateOf(true) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -271,7 +277,11 @@ fun MapsListScreen(
                                     }
                                 }
                             )
-                            if (showMultiSelectionActions) Box {
+                            if (showMultiSelectionActions) Box(
+                                modifier = Modifier.onGloballyPositioned {
+                                    multiSelectionAnchorBounds = it.boundsInWindow()
+                                }
+                            ) {
                                 IconButtonWithTooltip(
                                     icon = rememberVectorPainter(Icons.Default.MoreVert),
                                     contentDescription = sharedStringResource(PFToolSharedString::actionMore),
@@ -280,6 +290,7 @@ fun MapsListScreen(
                                 )
                                 MultiSelectionDropdown(
                                     expanded = multiSelectionDropdownShown,
+                                    anchorBounds = multiSelectionAnchorBounds,
                                     maps = selectedMaps,
                                     actions = mapActions.filter { action ->
                                         action.availableForMultiSelection && !selectedMaps.any { map ->
@@ -678,35 +689,57 @@ private fun Search(
 @Composable
 private fun MultiSelectionDropdown(
     expanded: Boolean,
+    anchorBounds: Rect,
     maps: List<IMapFile>,
     actions: List<MapAction>,
     onDismissRequest: (clearSelection: Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    if (maps.isNotEmpty()) DropdownMenu(
-        expanded = expanded,
-        onDismissRequest = { onDismissRequest(false) }
-    ) {
-        actions.forEach { action ->
-            DropdownMenuItem(
-                text = { Text(stringResource(action.shortLabel)) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = action.icon,
-                        contentDescription = null
-                    )
-                },
-                colors = if (action.destructive) MenuDefaults.itemColors(
-                    textColor = MaterialTheme.colorScheme.error,
-                    leadingIconColor = MaterialTheme.colorScheme.error
-                ) else MenuDefaults.itemColors(),
-                onClick = { scope.launch {
-                    onDismissRequest(false)
-                    action.execute(context, maps.toList(), DefaultMapActionArguments())
-                    onDismissRequest(true) // clear selection
-                } }
-            )
+    if (maps.isEmpty()) return
+
+    if (LocalMiuixUiEnabled.current) {
+        MiuixGlassPopupMenu(
+            show = expanded,
+            anchorBounds = anchorBounds,
+            items = actions.map { action ->
+                MiuixGlassMenuItem(
+                    text = context.getString(action.shortLabel),
+                    summary = null,
+                    onClick = {
+                        scope.launch {
+                            action.execute(context, maps.toList(), DefaultMapActionArguments())
+                            onDismissRequest(true)
+                        }
+                    }
+                )
+            },
+            onDismissRequest = { onDismissRequest(false) }
+        )
+    } else {
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { onDismissRequest(false) }
+        ) {
+            actions.forEach { action ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(action.shortLabel)) },
+                    leadingIcon = {
+                        Icon(imageVector = action.icon, contentDescription = null)
+                    },
+                    colors = if (action.destructive) MenuDefaults.itemColors(
+                        textColor = MaterialTheme.colorScheme.error,
+                        leadingIconColor = MaterialTheme.colorScheme.error
+                    ) else MenuDefaults.itemColors(),
+                    onClick = {
+                        scope.launch {
+                            onDismissRequest(false)
+                            action.execute(context, maps.toList(), DefaultMapActionArguments())
+                            onDismissRequest(true)
+                        }
+                    }
+                )
+            }
         }
     }
 }
