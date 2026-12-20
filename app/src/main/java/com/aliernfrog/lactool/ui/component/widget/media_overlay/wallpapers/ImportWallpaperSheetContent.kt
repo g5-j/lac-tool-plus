@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,11 +31,15 @@ import com.aliernfrog.lactool.domain.WallpapersState
 import io.github.aliernfrog.pftool_shared.impl.FileWrapper
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import kotlin.text.ifEmpty
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ImportWallpaperSheetContent(
     file: FileWrapper,
@@ -47,30 +52,44 @@ fun ImportWallpaperSheetContent(
     val originalName = remember { file.nameWithoutExtension }
     var importName by remember { mutableStateOf(originalName) }
 
-    OutlinedTextField(
-        value = importName,
-        onValueChange = { importName = it },
-        label = {
-            Text(stringResource(R.string.wallpapers_chosen_name))
-        },
-        placeholder = {
-            Text(originalName)
-        },
-        trailingIcon = {
-            Crossfade(importName != originalName) { enabled ->
-                IconButtonWithTooltip(
-                    icon = rememberVectorPainter(Icons.Default.Restore),
-                    contentDescription = stringResource(R.string.wallpapers_chosen_name_reset),
-                    onClick = { importName = originalName },
-                    enabled = enabled
-                )
-            }
-        },
-        singleLine = true,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-    )
+    if (LocalMiuixUiEnabled.current) {
+        MiuixTextInput(
+            value = importName,
+            onValueChange = { importName = it },
+            label = stringResource(R.string.wallpapers_chosen_name),
+            singleLine = true,
+            trailingIcon = {
+                Crossfade(importName != originalName) { enabled ->
+                    IconButtonWithTooltip(
+                        icon = rememberVectorPainter(Icons.Default.Restore),
+                        contentDescription = stringResource(R.string.wallpapers_chosen_name_reset),
+                        onClick = { importName = originalName },
+                        enabled = enabled
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+        )
+    } else {
+        OutlinedTextField(
+            value = importName,
+            onValueChange = { importName = it },
+            label = { Text(stringResource(R.string.wallpapers_chosen_name)) },
+            placeholder = { Text(originalName) },
+            trailingIcon = {
+                Crossfade(importName != originalName) { enabled ->
+                    IconButtonWithTooltip(
+                        icon = rememberVectorPainter(Icons.Default.Restore),
+                        contentDescription = stringResource(R.string.wallpapers_chosen_name_reset),
+                        onClick = { importName = originalName },
+                        enabled = enabled
+                    )
+                }
+            },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+        )
+    }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
@@ -78,19 +97,32 @@ fun ImportWallpaperSheetContent(
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 8.dp)
     ) {
-        Button(
-            shapes = ButtonDefaults.shapes(),
-            onClick = { scope.launch {
+        val importAction = {
+            scope.launch {
                 wallpapersState.importWallpaper(
                     file = file,
                     withName = importName.ifEmpty { originalName },
                     context = context
                 )
                 onDismissMediaOverlayRequest()
-            } }
-        ) {
-            ButtonIcon(rememberVectorPainter(Icons.Default.Download))
-            Text(stringResource(R.string.wallpapers_chosen_import))
+            }
+        }
+        if (LocalMiuixUiEnabled.current) {
+            SizedButton(
+                onClick = importAction,
+                size = ButtonDefaults.MediumContainerHeight
+            ) { _, _, _ ->
+                ButtonIcon(rememberVectorPainter(Icons.Default.Download))
+                MiuixText(text = stringResource(R.string.wallpapers_chosen_import))
+            }
+        } else {
+            Button(
+                shapes = ButtonDefaults.shapes(),
+                onClick = importAction
+            ) {
+                ButtonIcon(rememberVectorPainter(Icons.Default.Download))
+                Text(stringResource(R.string.wallpapers_chosen_import))
+            }
         }
     }
 }
