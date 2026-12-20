@@ -45,13 +45,14 @@ class MapEditorState(
         val content = editor.applyChanges()
         if (!hasHoloSign) return content
 
-        val lines = content.split("\\n").toMutableList()
+        val lines = content.split("\n").toMutableList()
         val holoSignLine = lines.indexOfFirst { it.startsWith(holoSignPrefix) }
         if (holoSignLine != -1) {
             lines[holoSignLine] = "$holoSignPrefix$holoSignCoordinates*$holoSignText"
         }
-        return lines.joinToString("\\n")
+        return lines.joinToString("\n")
     }
+
     private var _serverName by mutableStateOf(editor.serverName)
     var serverName: String?
         get() = _serverName
