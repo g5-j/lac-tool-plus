@@ -138,7 +138,7 @@ fun MapsEditScreen(
                     onNavigateRequest = onNavigateRequest
                 )
                 FadeVisibility(
-                    visible = editor.mapOptions.isNotEmpty()
+                    visible = editor.mapOptions.isNotEmpty() || editor.hasHoloSign
                 ) {
                     OptionsActions(editor)
                 }
@@ -403,6 +403,38 @@ private fun OptionsActions(
     ExpressiveSection(title = stringResource(R.string.mapsEdit_options)) {
         VerticalSegmentor(
             {
+                if (mapEditor.hasHoloSign) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        TextField(
+                            value = mapEditor.holoSignCoordinates,
+                            onValueChange = {
+                                mapEditor.holoSignCoordinates = it
+                            },
+                            label = {
+                                Text(stringResource(R.string.mapsEdit_holoSign_coordinates))
+                            },
+                            singleLine = true,
+                            colors = getTextFieldColors(),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        TextField(
+                            value = mapEditor.holoSignText,
+                            onValueChange = {
+                                mapEditor.holoSignText = it
+                            },
+                            label = {
+                                Text(stringResource(R.string.mapsEdit_holoSign_text))
+                            },
+                            singleLine = true,
+                            colors = getTextFieldColors(),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            },
+            {
                 if (mapEditor.aiNavmeshObjects != null)
                     NavmeshObjectsInput()
             },
@@ -447,7 +479,7 @@ private fun MiscActions(
             ) {
                 scope.launch(Dispatchers.IO) {
                     FileUtil.openTextAsFile(
-                        text = mapEditor.editor.applyChanges(),
+                        text = mapEditor.applyChanges(),
                         context = context
                     )
                 }
