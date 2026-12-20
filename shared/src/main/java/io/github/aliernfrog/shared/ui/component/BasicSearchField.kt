@@ -35,6 +35,7 @@ fun BasicSearchField(
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     placeholder: (@Composable () -> Unit)? = null,
+    miuixLabel: String = "Search",
     color: Color = SearchBarDefaults.collapsedContainedSearchBarColor
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -43,7 +44,7 @@ fun BasicSearchField(
         MiuixTextInput(
             value = value,
             onValueChange = onValueChange,
-            label = "Search",
+            label = miuixLabel,
             singleLine = singleLine,
             useLabelAsPlaceholder = true,
             leadingIcon = leadingIcon,
