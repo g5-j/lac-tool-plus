@@ -44,12 +44,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import io.github.aliernfrog.pftool_shared.impl.IMapFile
 import io.github.aliernfrog.pftool_shared.ui.component.ImageButtonInfo
 import io.github.aliernfrog.shared.util.extension.combinedClickableWithColor
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import top.yukonga.miuix.kmp.basic.Checkbox as MiuixCheckbox
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun ListMapItem(
@@ -65,6 +69,7 @@ fun ListMapItem(
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
+    val useMiuix = LocalMiuixUiEnabled.current
     var headerHeight by remember { mutableStateOf(0.dp) }
 
     val isRTL = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -114,11 +119,17 @@ fun ListMapItem(
                     .weight(1f)
             )
             AnimatedContent(selected != null) {
-                if (it) Checkbox(
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                    checked = selected == true,
-                    onCheckedChange = onSelectedChange
-                )
+                if (it) {
+                    if (useMiuix) MiuixCheckbox(
+                        state = ToggleableState(selected == true),
+                        onClick = { onSelectedChange(selected != true) },
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    ) else Checkbox(
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                        checked = selected == true,
+                        onCheckedChange = onSelectedChange
+                    )
+                }
             }
         }
     }
@@ -179,7 +190,13 @@ fun GridMapItem(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, containerColor)))
                     .padding(top = 18.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
             ) {
-                Text(
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixText(
+                        text = map.name,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 2
+                    )
+                } else Text(
                     text = map.name,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 2,
@@ -201,10 +218,15 @@ fun GridMapItem(
                 targetState = selected != null,
                 modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
             ) {
-                if (it) Checkbox(
-                    checked = selected == true,
-                    onCheckedChange = onSelectedChange
-                )
+                if (it) {
+                    if (LocalMiuixUiEnabled.current) MiuixCheckbox(
+                        state = ToggleableState(selected == true),
+                        onClick = { onSelectedChange(selected != true) }
+                    ) else Checkbox(
+                        checked = selected == true,
+                        onCheckedChange = onSelectedChange
+                    )
+                }
             }
         }
     }
