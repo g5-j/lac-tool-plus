@@ -21,6 +21,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
@@ -40,6 +42,7 @@ fun DeleteConfirmationDialog(
     onDismissRequest: () -> Unit,
     onConfirmDelete: () -> Unit
 ) {
+    val hapticFeedback = LocalHapticFeedback.current
     if (LocalMiuixUiEnabled.current) {
         GlassDialog(
             show = true,
@@ -59,13 +62,19 @@ fun DeleteConfirmationDialog(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassDialogButton(
-                        onClick = onDismissRequest,
+                        onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onDismissRequest()
+                        },
                         modifier = Modifier.weight(1f)
                     ) {
                         MiuixText(sharedStringResource(SharedString::actionCancel))
                     }
                     GlassDialogButton(
-                        onClick = onConfirmDelete,
+                        onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onConfirmDelete()
+                        },
                         modifier = Modifier.weight(1f),
                         role = GlassDialogButtonRole.Destructive
                     ) {
