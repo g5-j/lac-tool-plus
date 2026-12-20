@@ -54,12 +54,20 @@ import io.github.aliernfrog.shared.data.getIconPainter
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.LocalMiuixBackdrop
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.ScrollableRow
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.SharedString
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.extension.resolveString
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -91,6 +99,116 @@ fun DocumentsUINotFoundDialog(
         ) {
             Text(sharedStringResource(SharedString::actionDismiss))
         }
+    }
+
+    if (LocalMiuixUiEnabled.current) {
+        GlassDialog(
+            show = true,
+            onDismissRequest = onDismissRequest,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+            title = sharedStringResource(PFToolSharedString::permissionsSAFDocumentsUiNotFound),
+            summary = sharedStringResource(
+                if (isDocumentsUiAvailable) PFToolSharedString::permissionsSAFDocumentsUiNotFoundDisabled
+                else PFToolSharedString::permissionsSAFDocumentsUiNotFoundUninstalled
+            )
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            ) {
+                if (!isDocumentsUiAvailable) DocumentsUIPackageMetadata.entries.forEach { metadata ->
+                    val command = "adb shell pm install-existing ${metadata.packageName}"
+                    val onClick: () -> Unit = { scope.launch {
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(null, command)))
+                        topToastState.showAndroidToast(
+                            text = context.getSharedString(PFToolSharedString::infoCopied),
+                            icon = Icons.Default.ContentCopy
+                        )
+                    } }
+                    MiuixGlassCard(
+                        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth().padding(8.dp)
+                        ) {
+                            IconButtonWithTooltip(
+                                icon = rememberVectorPainter(Icons.Rounded.ContentCopy),
+                                contentDescription = sharedStringResource(PFToolSharedString::actionCopy),
+                                modifier = Modifier.padding(end = 2.dp),
+                                onClick = onClick
+                            )
+                            MiuixText(text = command, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+
+                MiuixGlassCard(
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        supportLinksExpanded = !supportLinksExpanded
+                    }
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            MiuixText(
+                                text = sharedStringResource(PFToolSharedString::permissionsSAFDocumentsUiNotFoundHelp),
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                imageVector = Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                modifier = Modifier.rotate(expandArrowRotation)
+                            )
+                        }
+                        FadeVisibility(visible = supportLinksExpanded) {
+                            ScrollableRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                                modifier = Modifier.padding(top = 8.dp)
+                            ) {
+                                supportLinks.forEach { social ->
+                                    GlassDialogButton(onClick = { uriHandler.openUri(social.url) }) {
+                                        MiuixText(text = social.label.resolveString())
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (isDocumentsUiAvailable) {
+                        GlassDialogButton(
+                            onClick = onDismissRequest,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            MiuixText(text = sharedStringResource(SharedString::actionDismiss))
+                        }
+                        GlassDialogButton(
+                            onClick = {
+                                PFToolSharedUtil.launchDocumentsUIAppInfoPage(context)
+                                onDismissRequest()
+                            },
+                            modifier = Modifier.weight(1f),
+                            role = GlassDialogButtonRole.Primary
+                        ) {
+                            MiuixText(text = sharedStringResource(PFToolSharedString::permissionsSAFDocumentsUiNotFoundOpenAppInfo))
+                        }
+                    } else {
+                        GlassDialogButton(
+                            onClick = onDismissRequest,
+                            modifier = Modifier.fillMaxWidth(),
+                            role = GlassDialogButtonRole.Primary
+                        ) {
+                            MiuixText(text = sharedStringResource(SharedString::actionDismiss))
+                        }
+                    }
+                }
+            }
+        }
+        return
     }
 
     AlertDialog(
