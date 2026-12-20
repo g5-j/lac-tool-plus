@@ -293,7 +293,7 @@ class MapsEditViewModel(
         }
         withContext(Dispatchers.IO) {
             try {
-                val newContent = mapEditor!!.editor.applyChanges()
+                val newContent = mapEditor!!.applyChanges()
                 map.file.writeFile(newContent, context)
                 topToastState.showToast(
                     text = context.getString(R.string.mapsEdit_saved).replace("{NAME}", mapName),
