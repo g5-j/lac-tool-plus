@@ -7,6 +7,8 @@ import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class MapRepository(
@@ -17,44 +19,55 @@ class MapRepository(
 ) {
     private val _importedMaps = MutableStateFlow(listOf<IMapFile>())
     val importedMaps = _importedMaps.asStateFlow()
-
     private val _exportedMaps = MutableStateFlow(listOf<IMapFile>())
     val exportedMaps = _exportedMaps.asStateFlow()
-
     private val _sharedMaps = MutableStateFlow(listOf<IMapFile>())
     val sharedMaps = _sharedMaps.asStateFlow()
-
     private val _isLoading = MutableStateFlow(true)
     val isLoading = _isLoading.asStateFlow()
+    private val reloadMutex = Mutex()
 
-    fun getImportedMapsFile(context: Context): FileWrapper? = fileRepository.getFile(
-        path = importedMapsFinder.pathPref().value,
-        context = context
-    )
+    fun getImportedMapsFile(context: Context): FileWrapper? =
+        fileRepository.getFile(importedMapsFinder.pathPref().value, context)
 
-    fun getExportedMapsFile(context: Context): FileWrapper? = fileRepository.getFile(
-        path = exportedMapsFinder.pathPref().value,
-        context = context
-    )
+    fun getExportedMapsFile(context: Context): FileWrapper? =
+        fileRepository.getFile(exportedMapsFinder.pathPref().value, context)
 
-    suspend fun reloadMaps(context: Context) = withContext(Dispatchers.IO) {
-        _isLoading.value = true
-        mapOf(
-            importedMapsFinder to _importedMaps,
-            exportedMapsFinder to _exportedMaps
-        ).forEach { (finder, listStateFlow) ->
-            fileRepository.getFile(finder.pathPref().value, context)?.let { file ->
-                listStateFlow.value = file.listFiles()
-                    .filter { finder.isMapFile(it) }
-                    .map { getFileAsMapFile(it, context) }
+    suspend fun reloadMaps(context: Context) = reloadMutex.withLock {
+        withContext(Dispatchers.IO) {
+            _isLoading.value = true
+            try {
+                reloadSegment(importedMapsFinder, _importedMaps, context)
+                reloadSegment(exportedMapsFinder, _exportedMaps, context)
+            } finally {
+                _isLoading.value = false
             }
         }
-        _isLoading.value = false
     }
 
-    fun setSharedMaps(maps: List<IMapFile>) {
-        _sharedMaps.value = maps
+    private suspend fun reloadSegment(
+        finder: MapFileFinder,
+        state: MutableStateFlow<List<IMapFile>>,
+        context: Context
+    ) {
+        val directory = fileRepository.getFile(finder.pathPref().value, context)
+        if (directory == null) {
+            state.value = emptyList()
+            return
+        }
+        val previousByPath = state.value.associateBy { it.path }
+        val refreshed = directory.listFiles().asSequence()
+            .filter { finder.isMapFile(it) }
+            .map { file ->
+                val previous = previousByPath[file.path]
+                if (previous != null && previous.size == file.size &&
+                    previous.lastModified == file.lastModified) previous
+                else getFileAsMapFile(file, context)
+            }.toList()
+        state.value = refreshed
     }
+
+    fun setSharedMaps(maps: List<IMapFile>) { _sharedMaps.value = maps }
 }
 
 data class MapFileFinder(
