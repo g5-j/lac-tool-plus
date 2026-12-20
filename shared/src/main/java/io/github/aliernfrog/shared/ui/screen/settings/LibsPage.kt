@@ -127,7 +127,7 @@ fun LibsPage(
                                     MiuixText(text = it, modifier = Modifier.padding(top = 4.dp))
                                 }
                                 MiuixText(
-                                    text = "${Icons.Default.Balance.let { "" }}$licenses",
+                                    text = licenses,
                                     modifier = Modifier.padding(top = 8.dp)
                                 )
                             }
