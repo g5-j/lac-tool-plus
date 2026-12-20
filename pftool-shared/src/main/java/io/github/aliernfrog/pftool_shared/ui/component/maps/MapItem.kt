@@ -47,7 +47,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import coil3.request.crossfade
 import io.github.aliernfrog.pftool_shared.impl.IMapFile
 import io.github.aliernfrog.pftool_shared.ui.component.ImageButtonInfo
 import io.github.aliernfrog.shared.util.extension.combinedClickableWithColor
@@ -239,10 +238,11 @@ fun GridMapItem(
 }
 
 @Composable
-private fun crossfadeModel(context: Context, map: IMapFile) = ImageRequest.Builder(context)
-    .data(
-        remember(map.path, map.thumbnailModel) { map.thumbnailModel }
-    )
-    .crossfade(true)
-    .crossfade(300)
-    .build()
+private fun crossfadeModel(context: Context, map: IMapFile): ImageRequest {
+    val model = remember(map.path, map.thumbnailModel) { map.thumbnailModel }
+    return remember(context, model) {
+        ImageRequest.Builder(context)
+            .data(model)
+            .build()
+    }
+}
