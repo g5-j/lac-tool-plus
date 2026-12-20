@@ -226,7 +226,8 @@ fun MapsListFABToggleButton(
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onExpandedStateChange(!expanded)
             },
-            modifier = modifier
+            modifier = modifier,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null
         ) {
             MiuixIcon(
                 imageVector = Icons.Default.Add,
