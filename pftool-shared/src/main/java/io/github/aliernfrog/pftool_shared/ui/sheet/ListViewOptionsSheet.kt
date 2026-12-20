@@ -2,9 +2,12 @@ package io.github.aliernfrog.pftool_shared.ui.sheet
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,6 +31,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import io.github.aliernfrog.pftool_shared.enum.ListSorting
 import io.github.aliernfrog.pftool_shared.enum.ListStyle
@@ -36,7 +41,33 @@ import io.github.aliernfrog.pftool_shared.util.manager.base.PFToolBasePreference
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.shared.ui.component.AppModalBottomSheet
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
+import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
+import top.yukonga.miuix.kmp.preference.CheckboxPreference
+
+@Composable
+private fun MiuixChoiceOption(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+    ) {
+        MiuixRadioButton(
+            selected = selected,
+            onClick = onClick
+        )
+        MiuixText(text = text)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,66 +84,111 @@ fun ListViewOptionsSheet(
     extraStyleOptions: @Composable () -> Unit = {}
 ) {
     val isAnySortingOptionAvailable = onSortingChange != null || onSortingReversedChange != null
-    AppModalBottomSheet(
-        sheetState = sheetState
-    ) {
-        if (isAnySortingOptionAvailable) ExpressiveSection(
-            title = sharedStringResource(PFToolSharedString::listSorting),
-            leadingIcon = rememberVectorPainter(Icons.AutoMirrored.Rounded.Sort)
-        ) {
-            onSortingChange?.let { sortingChangeCallback ->
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                    modifier = Modifier.padding(horizontal = 12.dp)
-                ) {
-                    val sortingEntries = remember { ListSorting.entries }
-                    sortingEntries.forEachIndexed { index, entry ->
-                        val selected = entry == sorting
-                        val weight by animateFloatAsState(if (selected) 1.1f else 1f)
-                        ToggleButton(
-                            checked = entry == sorting,
+    val useMiuix = LocalMiuixUiEnabled.current
+    val haptic = LocalHapticFeedback.current
+    AppModalBottomSheet(sheetState = sheetState) {
+        if (isAnySortingOptionAvailable) {
+            if (useMiuix) {
+                MiuixGlassCard(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    MiuixText(
+                        text = sharedStringResource(PFToolSharedString::listSorting),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                    onSortingChange?.let { sortingChangeCallback ->
+                        ListSorting.entries.forEach { entry ->
+                            MiuixChoiceOption(
+                                text = sharedStringResource(entry.label),
+                                selected = entry == sorting
+                            ) {
+                                if (entry != sorting) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    sortingChangeCallback(entry)
+                                }
+                            }
+                        }
+                    }
+                    onSortingReversedChange?.let { callback ->
+                        CheckboxPreference(
+                            title = sharedStringResource(PFToolSharedString::listSortingReversed),
+                            checked = sortingReversed == true,
                             onCheckedChange = {
-                                if (it) sortingChangeCallback(entry)
-                            },
-                            shapes = when (index) {
-                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                sortingEntries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                            },
-                            modifier = Modifier
-                                .animateContentSize()
-                                .weight(weight)
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                callback(it)
+                            }
+                        )
+                    }
+                }
+            } else ExpressiveSection(
+                title = sharedStringResource(PFToolSharedString::listSorting),
+                leadingIcon = rememberVectorPainter(Icons.AutoMirrored.Rounded.Sort)
+            ) {
+                onSortingChange?.let { sortingChangeCallback ->
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    ) {
+                        val sortingEntries = remember { ListSorting.entries }
+                        sortingEntries.forEachIndexed { index, entry ->
+                            val weight by animateFloatAsState(if (entry == sorting) 1.1f else 1f)
+                            ToggleButton(
+                                checked = entry == sorting,
+                                onCheckedChange = { if (it) sortingChangeCallback(entry) },
+                                shapes = when (index) {
+                                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                    sortingEntries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                },
+                                modifier = Modifier.animateContentSize().weight(weight)
+                            ) {
+                                Icon(
+                                    imageVector = entry.iconVector,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(ToggleButtonDefaults.IconSize)
+                                )
+                                Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
+                                Text(sharedStringResource(entry.label))
+                            }
+                        }
+                    }
+                    onSortingReversedChange?.let { callback ->
+                        ToggleButton(
+                            checked = sortingReversed == true,
+                            onCheckedChange = callback,
+                            modifier = Modifier.padding(horizontal = 12.dp)
                         ) {
                             Icon(
-                                imageVector = entry.iconVector,
+                                imageVector = Icons.Default.SwapVert,
                                 contentDescription = null,
                                 modifier = Modifier.size(ToggleButtonDefaults.IconSize)
                             )
                             Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
-                            Text(sharedStringResource(entry.label))
+                            Text(sharedStringResource(PFToolSharedString::listSortingReversed))
                         }
-                    }
-                }
-
-                onSortingReversedChange?.let { sortingReversedChangeCallback ->
-                    ToggleButton(
-                        checked = sortingReversed == true,
-                        onCheckedChange = { sortingReversedChangeCallback(it) },
-                        modifier = Modifier.padding(horizontal = 12.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SwapVert,
-                            contentDescription = null,
-                            modifier = Modifier.size(ToggleButtonDefaults.IconSize)
-                        )
-                        Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
-                        Text(sharedStringResource(PFToolSharedString::listSortingReversed))
                     }
                 }
             }
         }
 
-        ExpressiveSection(
+        if (useMiuix) {
+            MiuixGlassCard(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                MiuixText(
+                    text = sharedStringResource(PFToolSharedString::listStyle),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                )
+                ListStyle.entries.reversed().forEach { entry ->
+                    MiuixChoiceOption(
+                        text = sharedStringResource(entry.label),
+                        selected = entry == style
+                    ) {
+                        if (entry != style) {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onStyleChange(entry)
+                        }
+                    }
+                }
+                extraStyleOptions()
+            }
+        } else ExpressiveSection(
             title = sharedStringResource(PFToolSharedString::listStyle),
             leadingIcon = rememberVectorPainter(Icons.Rounded.Style)
         ) {
@@ -122,21 +198,16 @@ fun ListViewOptionsSheet(
             ) {
                 val styleEntries = remember { ListStyle.entries.reversed() }
                 styleEntries.forEachIndexed { index, entry ->
-                    val selected = entry == style
-                    val weight by animateFloatAsState(if (selected) 1.1f else 1f)
+                    val weight by animateFloatAsState(if (entry == style) 1.1f else 1f)
                     ToggleButton(
                         checked = entry == style,
-                        onCheckedChange = {
-                            if (it) onStyleChange(entry)
-                        },
+                        onCheckedChange = { if (it) onStyleChange(entry) },
                         shapes = when (index) {
                             0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                             styleEntries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                             else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                         },
-                        modifier = Modifier
-                            .animateContentSize()
-                            .weight(weight)
+                        modifier = Modifier.animateContentSize().weight(weight)
                     ) {
                         Icon(
                             imageVector = entry.iconVector,
@@ -148,41 +219,58 @@ fun ListViewOptionsSheet(
                     }
                 }
             }
-
             extraStyleOptions()
+        }
 
-            FadeVisibility(style == ListStyle.GRID) {
-                ExpressiveSection(
-                    title = sharedStringResource(PFToolSharedString::listStyleGridMaxLineSpan),
-                    leadingIcon = rememberVectorPainter(Icons.Rounded.ViewColumn)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        val sliderState = rememberSliderState(
-                            value = gridMaxLineSpan.toFloat(),
-                            steps = 4,
-                            trackRange = 1f..6f
-                        )
-                        Slider(
-                            state = sliderState,
-                            onValueChange = {
-                                onGridMaxLineSpanChange(it.toInt())
-                                sliderState.value = it
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 12.dp, end = 4.dp)
-                        )
-                        Text(
-                            text = gridMaxLineSpan.toString(),
-                            modifier = Modifier
-                                .animateContentSize()
-                                .padding(horizontal = 12.dp)
-                        )
-                    }
+        FadeVisibility(style == ListStyle.GRID) {
+            if (useMiuix) {
+                MiuixGlassCard(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    MiuixText(
+                        text = sharedStringResource(PFToolSharedString::listStyleGridMaxLineSpan),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                    GridSpanSlider(gridMaxLineSpan, onGridMaxLineSpanChange)
                 }
+            } else ExpressiveSection(
+                title = sharedStringResource(PFToolSharedString::listStyleGridMaxLineSpan),
+                leadingIcon = rememberVectorPainter(Icons.Rounded.ViewColumn)
+            ) {
+                GridSpanSlider(gridMaxLineSpan, onGridMaxLineSpanChange)
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun GridSpanSlider(
+    gridMaxLineSpan: Int,
+    onGridMaxLineSpanChange: (Int) -> Unit
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val sliderState = rememberSliderState(
+            value = gridMaxLineSpan.toFloat(),
+            steps = 4,
+            trackRange = 1f..6f
+        )
+        Slider(
+            state = sliderState,
+            onValueChange = {
+                onGridMaxLineSpanChange(it.toInt())
+                sliderState.value = it
+            },
+            modifier = Modifier.weight(1f).padding(start = 12.dp, end = 4.dp)
+        )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixText(
+                text = gridMaxLineSpan.toString(),
+                modifier = Modifier.animateContentSize().padding(horizontal = 12.dp)
+            )
+        } else {
+            Text(
+                text = gridMaxLineSpan.toString(),
+                modifier = Modifier.animateContentSize().padding(horizontal = 12.dp)
+            )
         }
     }
 }
@@ -206,7 +294,7 @@ fun ListViewOptionsSheet(
             pref.value = it.ordinal
         } },
         sortingReversed = listViewOptionsPreference.sortingReversed.value,
-        onSortingReversedChange = listViewOptionsPreference.sortingReversed.let { pref ->{
+        onSortingReversedChange = listViewOptionsPreference.sortingReversed.let { pref -> {
             pref.value = it
         } },
         style = ListStyle.entries[listStylePref.value],
