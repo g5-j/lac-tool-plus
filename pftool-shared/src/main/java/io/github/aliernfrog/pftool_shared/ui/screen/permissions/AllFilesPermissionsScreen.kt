@@ -26,10 +26,12 @@ import io.github.aliernfrog.pftool_shared.util.PFToolSharedString
 import io.github.aliernfrog.pftool_shared.util.getSharedString
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
 import io.github.aliernfrog.shared.ui.component.verticalSegmentedShape
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun AllFilesPermissionsScreen(
@@ -66,10 +68,9 @@ fun AllFilesPermissionsScreen(
                     },
                     size = ButtonDefaults.MediumContainerHeight
                 ) { textStyle, _, _ ->
-                    Text(
-                        text = sharedStringResource(PFToolSharedString::permissionsAllFilesGrant),
-                        style = textStyle
-                    )
+                    val label = sharedStringResource(PFToolSharedString::permissionsAllFilesGrant)
+                    if (LocalMiuixUiEnabled.current) MiuixText(text = label)
+                    else Text(text = label, style = textStyle)
                 }
             }
         )
