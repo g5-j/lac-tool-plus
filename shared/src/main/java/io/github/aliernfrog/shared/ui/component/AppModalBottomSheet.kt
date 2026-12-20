@@ -30,6 +30,7 @@ import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.extension.isAnyVisible
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,13 +53,22 @@ fun AppModalBottomSheet(
                 .verticalScroll(sheetScrollState ?: rememberScrollState())
         ) {
             title?.let {
-                Text(
-                    text = it,
-                    fontSize = 30.sp,
-                    modifier = Modifier
-                        .padding(bottom = 8.dp)
-                        .align(Alignment.CenterHorizontally)
-                )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixText(
+                        text = it,
+                        modifier = Modifier
+                            .padding(bottom = 8.dp)
+                            .align(Alignment.CenterHorizontally)
+                    )
+                } else {
+                    Text(
+                        text = it,
+                        fontSize = 30.sp,
+                        modifier = Modifier
+                            .padding(bottom = 8.dp)
+                            .align(Alignment.CenterHorizontally)
+                    )
+                }
             }
             sheetContent()
             BottomSpacer()
