@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,10 +31,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.FilledTonalIconButtonWithTooltip
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -85,6 +89,48 @@ fun ExpandableRow(
     onClickHeader: () -> Unit,
     expandedContent: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        val rotation by animateFloatAsState(if (expanded) 180f else 0f)
+        MiuixGlassCard(modifier = modifier) {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = onClickHeader)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    icon?.invoke()
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(3.dp)
+                    ) {
+                        MiuixText(text = title)
+                        description?.let { MiuixText(text = it) }
+                    }
+                    if (showTrailingComponent) {
+                        if (minimizedHeaderTrailingButtonText != null && !expanded) {
+                            MiuixText(text = minimizedHeaderTrailingButtonText)
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.KeyboardArrowDown,
+                                contentDescription = null,
+                                modifier = Modifier.rotate(rotation)
+                            )
+                        }
+                    }
+                }
+                FadeVisibility(
+                    visible = expanded,
+                    content = {
+                        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                            expandedContent()
+                        }
+                    }
+                )
+            }
+        }
+        return
+    }
+
     BaseExpandableRow(
         expanded = expanded,
         modifier = modifier,
