@@ -51,6 +51,9 @@ import io.github.aliernfrog.pftool_shared.ui.viewmodel.IPermissionsViewModel
 import io.github.aliernfrog.pftool_shared.util.PFToolSharedString
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixInfiniteProgressIndicator
 import io.github.aliernfrog.shared.ui.component.CardWithActions
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.SizedButton
@@ -59,6 +62,7 @@ import io.github.aliernfrog.shared.ui.theme.AppComponentShape
 import io.github.aliernfrog.shared.util.SharedString
 import rikka.shizuku.Shizuku
 import kotlin.reflect.KProperty1
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -97,20 +101,37 @@ fun ShizukuPermissionsScreen(
             verticalArrangement = if (isLoading) Arrangement.Center else Arrangement.Top
         ) {
             if (isLoading) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(horizontal = 12.dp)
-                        .clip(AppComponentShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .padding(horizontal = 24.dp, vertical = 16.dp)
-                ) {
-                    ContainedLoadingIndicator()
-                    Text(
-                        text = sharedStringResource(PFToolSharedString::permissionsShizukuWaitingService),
-                        modifier = Modifier.padding(top = 16.dp)
-                    )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixGlassCard(
+                        modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 12.dp)
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
+                        ) {
+                            MiuixInfiniteProgressIndicator(size = 32.dp)
+                            MiuixText(
+                                text = sharedStringResource(PFToolSharedString::permissionsShizukuWaitingService),
+                                modifier = Modifier.padding(top = 16.dp)
+                            )
+                        }
+                    }
+                } else {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(horizontal = 12.dp)
+                            .clip(AppComponentShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .padding(horizontal = 24.dp, vertical = 16.dp)
+                    ) {
+                        ContainedLoadingIndicator()
+                        Text(
+                            text = sharedStringResource(PFToolSharedString::permissionsShizukuWaitingService),
+                            modifier = Modifier.padding(top = 16.dp)
+                        )
+                    }
                 }
                 AnimatedVisibility(
                     visible = shizukuTimedOut,
