@@ -283,29 +283,32 @@ private fun MiuixFloatingBottomBar(
                     .padding(horizontal = 16.dp)
                     .align(Alignment.End)
             )
-            GlassNavigationBar(
-                items = destinations.map { destination ->
-                    GlassNavigationItem(
-                        icon = if (destination == selectedDestination) {
-                            destination.vectorFilled
-                        } else {
-                            destination.vectorOutlined
-                        },
-                        label = stringResource(destination.label)
-                    )
-                },
-                selectedIndex = destinations.indexOf(selectedDestination).coerceAtLeast(0),
-                onSelect = { index ->
-                    destinations.getOrNull(index)?.let(onNavigateRequest)
-                },
-                backdrop = null,
-                modifier = Modifier.padding(horizontal = 16.dp),
-                trailingAction = floatingActionButton?.let { action ->
-                    {
-                        action(Modifier.padding(start = 8.dp), true)
-                    }
-                }
-            )
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                GlassNavigationBar(
+                    items = destinations.map { destination ->
+                        GlassNavigationItem(
+                            icon = if (destination == selectedDestination) {
+                                destination.vectorFilled
+                            } else {
+                                destination.vectorOutlined
+                            },
+                            label = stringResource(destination.label)
+                        )
+                    },
+                    selectedIndex = destinations.indexOf(selectedDestination).coerceAtLeast(0),
+                    onSelect = { index ->
+                        destinations.getOrNull(index)?.let(onNavigateRequest)
+                    },
+                    backdrop = null,
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .then(if (floatingActionButton != null) Modifier.padding(end = 64.dp) else Modifier)
+                )
+                floatingActionButton?.invoke(Modifier.padding(end = 20.dp), true)
+            }
         }
     }
 }
