@@ -95,6 +95,8 @@ import dev.chrisbanes.haze.rememberHazeState
 import io.github.aliernfrog.shared.ui.component.util.AnimatedContentShadowWorkaround
 import io.github.aliernfrog.shared.ui.theme.AppFABPadding
 import io.github.aliernfrog.shared.util.toggledHazeBlur
+import top.yukonga.miuix.kmp.glass.GlassNavigationBar
+import top.yukonga.miuix.kmp.glass.GlassNavigationItem
 
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -209,17 +211,29 @@ fun MainDestinationContent(
                     }
                 }
 
-                FloatingBottomBar(
-                    visible = isBottomBarVisible,
-                    showGradient = vm.prefs.bottomGradient.value,
-                    hazeState = hazeState,
-                    destinations = mainDestinations,
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                    isDestinationSelected = ::isDestinationSelected,
-                    onNavigateRequest = { changeDestination(it) },
-                    floatingActionButton = currentMainDestination.floatingActionButton,
-                    fabMenu = currentMainDestination.fabMenuForFloatingBar
-                )
+                if (vm.prefs.uiStyle.value == 1) {
+                    MiuixFloatingBottomBar(
+                        visible = isBottomBarVisible,
+                        destinations = mainDestinations,
+                        selectedDestination = currentMainDestination,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        onNavigateRequest = { changeDestination(it) },
+                        floatingActionButton = currentMainDestination.floatingActionButton,
+                        fabMenu = currentMainDestination.fabMenuForFloatingBar
+                    )
+                } else {
+                    FloatingBottomBar(
+                        visible = isBottomBarVisible,
+                        showGradient = vm.prefs.bottomGradient.value,
+                        hazeState = hazeState,
+                        destinations = mainDestinations,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        isDestinationSelected = ::isDestinationSelected,
+                        onNavigateRequest = { changeDestination(it) },
+                        floatingActionButton = currentMainDestination.floatingActionButton,
+                        fabMenu = currentMainDestination.fabMenuForFloatingBar
+                    )
+                }
             }
         }
 
@@ -238,6 +252,64 @@ fun MainDestinationContent(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MiuixFloatingBottomBar(
+    visible: Boolean,
+    destinations: List<MainDestination>,
+    selectedDestination: MainDestination,
+    modifier: Modifier = Modifier,
+    onNavigateRequest: (MainDestination) -> Unit,
+    floatingActionButton: (@Composable (Modifier, Boolean) -> Unit)?,
+    fabMenu: (@Composable (Modifier) -> Unit)?
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = slideInVertically(
+            animationSpec = tween(durationMillis = 180),
+            initialOffsetY = { it }
+        ) + fadeIn(),
+        exit = slideOutVertically(
+            animationSpec = tween(durationMillis = 150),
+            targetOffsetY = { it }
+        ) + fadeOut(),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            fabMenu?.invoke(
+                Modifier
+                    .padding(horizontal = 16.dp)
+                    .align(Alignment.End)
+            )
+            GlassNavigationBar(
+                items = destinations.map { destination ->
+                    GlassNavigationItem(
+                        icon = if (destination == selectedDestination) {
+                            destination.vectorFilled
+                        } else {
+                            destination.vectorOutlined
+                        },
+                        label = stringResource(destination.label)
+                    )
+                },
+                selectedIndex = destinations.indexOf(selectedDestination).coerceAtLeast(0),
+                onSelect = { index ->
+                    destinations.getOrNull(index)?.let(onNavigateRequest)
+                },
+                backdrop = null,
+                modifier = Modifier.padding(horizontal = 16.dp),
+                trailingAction = floatingActionButton?.let { action ->
+                    {
+                        action(Modifier.padding(start = 8.dp), true)
+                    }
+                }
+            )
+        }
+    }
+}
+
 @Composable
 private fun FloatingBottomBar(
     visible: Boolean,
