@@ -55,6 +55,8 @@ import io.github.aliernfrog.shared.ui.component.CardWithActions
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixCard
 import io.github.aliernfrog.shared.ui.component.SizedButton
+import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
+import io.github.aliernfrog.shared.ui.component.SizedButton
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveButtonRow
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.util.BottomSpacer
@@ -62,6 +64,7 @@ import io.github.aliernfrog.shared.ui.component.verticalSegmentedShape
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.extension.showReportableErrorToast
 import io.github.aliernfrog.shared.util.getSharedString
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
@@ -110,22 +113,26 @@ private fun DowngradeFiles(
             title = sharedStringResource(PFToolSharedString::permissionsDowngradeFilesApp),
             buttons = {
                 Column {
-                    Button(
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = { vm.showDocumentsUIDowngradeDialog = true }
-                    ) {
-                        Text(sharedStringResource(PFToolSharedString::permissionsDowngradeFilesAppUninstall))
+                    SizedButton(
+                        onClick = { vm.showDocumentsUIDowngradeDialog = true },
+                        size = ButtonDefaults.MediumContainerHeight,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { textStyle, _, _ ->
+                        val label = sharedStringResource(PFToolSharedString::permissionsDowngradeFilesAppUninstall)
+                        if (LocalMiuixUiEnabled.current) MiuixText(text = label)
+                        else Text(label, style = textStyle)
                     }
-                    OutlinedButton(
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.fillMaxWidth(),
+                    OutlinedSizedButton(
                         onClick = {
                             vm.showShizukuIntroDialog = true
                             vm.storageAccessType = StorageAccessType.SHIZUKU
-                        }
-                    ) {
-                        Text(sharedStringResource(PFToolSharedString::permissionsDowngradeFilesAppCant))
+                        },
+                        size = ButtonDefaults.MediumContainerHeight,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { textStyle, _, _ ->
+                        val label = sharedStringResource(PFToolSharedString::permissionsDowngradeFilesAppCant)
+                        if (LocalMiuixUiEnabled.current) MiuixText(text = label)
+                        else Text(label, style = textStyle)
                     }
                 }
             }
