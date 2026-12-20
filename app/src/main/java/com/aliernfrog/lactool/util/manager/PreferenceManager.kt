@@ -14,6 +14,7 @@ class PreferenceManager(context: Context) : PFToolBasePreferenceManager(
 ) {
     // Appearance options
     val theme = intPreference("appTheme", Theme.SYSTEM.ordinal)
+    val uiStyle = intPreference("uiStyle", 0)
     val materialYou = booleanPreference("materialYou", true)
     val pitchBlack = booleanPreference("pitchBlack", false)
     val blur = booleanPreference("blur", false)
