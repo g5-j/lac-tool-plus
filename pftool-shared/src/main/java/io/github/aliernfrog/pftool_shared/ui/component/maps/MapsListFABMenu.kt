@@ -46,6 +46,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -217,9 +219,13 @@ fun MapsListFABToggleButton(
     onExpandedStateChange: (Boolean) -> Unit
 ) {
     val iconRotation by animateFloatAsState(if (expanded) 45f else 0f)
+    val haptic = LocalHapticFeedback.current
     if (LocalMiuixUiEnabled.current) {
         GlassIconButton(
-            onClick = { onExpandedStateChange(!expanded) },
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onExpandedStateChange(!expanded)
+            },
             modifier = modifier
         ) {
             MiuixIcon(
@@ -321,7 +327,10 @@ private fun DownloadMapFromURLDialog(
                 if (isDownloading) MiuixProgressIndicator(progress = progress)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassDialogButton(
-                        onClick = onDismissRequest,
+                        onClick = {
+                            LocalHapticFeedback.current.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onDismissRequest()
+                        },
                         enabled = !isDownloading,
                         modifier = Modifier.weight(1f)
                     ) {
@@ -331,6 +340,7 @@ private fun DownloadMapFromURLDialog(
                     }
                     GlassDialogButton(
                         onClick = {
+                            LocalHapticFeedback.current.performHapticFeedback(HapticFeedbackType.LongPress)
                             if (!isUrlValid || isDownloading) return@GlassDialogButton
                             scope.launch(Dispatchers.IO) {
                                 PFToolSharedUtil.cacheFile(
