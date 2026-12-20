@@ -46,20 +46,24 @@ fun VerticalSegmentor(
             val isEnd = lastVisibleItemIndex == index
             val visible = visibleItemIndexes.contains(index)
             val topPadding by animateDpAsState(
-                if (visible && !isStart) SEGMENTOR_SPACING else 0.dp
+                if (visible && !isStart) {
+                    if (LocalMiuixUiEnabled.current) 8.dp else SEGMENTOR_SPACING
+                } else 0.dp
             )
             Box(
                 modifier = Modifier
-                    .padding(
-                        top = topPadding
-                    )
-                    .clip(RoundedCornerShape(
-                        topStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        topEnd = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        bottomStart = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        bottomEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS
-                    ))
-                    .background(itemContainerColor)
+                    .padding(top = topPadding)
+                    .let { base ->
+                        if (LocalMiuixUiEnabled.current) base
+                        else base
+                            .clip(RoundedCornerShape(
+                                topStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                topEnd = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                bottomStart = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                bottomEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS
+                            ))
+                            .background(itemContainerColor)
+                    }
                     .let {
                         if (dynamic) it.onSizeChanged { size ->
                             val isVisible = size.height > 0
@@ -99,21 +103,25 @@ fun HorizontalSegmentor(
             val isEnd = lastVisibleItemIndex == index
             val visible = visibleItemIndexes.contains(index)
             val startPadding by animateDpAsState(
-                if (visible && !isStart) SEGMENTOR_SPACING else 0.dp
+                if (visible && !isStart) {
+                    if (LocalMiuixUiEnabled.current) 8.dp else SEGMENTOR_SPACING
+                } else 0.dp
             )
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(
-                        start = startPadding
-                    )
-                    .clip(RoundedCornerShape(
-                        topStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        bottomStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        topEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS,
-                        bottomEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS
-                    ))
-                    .background(itemContainerColor)
+                    .padding(start = startPadding)
+                    .let { base ->
+                        if (LocalMiuixUiEnabled.current) base
+                        else base
+                            .clip(RoundedCornerShape(
+                                topStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                bottomStart = if (isStart) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                topEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS,
+                                bottomEnd = if (isEnd) roundness else SEGMENTOR_SMALL_ROUNDNESS
+                            ))
+                            .background(itemContainerColor)
+                    }
                     .let {
                         if (dynamic) it.onSizeChanged { size ->
                             val isVisible = size.height > 0
@@ -138,6 +146,9 @@ fun Modifier.verticalSegmentedShape(
 ): Modifier {
     val isStart = index == 0
     val isEnd = index == totalSize - 1
+    if (LocalMiuixUiEnabled.current) {
+        return this.padding(top = if (isStart) 0.dp else 8.dp)
+    }
     return this
         .padding(top = if (isStart) 0.dp else spacing)
         .clip(RoundedCornerShape(
