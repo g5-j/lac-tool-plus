@@ -54,6 +54,7 @@ import io.github.aliernfrog.pftool_shared.util.PFToolSharedString
 import io.github.aliernfrog.shared.ui.component.MediaOverlay
 import io.github.aliernfrog.shared.ui.component.util.AppContainer
 import io.github.aliernfrog.shared.ui.component.util.InsetsObserver
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.screen.UpdatesScreen
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsDestination
 import io.github.aliernfrog.shared.ui.sheet.CrashDetailsSheet
@@ -127,7 +128,8 @@ class MainActivity : AppCompatActivity() {
                 CompositionLocalProvider(
                     LocalSharedString provides sharedString,
                     LocalPFToolSharedString provides pfToolSharedString,
-                    LocalBlurEnabledValue provides vm.prefs.blur.value
+                    LocalBlurEnabledValue provides vm.prefs.blur.value,
+                    LocalMiuixUiEnabled provides useMiuixUi
                 ) {
                     App(vm)
                 }
