@@ -47,11 +47,15 @@ import io.github.aliernfrog.pftool_shared.util.folderPickerSupportsInitialUri
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowHeader
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
 import io.github.aliernfrog.shared.ui.component.form.ExpandableRow
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import io.github.aliernfrog.shared.ui.screen.settings.SettingsPageContainer
 import io.github.aliernfrog.shared.util.extension.horizontalFadingEdge
 import io.github.aliernfrog.shared.util.manager.BasePreferenceManager
@@ -200,14 +204,22 @@ fun RawPathItem(
             style = MaterialTheme.typography.titleLarge
         )
 
-        OutlinedTextField(
-            value = currentPath,
-            onValueChange = {
-                pref.value = it
-            },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
+        if (LocalMiuixUiEnabled.current) {
+            MiuixTextInput(
+                value = currentPath,
+                onValueChange = { pref.value = it },
+                label = label,
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        } else {
+            OutlinedTextField(
+                value = currentPath,
+                onValueChange = { pref.value = it },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
 
         FadeVisibility(!isDefault) {
             SuggestionCard(
@@ -313,29 +325,36 @@ private fun SuggestionCard(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    OutlinedCard(
-        enabled = enabled,
-        onClick = onClick,
-        colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(Modifier.padding(
-            vertical = 4.dp,
-            horizontal = 16.dp
-        )) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodyMedium,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 13.sp
-            )
+    if (LocalMiuixUiEnabled.current) {
+        MiuixCard(
+            modifier = modifier
+                .fillMaxWidth()
+                .clickable(enabled = enabled, onClick = onClick)
+        ) {
+            Column(Modifier.padding(vertical = 8.dp, horizontal = 16.dp)) {
+                MiuixText(text = title)
+                MiuixText(text = description)
+            }
+        }
+    } else {
+        OutlinedCard(
+            enabled = enabled,
+            onClick = onClick,
+            colors = CardDefaults.outlinedCardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ),
+            modifier = modifier.fillMaxWidth()
+        ) {
+            Column(Modifier.padding(vertical = 4.dp, horizontal = 16.dp)) {
+                Text(text = title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 13.sp
+                )
+            }
         }
     }
 }
