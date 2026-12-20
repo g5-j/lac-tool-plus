@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import top.yukonga.miuix.kmp.glass.GlassIconButton
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -48,6 +49,7 @@ fun IconButtonWithTooltip(
                         onClick()
                     }
                 },
+                backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null
             ) {
                 Icon(painter = icon, contentDescription = contentDescription)
             }
