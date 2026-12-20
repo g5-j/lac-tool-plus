@@ -34,7 +34,7 @@ import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.impl.laclib.MutableMapToMerge
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
-import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
+import io.github.aliernfrog.shared.ui.component.MiuixCard
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveSection
@@ -127,7 +127,7 @@ fun MapToMerge(
             }
 
             if (useMiuix) {
-                MiuixGlassCard(
+                MiuixCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
