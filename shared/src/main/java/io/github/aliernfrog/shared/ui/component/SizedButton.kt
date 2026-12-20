@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
+import top.yukonga.miuix.kmp.basic.Button as MiuixButton
+import top.yukonga.miuix.kmp.basic.ButtonDefaults as MiuixButtonDefaults
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -18,24 +20,35 @@ fun SizedButton(
     size: Dp,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    content: @Composable RowScope.(
-        textStyle: TextStyle,
-        iconSpacing: Dp,
-        iconSize: Dp
-    ) -> Unit
+    content: @Composable RowScope.(textStyle: TextStyle, iconSpacing: Dp, iconSize: Dp) -> Unit
 ) {
-    Button(
-        onClick = onClick,
-        shapes = ButtonDefaults.shapesFor(size),
-        contentPadding = ButtonDefaults.contentPaddingFor(size),
-        enabled = enabled,
-        modifier = modifier.sizeIn(size)
-    ) {
-        content(
-            ButtonDefaults.textStyleFor(size),
-            ButtonDefaults.iconSpacingFor(size),
-            ButtonDefaults.iconSizeFor(size)
-        )
+    if (LocalMiuixUiEnabled.current) {
+        MiuixButton(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = modifier.sizeIn(minWidth = size, minHeight = size),
+            colors = MiuixButtonDefaults.buttonColorsPrimary()
+        ) {
+            content(
+                ButtonDefaults.textStyleFor(size),
+                ButtonDefaults.iconSpacingFor(size),
+                ButtonDefaults.iconSizeFor(size)
+            )
+        }
+    } else {
+        Button(
+            onClick = onClick,
+            shapes = ButtonDefaults.shapesFor(size),
+            contentPadding = ButtonDefaults.contentPaddingFor(size),
+            enabled = enabled,
+            modifier = modifier.sizeIn(size)
+        ) {
+            content(
+                ButtonDefaults.textStyleFor(size),
+                ButtonDefaults.iconSpacingFor(size),
+                ButtonDefaults.iconSizeFor(size)
+            )
+        }
     }
 }
 
@@ -46,23 +59,34 @@ fun OutlinedSizedButton(
     size: Dp,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    content: @Composable RowScope.(
-        textStyle: TextStyle,
-        iconSpacing: Dp,
-        iconSize: Dp
-    ) -> Unit
+    content: @Composable RowScope.(textStyle: TextStyle, iconSpacing: Dp, iconSize: Dp) -> Unit
 ) {
-    OutlinedButton(
-        onClick = onClick,
-        shapes = ButtonDefaults.shapesFor(size),
-        contentPadding = ButtonDefaults.contentPaddingFor(size),
-        enabled = enabled,
-        modifier = modifier.sizeIn(size)
-    ) {
-        content(
-            ButtonDefaults.textStyleFor(size),
-            ButtonDefaults.iconSpacingFor(size),
-            ButtonDefaults.iconSizeFor(size)
-        )
+    if (LocalMiuixUiEnabled.current) {
+        MiuixButton(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = modifier.sizeIn(minWidth = size, minHeight = size),
+            colors = MiuixButtonDefaults.buttonColors()
+        ) {
+            content(
+                ButtonDefaults.textStyleFor(size),
+                ButtonDefaults.iconSpacingFor(size),
+                ButtonDefaults.iconSizeFor(size)
+            )
+        }
+    } else {
+        OutlinedButton(
+            onClick = onClick,
+            shapes = ButtonDefaults.shapesFor(size),
+            contentPadding = ButtonDefaults.contentPaddingFor(size),
+            enabled = enabled,
+            modifier = modifier.sizeIn(size)
+        ) {
+            content(
+                ButtonDefaults.textStyleFor(size),
+                ButtonDefaults.iconSpacingFor(size),
+                ButtonDefaults.iconSizeFor(size)
+            )
+        }
     }
 }
