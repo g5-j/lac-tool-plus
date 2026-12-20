@@ -198,7 +198,7 @@ class MainActivity : AppCompatActivity() {
         AppContainer {
             Box(
                 modifier = Modifier.hazeSource(hazeState).then(
-                    if (LocalMiuixUiEnabled.current) Modifier.layerBackdrop(miuixBackdrop) else Modifier
+                    if (LocalMiuixUiEnabled.current && LocalBlurEnabledValue.current) Modifier.layerBackdrop(miuixBackdrop) else Modifier
                 )
             ) {
                 NavDisplay(
