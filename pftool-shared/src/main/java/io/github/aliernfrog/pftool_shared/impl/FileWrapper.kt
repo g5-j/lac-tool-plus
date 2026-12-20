@@ -25,6 +25,7 @@ class FileWrapper(
         is File -> file.name
         is DocumentFileCompat -> file.name
         is ServiceFile -> file.name
+        is RootFile -> file.name
         else -> throw invalidFileClassException
     }
 
@@ -32,6 +33,7 @@ class FileWrapper(
         is File -> file.absolutePath
         is DocumentFileCompat -> file.uri.toString()
         is ServiceFile -> file.path
+        is RootFile -> file.path
         else -> throw invalidFileClassException
     }
 
@@ -39,6 +41,7 @@ class FileWrapper(
         is File -> file.size
         is DocumentFileCompat -> file.size
         is ServiceFile -> file.size
+        is RootFile -> file.size()
         else -> throw invalidFileClassException
     }
 
@@ -46,6 +49,7 @@ class FileWrapper(
         is File -> file.lastModified()
         is DocumentFileCompat -> file.lastModified
         is ServiceFile -> file.lastModified
+        is RootFile -> file.lastModified()
         else -> throw invalidFileClassException
     }
 
@@ -53,6 +57,7 @@ class FileWrapper(
         is File -> file.isFile
         is DocumentFileCompat -> file.isFile()
         is ServiceFile -> file.isFile
+        is RootFile -> file.isFile()
         else -> throw invalidFileClassException
     }
 
@@ -60,6 +65,7 @@ class FileWrapper(
         is File -> file.nameWithoutExtension
         is DocumentFileCompat -> file.nameWithoutExtension
         is ServiceFile -> file.nameWithoutExtension
+        is RootFile -> File(file.name).nameWithoutExtension
         else -> throw invalidFileClassException
     } else name
 
@@ -67,6 +73,7 @@ class FileWrapper(
         get() = when (file) {
             is File -> file.parentFile
             is DocumentFileCompat -> file.parentFile
+            is RootFile -> file.parentPath?.let(::RootFile)
             is ServiceFile -> file.parentPath?.let {
                 serviceFileRepository.fileService.getFile(it)
             }
@@ -92,6 +99,7 @@ class FileWrapper(
         get() =  if (isFile) when (file) {
             is File, is DocumentFileCompat -> path
             is ServiceFile -> getByteArray()
+            is RootFile -> path
             else -> throw invalidFileClassException
         } else null
 
@@ -100,6 +108,7 @@ class FileWrapper(
             is File -> file.listFiles()?.toList()
             is DocumentFileCompat -> file.listFiles()
             is ServiceFile -> serviceFileRepository.listFiles(file)?.toList()
+            is RootFile -> file.listFiles()
             else -> throw invalidFileClassException
         } ?: emptyList()
         return list.map { FileWrapper(it) }
@@ -110,6 +119,7 @@ class FileWrapper(
             is File -> File(file.absolutePath+"/"+name)
             is DocumentFileCompat -> file.findFile(name, ignoreCase = true)
             is ServiceFile -> serviceFileRepository.fileService.getFile(file.path+"/"+name)
+            is RootFile -> file.findFile(name)
             else -> throw invalidFileClassException
         }?.let { FileWrapper(it) }
     }
@@ -125,6 +135,7 @@ class FileWrapper(
                 file.createFile("", name)
                 file.findFile(name, ignoreCase = true)
             }
+            is RootFile -> file.createFile(name)
             is ServiceFile -> {
                 serviceFileRepository.fileService.createNewFile(filePath)
                 serviceFileRepository.fileService.getFile(filePath)
@@ -141,6 +152,7 @@ class FileWrapper(
                 File(filePath)
             }
             is DocumentFileCompat -> file.createDirectory(name)
+            is RootFile -> file.createDirectory(name)
             is ServiceFile -> {
                 serviceFileRepository.fileService.mkdirs(filePath)
                 serviceFileRepository.fileService.getFile(filePath)
@@ -160,6 +172,7 @@ class FileWrapper(
                 file.renameTo(newName)
                 file.parentFile?.findFile(newName)
             }
+            is RootFile -> file.rename(newName)
             is ServiceFile -> {
                 val newPath = (file.parentPath?.plus("/") ?: "")+newName
                 serviceFileRepository.renameFile(file, newPath)
@@ -174,6 +187,7 @@ class FileWrapper(
             is File -> file.exists()
             is DocumentFileCompat -> file.exists()
             is ServiceFile -> serviceFileRepository.fileExists(file)
+            is RootFile -> file.exists()
             else -> throw invalidFileClassException
         }
     }
@@ -185,6 +199,7 @@ class FileWrapper(
             is ServiceFile -> ParcelFileDescriptor.AutoCloseInputStream(
                 serviceFileRepository.fileService.getFd(file.path)
             )
+            is RootFile -> file.inputStream()
             else -> throw invalidFileClassException
         }
     }
@@ -196,6 +211,7 @@ class FileWrapper(
             is ServiceFile -> serviceFileRepository.fileService.getFd(file.path)?.fileDescriptor?.let {
                 FileOutputStream(it)
             }
+            is RootFile -> file.outputStream()
             else -> throw invalidFileClassException
         }
     }
@@ -224,6 +240,7 @@ class FileWrapper(
             is File -> file.deleteRecursively()
             is DocumentFileCompat -> file.delete()
             is ServiceFile -> serviceFileRepository.deleteFile(file)
+            is RootFile -> file.delete()
         }
     }
 }
