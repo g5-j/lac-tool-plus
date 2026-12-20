@@ -24,6 +24,8 @@ import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -68,15 +70,59 @@ fun AppearancePage(
     pitchBlackPref: BasePreferenceManager.Preference<Boolean>,
     blurPref: BasePreferenceManager.Preference<Boolean>,
     bottomGradientPref: BasePreferenceManager.Preference<Boolean>?,
+    uiStylePref: BasePreferenceManager.Preference<Int>,
     onNavigateBackRequest: () -> Unit
 ) {
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
+    var uiStyleExpanded by remember { mutableStateOf(false) }
 
     SettingsPageContainer(
         title = sharedStringResource(SharedString::settingsAppearance),
         onNavigateBackRequest = onNavigateBackRequest
     ) {
+        ExpressiveSection(title = "UI Style") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable { uiStyleExpanded = true }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("UI Style", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        if (uiStylePref.value == 1) "Miuix UI" else "Current UI",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text("⌄", style = MaterialTheme.typography.titleLarge)
+                DropdownMenu(
+                    expanded = uiStyleExpanded,
+                    onDismissRequest = { uiStyleExpanded = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Current UI") },
+                        onClick = {
+                            uiStylePref.value = 0
+                            uiStyleExpanded = false
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Miuix UI") },
+                        onClick = {
+                            uiStylePref.value = 1
+                            uiStyleExpanded = false
+                        }
+                    )
+                }
+            }
+        }
+
         ExpressiveSection(
             title = sharedStringResource(SharedString::settingsAppearanceTheme)
         ) {
