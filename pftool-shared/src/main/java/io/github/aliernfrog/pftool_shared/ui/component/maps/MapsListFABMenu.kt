@@ -296,7 +296,7 @@ private fun DownloadMapFromURLDialog(
         GlassDialog(
             show = true,
             onDismissRequest = { if (!isDownloading) onDismissRequest() },
-            backdrop = LocalMiuixBackdrop.current,
+            backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
             title = sharedStringResource(PFToolSharedString::mapsListDownload)
         ) {
             Column(
@@ -320,6 +320,7 @@ private fun DownloadMapFromURLDialog(
                         title = clipUrl,
                         summary = sharedStringResource(PFToolSharedString::mapsListDownloadClipboard),
                         onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                             url = clipUrl
                             clipboardUrl = null
                         }
