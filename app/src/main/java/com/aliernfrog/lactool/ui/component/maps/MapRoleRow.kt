@@ -16,10 +16,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.CopyAll
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -39,6 +48,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.text.HtmlCompat
+import com.aliernfrog.laclib.util.LACHelperUtil
 import com.aliernfrog.lactool.R
 import com.aliernfrog.lactool.util.extension.removeHtml
 import com.aliernfrog.toptoast.state.TopToastState
@@ -59,8 +69,15 @@ fun MapRoleRow(
     alwaysShowRaw: Boolean = false,
     topToastState: TopToastState? = null,
     onRoleDelete: (String) -> Unit,
+    onRoleUpdate: (String, String) -> Boolean = { _, _ -> false },
     onClick: () -> Unit
 ) {
+    val roleName = role.removeHtml().removePrefix("[").removeSuffix("]")
+    val roleColor = Regex("<color=([^>]+)>").find(role)?.groupValues?.getOrNull(1).orEmpty()
+    var editingRoleName by remember(role) { mutableStateOf(false) }
+    var editingRoleColor by remember(role) { mutableStateOf(false) }
+    var editedRoleName by remember(role) { mutableStateOf(roleName) }
+    var editedRoleColor by remember(role) { mutableStateOf(roleColor) }
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
@@ -153,6 +170,32 @@ fun MapRoleRow(
             },
             {
                 ExpressiveButtonRow(
+                    title = stringResource(R.string.mapsRoles_editRoleName),
+                    icon = {
+                        ExpressiveRowIcon(
+                            painter = rememberVectorPainter(Icons.Rounded.TextFields)
+                        )
+                    }
+                ) {
+                    editedRoleName = roleName
+                    editingRoleName = true
+                }
+            },
+            {
+                ExpressiveButtonRow(
+                    title = stringResource(R.string.mapsRoles_editRoleColor),
+                    icon = {
+                        ExpressiveRowIcon(
+                            painter = rememberVectorPainter(Icons.Rounded.Palette)
+                        )
+                    }
+                ) {
+                    editedRoleColor = roleColor
+                    editingRoleColor = true
+                }
+            },
+            {
+                ExpressiveButtonRow(
                     title = stringResource(R.string.mapsRoles_deleteRole),
                     contentColor = MaterialTheme.colorScheme.error,
                     icon = {
@@ -170,6 +213,59 @@ fun MapRoleRow(
                 .padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
         )
     }
+
+    if (editingRoleName) AlertDialog(
+        onDismissRequest = { editingRoleName = false },
+        title = { Text(stringResource(R.string.mapsRoles_editRoleName)) },
+        text = {
+            OutlinedTextField(
+                value = editedRoleName,
+                onValueChange = { editedRoleName = it },
+                label = { Text(stringResource(R.string.mapsRoles_roleName)) },
+                singleLine = true
+            )
+        },
+        confirmButton = {
+            TextButton(
+                enabled = editedRoleName.isNotBlank(),
+                onClick = {
+                    val updatedRole = LACHelperUtil.buildRoleString(editedRoleName, roleColor)
+                    if (updatedRole != null && onRoleUpdate(role, updatedRole)) editingRoleName = false
+                }
+            ) { Text(stringResource(R.string.mapsEdit_save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { editingRoleName = false }) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        }
+    )
+
+    if (editingRoleColor) AlertDialog(
+        onDismissRequest = { editingRoleColor = false },
+        title = { Text(stringResource(R.string.mapsRoles_editRoleColor)) },
+        text = {
+            OutlinedTextField(
+                value = editedRoleColor,
+                onValueChange = { editedRoleColor = it },
+                label = { Text(stringResource(R.string.mapsRoles_roleColor)) },
+                singleLine = true
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val updatedRole = LACHelperUtil.buildRoleString(roleName, editedRoleColor)
+                    if (updatedRole != null && onRoleUpdate(role, updatedRole)) editingRoleColor = false
+                }
+            ) { Text(stringResource(R.string.mapsEdit_save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { editingRoleColor = false }) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        }
+    )
 }
 
 private fun Spanned.toAnnotatedString(): AnnotatedString = buildAnnotatedString {
