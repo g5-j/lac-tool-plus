@@ -274,8 +274,8 @@ private fun MiuixAppTopBar(
         modifier = modifier,
         expandable = expandable,
         scrollBehavior = scrollBehavior,
-        backdrop = LocalMiuixBackdrop.current,
-        progressiveBlur = true,
+        backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
+        progressiveBlur = LocalBlurEnabledValue.current,
         navigationIcon = {
             onNavigationClick?.let { onClick ->
                 GlassIconButton(onClick = onClick) {
