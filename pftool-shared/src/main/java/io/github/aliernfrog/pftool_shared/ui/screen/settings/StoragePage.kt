@@ -49,7 +49,9 @@ import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
 import io.github.aliernfrog.shared.ui.component.MiuixCard
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.MiuixTextInput
+import top.yukonga.miuix.kmp.basic.RadioButton as MiuixRadioButton
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
 import io.github.aliernfrog.shared.ui.component.VerticalSegmentor
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowHeader
@@ -99,15 +101,20 @@ fun StoragePage(
                                 .padding(horizontal = 8.dp, vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            RadioButton(
-                                selected = selected,
-                                onClick = ::onSelect
-                            )
+                            if (LocalMiuixUiEnabled.current) {
+                                MiuixRadioButton(selected = selected, onClick = ::onSelect)
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    MiuixText(text = sharedStringResource(type.label))
+                                    MiuixText(text = sharedStringResource(type.description))
+                                }
+                            } else {
+                                RadioButton(selected = selected, onClick = ::onSelect)
                                 ExpressiveRowHeader(
                                     title = sharedStringResource(type.label),
                                     description = sharedStringResource(type.description)
                                 )
                             }
+                        }
                         }
                     }
                     VerticalSegmentor(
@@ -289,30 +296,43 @@ fun FolderConfigItem(
                 .horizontalScroll(buttonsScrollState),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            AssistChip(
-                onClick = { onPickFolderRequest(null) },
-                label = {
-                    Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose))
+            if (LocalMiuixUiEnabled.current) {
+                MiuixGlassCard(modifier = Modifier.clickable { onPickFolderRequest(null) }) {
+                    MiuixText(
+                        text = sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
                 }
-            )
-
-            AssistChip(
-                onClick = {
+                MiuixGlassCard(modifier = Modifier.clickable {
                     onPickFolderRequest(PFToolSharedUtil.getUriForPath(path))
-                },
-                label = {
-                    Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenCurrent))
+                }) {
+                    MiuixText(
+                        text = sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenCurrent),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
                 }
-            )
-
-            if (folderPickerSupportsInitialUri) AssistChip(
-                onClick = {
+                if (folderPickerSupportsInitialUri) MiuixGlassCard(modifier = Modifier.clickable {
                     onPickFolderRequest(PFToolSharedUtil.getUriForPath(dataFolderPath))
-                },
-                label = {
-                    Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenAndroidData))
+                }) {
+                    MiuixText(
+                        text = sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenAndroidData),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
                 }
-            )
+            } else {
+                AssistChip(
+                    onClick = { onPickFolderRequest(null) },
+                    label = { Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersChoose)) }
+                )
+                AssistChip(
+                    onClick = { onPickFolderRequest(PFToolSharedUtil.getUriForPath(path)) },
+                    label = { Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenCurrent)) }
+                )
+                if (folderPickerSupportsInitialUri) AssistChip(
+                    onClick = { onPickFolderRequest(PFToolSharedUtil.getUriForPath(dataFolderPath)) },
+                    label = { Text(sharedStringResource(PFToolSharedString::settingsStorageFoldersOpenAndroidData)) }
+                )
+            }
         }
     }
 }
