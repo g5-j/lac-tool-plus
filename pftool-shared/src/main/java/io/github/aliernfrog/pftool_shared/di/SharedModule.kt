@@ -6,6 +6,7 @@ import io.github.aliernfrog.pftool_shared.impl.FileWrapper
 import io.github.aliernfrog.pftool_shared.impl.IMapFile
 import io.github.aliernfrog.pftool_shared.impl.LocaleManager
 import io.github.aliernfrog.pftool_shared.impl.ProgressState
+import io.github.aliernfrog.pftool_shared.impl.RootAccessManager
 import io.github.aliernfrog.pftool_shared.impl.ShizukuManager
 import io.github.aliernfrog.pftool_shared.repository.FileRepository
 import io.github.aliernfrog.pftool_shared.repository.MapFileFinder
@@ -63,12 +64,14 @@ fun getPFToolSharedModule(
         )
     }
 
+    singleOf(::RootAccessManager)
     singleOf(::ServiceFileRepository)
 
     single {
         FileRepository(
             storageAccessTypePref = storageAccessTypePref,
-            serviceFileRepository = get()
+            serviceFileRepository = get(),
+            rootAccessManager = get()
         )
     }
 
