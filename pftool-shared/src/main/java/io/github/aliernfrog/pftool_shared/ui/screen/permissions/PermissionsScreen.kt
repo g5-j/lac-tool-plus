@@ -139,6 +139,13 @@ fun PermissionsScreen(
                             permissionsGranted = hasPermissions()
                         }
                     )
+                    StorageAccessType.ROOT -> PermissionsScreenAction(
+                        title = sharedStringResource(PFToolSharedString::settingsStorageStorageAccessTypeRoot),
+                        description = sharedStringResource(PFToolSharedString::settingsStorageStorageAccessTypeRootDescription),
+                        icon = null,
+                        button = null,
+                        modifier = Modifier.padding(paddingValues)
+                    )
                 }
             }
         }
