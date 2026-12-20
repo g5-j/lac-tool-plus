@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.Color
@@ -25,7 +26,8 @@ fun MiuixTextInput(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    singleLine: Boolean = false
+    singleLine: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
 ) {
     TextField(
         value = value,
@@ -33,7 +35,8 @@ fun MiuixTextInput(
         label = label,
         modifier = modifier,
         enabled = enabled,
-        singleLine = singleLine
+        singleLine = singleLine,
+        keyboardOptions = keyboardOptions
     )
 }
 
