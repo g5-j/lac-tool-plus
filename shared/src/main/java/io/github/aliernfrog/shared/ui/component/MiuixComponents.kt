@@ -14,6 +14,7 @@ import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.glass.GlassCard
 import top.yukonga.miuix.kmp.glass.GlassPopup
 import top.yukonga.miuix.kmp.glass.GlassPopupItem
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 
 @Composable
 fun MiuixTextInput(
@@ -93,7 +94,7 @@ fun MiuixGlassPopupMenu(
         show = show,
         onDismissRequest = onDismissRequest,
         anchorBounds = anchorBounds,
-        backdrop = LocalMiuixBackdrop.current
+        backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null
     ) {
         items.forEach { item ->
             GlassPopupItem(
