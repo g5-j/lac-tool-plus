@@ -95,18 +95,16 @@ fun BaseModalBottomSheet(
             },
             backdrop = if (LocalBlurEnabledValue.current) LocalMiuixBackdrop.current else null,
             title = null,
-            progressiveBlur = LocalBlurEnabledValue.current,
             modifier = modifier,
             onDismissFinished = {
                 if (sheetState.currentValue != SheetValue.Hidden) {
                     scope.launch { sheetState.hide() }
                 }
             }
-        ) { innerPadding ->
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(innerPadding)
                     .navigationBarsPadding()
             ) {
                 content(0.dp)
