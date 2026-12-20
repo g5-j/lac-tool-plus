@@ -47,10 +47,13 @@ import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.data.Social
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
 import io.github.aliernfrog.shared.ui.component.AppTopBar
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassCard
 import io.github.aliernfrog.shared.ui.component.expressive.ExpressiveRowIcon
 import io.github.aliernfrog.shared.util.SharedString
 import org.koin.androidx.compose.koinViewModel
 import io.github.aliernfrog.shared.util.sharedStringResource
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Composable
 fun PermissionsScreen(
@@ -192,40 +195,56 @@ fun PermissionsScreenAction(
     button: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxWidth().padding(12.dp)
-    ) {
-        icon?.let {
-            ExpressiveRowIcon(
-                painter = rememberVectorPainter(it),
-                iconSize = 80.dp,
-                shape = MaterialShapes.PixelCircle.toShape()
-            )
-        }
-
-        title?.let {
-            Text(
-                text = it,
-                style = MaterialTheme.typography.titleLargeEmphasized,
-                textAlign = TextAlign.Center
-            )
-        }
-
-        description?.let {
-            Text(
-                text = it,
-                style = MaterialTheme.typography.bodyLargeEmphasized,
-                textAlign = TextAlign.Center
-            )
-        }
-
-        button?.let {
-            Box(
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+    if (LocalMiuixUiEnabled.current) {
+        MiuixGlassCard(modifier = modifier.fillMaxWidth().padding(12.dp)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth().padding(20.dp)
             ) {
-                it()
+                icon?.let {
+                    ExpressiveRowIcon(
+                        painter = rememberVectorPainter(it),
+                        iconSize = 72.dp,
+                        shape = MaterialShapes.PixelCircle.toShape()
+                    )
+                }
+                title?.let { MiuixText(text = it) }
+                description?.let { MiuixText(text = it) }
+                button?.let {
+                    Box(modifier = Modifier.align(Alignment.CenterHorizontally)) { it() }
+                }
+            }
+        }
+    } else {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = modifier.fillMaxWidth().padding(12.dp)
+        ) {
+            icon?.let {
+                ExpressiveRowIcon(
+                    painter = rememberVectorPainter(it),
+                    iconSize = 80.dp,
+                    shape = MaterialShapes.PixelCircle.toShape()
+                )
+            }
+            title?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.titleLargeEmphasized,
+                    textAlign = TextAlign.Center
+                )
+            }
+            description?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodyLargeEmphasized,
+                    textAlign = TextAlign.Center
+                )
+            }
+            button?.let {
+                Box(modifier = Modifier.align(Alignment.CenterHorizontally)) { it() }
             }
         }
     }
