@@ -200,6 +200,9 @@ class MainActivity : AppCompatActivity() {
                                 onDeleteRoleRequest = {
                                     mapsEditViewModel.deleteRole(it, context)
                                 },
+                                onRoleUpdateRequest = { oldRole, newRole ->
+                                    mapsEditViewModel.updateRole(oldRole, newRole, context)
+                                },
                                 onNavigateBackRequest = onNavigateBackRequest
                             )
                         }
