@@ -109,6 +109,8 @@ import io.github.aliernfrog.shared.ui.component.AppTopBar
 import io.github.aliernfrog.shared.ui.component.BasicSearchField
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.IconButtonWithTooltip
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixInfiniteProgressIndicator
 import io.github.aliernfrog.shared.ui.component.OutlinedSizedButton
 import io.github.aliernfrog.shared.ui.component.SEGMENTOR_DEFAULT_ROUNDNESS
 import io.github.aliernfrog.shared.ui.component.SEGMENTOR_SMALL_ROUNDNESS
@@ -125,6 +127,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import kotlin.collections.filter
+import top.yukonga.miuix.kmp.preference.CheckboxPreference
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -207,20 +210,29 @@ fun MapsListScreen(
         sheetState = listViewOptionsSheetState,
         listViewOptionsPreference = listViewOptions,
         extraStyleOptions = {
-            ToggleButton(
-                checked = showThumbnailsInListPref.value,
-                onCheckedChange = { showThumbnailsInListPref.value = it },
-                modifier = Modifier.padding(horizontal = 12.dp)
-            ) {
-                Crossfade(showThumbnailsInListPref.value) { shown ->
-                    Icon(
-                        imageVector = if (shown) Icons.Default.Image else Icons.Default.HideImage,
-                        contentDescription = null,
-                        modifier = Modifier.size(ToggleButtonDefaults.IconSize)
-                    )
+            if (LocalMiuixUiEnabled.current) {
+                CheckboxPreference(
+                    title = sharedStringResource(PFToolSharedString::mapsListShowThumbnails),
+                    checked = showThumbnailsInListPref.value,
+                    onCheckedChange = { showThumbnailsInListPref.value = it },
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                )
+            } else {
+                ToggleButton(
+                    checked = showThumbnailsInListPref.value,
+                    onCheckedChange = { showThumbnailsInListPref.value = it },
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                ) {
+                    Crossfade(showThumbnailsInListPref.value) { shown ->
+                        Icon(
+                            imageVector = if (shown) Icons.Default.Image else Icons.Default.HideImage,
+                            contentDescription = null,
+                            modifier = Modifier.size(ToggleButtonDefaults.IconSize)
+                        )
+                    }
+                    Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
+                    Text(sharedStringResource(PFToolSharedString::mapsListShowThumbnails))
                 }
-                Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
-                Text(sharedStringResource(PFToolSharedString::mapsListShowThumbnails))
             }
         }
     )
@@ -282,9 +294,13 @@ fun MapsListScreen(
                             }
                         } else {
                             Crossfade(isLoading) { showLoading ->
-                                if (showLoading) CircularProgressIndicator(
-                                    modifier = Modifier.size(48.dp).padding(8.dp)
-                                )
+                                if (showLoading) {
+                                    if (LocalMiuixUiEnabled.current) MiuixInfiniteProgressIndicator(
+                                        modifier = Modifier.size(48.dp).padding(8.dp)
+                                    ) else CircularProgressIndicator(
+                                        modifier = Modifier.size(48.dp).padding(8.dp)
+                                    )
+                                }
                                 else IconButtonWithTooltip(
                                     icon = rememberVectorPainter(Icons.Default.Refresh),
                                     contentDescription = sharedStringResource(PFToolSharedString::mapsListReload),
@@ -566,11 +582,16 @@ private fun SegmentSummary(
         AnimatedContent(shownMapCount == 0) { isEmpty ->
             if (isEmpty) {
                 if (isLoadingMaps) Box(Modifier.fillMaxSize()) {
-                    ContainedLoadingIndicator(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(vertical = 24.dp)
-                    )
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixInfiniteProgressIndicator(
+                            modifier = Modifier.align(Alignment.Center).padding(vertical = 24.dp),
+                            size = 32.dp
+                        )
+                    } else {
+                        ContainedLoadingIndicator(
+                            modifier = Modifier.align(Alignment.Center).padding(vertical = 24.dp)
+                        )
+                    }
                 }
                 else AnimatedContent(isSearching) { searching ->
                     ErrorWithIcon(
