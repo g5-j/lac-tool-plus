@@ -190,11 +190,10 @@ class MapFile(
             }
         }
 
-        thumbnailModel?.toString()?.let { key ->
-            val coilLoader = context.imageLoader
-            coilLoader.memoryCache?.remove(MemoryCache.Key(key))
-            coilLoader.diskCache?.remove(key)
-        }
+        val key = "map-thumbnail:$path"
+        val coilLoader = context.imageLoader
+        coilLoader.memoryCache?.remove(MemoryCache.Key(key))
+        coilLoader.diskCache?.remove(key)
     }
 
     /**
