@@ -12,6 +12,15 @@ class RootFile(val path: String) {
     private fun quotedPath() = RootAccessManager.quote(path)
 
     fun mkdirs(): Boolean = command("mkdir -p ${quotedPath()}").isSuccess
+
+    fun canReadWrite(): Boolean {
+        if (!isDirectory()) return false
+        val probe = path.trimEnd('/') + "/.lactool_root_probe_" + System.nanoTime()
+        val token = "lactool-root-access"
+        val quotedProbe = RootAccessManager.quote(probe)
+        val result = command("printf %s ${RootAccessManager.quote(token)} > ${quotedProbe} && test \"\\$(cat ${quotedProbe})\" = ${RootAccessManager.quote(token)}; status=\\$?; rm -f -- ${quotedProbe}; exit \\$status")
+        return result.isSuccess
+    }
     fun exists(): Boolean = command("test -e ${quotedPath()}").isSuccess
     fun isFile(): Boolean = command("test -f ${quotedPath()}").isSuccess
     fun isDirectory(): Boolean = command("test -d ${quotedPath()}").isSuccess
