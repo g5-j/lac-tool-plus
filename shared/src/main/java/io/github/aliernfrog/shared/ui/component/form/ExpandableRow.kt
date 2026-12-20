@@ -24,6 +24,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
@@ -91,11 +93,14 @@ fun ExpandableRow(
 ) {
     if (LocalMiuixUiEnabled.current) {
         val rotation by animateFloatAsState(if (expanded) 180f else 0f)
+        val haptic = LocalHapticFeedback.current
         MiuixGlassCard(modifier = modifier) {
             Column {
                 Row(
-                    modifier = Modifier.fillMaxWidth().clickable(onClick = onClickHeader)
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onClickHeader()
+                    }.padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     icon?.invoke()
