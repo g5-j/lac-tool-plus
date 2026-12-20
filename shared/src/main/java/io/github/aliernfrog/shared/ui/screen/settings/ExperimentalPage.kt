@@ -40,7 +40,6 @@ import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.showUpdateToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 @Suppress("UNCHECKED_CAST")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -185,7 +184,7 @@ fun ExperimentalPage(
                 *inputs.toTypedArray(),
                 {
                     ExpressiveButtonRow(
-                        title = if (LocalMiuixUiEnabled.current) "Reset experimental prefs" else "Reset experimental prefs",
+                        title = "Reset experimental prefs",
                         contentColor = MaterialTheme.colorScheme.error
                     ) {
                         scope.launch {
