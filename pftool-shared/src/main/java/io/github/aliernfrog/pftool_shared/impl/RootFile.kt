@@ -25,7 +25,7 @@ class RootFile(val path: String) {
             " ]; then kind=D; elif [ -e " + target + " ]; then kind=O; else exit 1; fi; " +
             "bytes=$(stat -c %s -- " + target + " 2>/dev/null || echo 0); " +
             "modified=$(stat -c %Y -- " + target + " 2>/dev/null || echo 0); " +
-            "printf '%s\\t%s\\t%s\\n' \\"\\$kind\\" \\"\\$bytes\\" \\"\\$modified\\"")
+            "printf '%s\\t%s\\t%s\\n' \"\$kind\" \"\$bytes\" \"\$modified\"")
         if (!result.isSuccess) return null
         val values = result.stdout.trim().split('\\t')
         if (values.size < 3) return null
@@ -46,8 +46,8 @@ class RootFile(val path: String) {
         val quotedProbe = RootAccessManager.quote(probe)
         val token = "lactool-root-access"
         val shell = "printf %s " + RootAccessManager.quote(token) + " > " + quotedProbe +
-            " && test \\"\\$(cat " + quotedProbe + ")\\" = " + RootAccessManager.quote(token)
-        return command(shell + "; status=\\$?; rm -f -- " + quotedProbe + "; exit \\$status").isSuccess
+            " && test \"\$(cat " + quotedProbe + ")\" = " + RootAccessManager.quote(token)
+        return command(shell + "; status=\$?; rm -f -- " + quotedProbe + "; exit \$status").isSuccess
     }
 
     fun exists(): Boolean = metadata() != null
@@ -59,11 +59,11 @@ class RootFile(val path: String) {
     fun listFiles(): List<RootFile> {
         val dir = quotedPath()
         val result = command("for entry in " + dir + "/* " + dir + "/.[!.]* " + dir + "/..?*; do " +
-            "[ -e \\"\\$entry\\" ] || [ -L \\"\\$entry\\" ] || continue; " +
-            "if [ -f \\"\\$entry\\" ]; then kind=F; elif [ -d \\"\\$entry\\" ]; then kind=D; else kind=O; fi; " +
-            "bytes=$(stat -c %s -- \\"\\$entry\\" 2>/dev/null || echo 0); " +
-            "modified=$(stat -c %Y -- \\"\\$entry\\" 2>/dev/null || echo 0); " +
-            "printf '%s\\t%s\\t%s\\t%s\\n' \\"\\$entry\\" \\"\\$kind\\" \\"\\$bytes\\" \\"\\$modified\\"; done")
+            "[ -e \"\$entry\" ] || [ -L \"\$entry\" ] || continue; " +
+            "if [ -f \"\$entry\" ]; then kind=F; elif [ -d \"\$entry\" ]; then kind=D; else kind=O; fi; " +
+            "bytes=$(stat -c %s -- \"\$entry\" 2>/dev/null || echo 0); " +
+            "modified=$(stat -c %Y -- \"\$entry\" 2>/dev/null || echo 0); " +
+            "printf '%s\\t%s\\t%s\\t%s\\n' \"\$entry\" \"\$kind\" \"\$bytes\" \"\$modified\"; done")
         if (!result.isSuccess) return emptyList()
         return result.stdout.lineSequence().mapNotNull { line ->
             val fields = line.split('\\t')
