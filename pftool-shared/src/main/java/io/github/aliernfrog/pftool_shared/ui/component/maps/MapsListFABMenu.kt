@@ -42,6 +42,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
@@ -60,6 +63,10 @@ import io.github.aliernfrog.pftool_shared.util.getSharedString
 import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixGlassMenuItem
+import io.github.aliernfrog.shared.ui.component.MiuixGlassPopupMenu
+import io.github.aliernfrog.shared.ui.component.MiuixTextInput
 import io.github.aliernfrog.shared.ui.component.ToggleFloatingActionButton
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.extension.showErrorToast
@@ -67,6 +74,8 @@ import io.github.aliernfrog.shared.util.getSharedString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
+import top.yukonga.miuix.kmp.glass.GlassIconButton
 import org.koin.compose.koinInject
 import java.io.File
 
@@ -106,47 +115,78 @@ fun MapsListFABMenu(
         }
     }
 
-    FloatingActionButtonMenu(
-        expanded = expanded,
-        modifier = modifier
-            .offset(
-                x = if (fixOffset) 16.dp else 0.dp,
-                y = if (fixOffset) 16.dp else 0.dp
-            ),
-        button = button
-    ) {
-        FloatingActionButtonMenuItem(
-            onClick = {
-                downloadDialogShown = true
-                onExpandedStateChange(false)
-            },
-            text = { Text(sharedStringResource(PFToolSharedString::mapsListAddURL)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Outlined.Download,
-                    contentDescription = null
+    if (LocalMiuixUiEnabled.current) {
+        var anchorBounds by remember { mutableStateOf(Rect.Zero) }
+        Box(
+            modifier = modifier
+                .offset(
+                    x = if (fixOffset) 16.dp else 0.dp,
+                    y = if (fixOffset) 16.dp else 0.dp
                 )
-            }
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                val intent = Intent(Intent.ACTION_GET_CONTENT)
-                    .setType("* / *")
-                    .putExtra(
-                        Intent.EXTRA_MIME_TYPES,
-                        supportedFileExtensions.map { it.mimeType }.toTypedArray()
-                    )
-                launcher.launch(intent)
-                onExpandedStateChange(false)
-            },
-            text = { Text(sharedStringResource(PFToolSharedString::mapsListAddStorage)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Outlined.SdCard,
-                    contentDescription = null
+                .onGloballyPositioned { anchorBounds = it.boundsInWindow() }
+        ) {
+            button()
+        }
+        MiuixGlassPopupMenu(
+            show = expanded,
+            anchorBounds = anchorBounds,
+            onDismissRequest = { onExpandedStateChange(false) },
+            items = listOf(
+                MiuixGlassMenuItem(
+                    text = sharedStringResource(PFToolSharedString::mapsListAddURL),
+                    onClick = { downloadDialogShown = true }
+                ),
+                MiuixGlassMenuItem(
+                    text = sharedStringResource(PFToolSharedString::mapsListAddStorage),
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_GET_CONTENT)
+                            .setType("* / *")
+                            .putExtra(
+                                Intent.EXTRA_MIME_TYPES,
+                                supportedFileExtensions.map { it.mimeType }.toTypedArray()
+                            )
+                        launcher.launch(intent)
+                    }
                 )
-            }
+            )
         )
+    } else {
+        FloatingActionButtonMenu(
+            expanded = expanded,
+            modifier = modifier
+                .offset(
+                    x = if (fixOffset) 16.dp else 0.dp,
+                    y = if (fixOffset) 16.dp else 0.dp
+                ),
+            button = button
+        ) {
+            FloatingActionButtonMenuItem(
+                onClick = {
+                    downloadDialogShown = true
+                    onExpandedStateChange(false)
+                },
+                text = { Text(sharedStringResource(PFToolSharedString::mapsListAddURL)) },
+                icon = {
+                    Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
+                }
+            )
+            FloatingActionButtonMenuItem(
+                onClick = {
+                    val intent = Intent(Intent.ACTION_GET_CONTENT)
+                        .setType("* / *")
+                        .putExtra(
+                            Intent.EXTRA_MIME_TYPES,
+                            supportedFileExtensions.map { it.mimeType }.toTypedArray()
+                        )
+                    launcher.launch(intent)
+                    onExpandedStateChange(false)
+                },
+                text = { Text(sharedStringResource(PFToolSharedString::mapsListAddStorage)) },
+                icon = {
+                    Icon(imageVector = Icons.Outlined.SdCard, contentDescription = null)
+                }
+            )
+        }
     }
 
     if (downloadDialogShown) DownloadMapFromURLDialog(
@@ -169,22 +209,32 @@ fun MapsListFABToggleButton(
     modifier: Modifier = Modifier,
     onExpandedStateChange: (Boolean) -> Unit
 ) {
-    ToggleFloatingActionButton(
-        checked = expanded,
-        onCheckedChange = onExpandedStateChange,
-        modifier = modifier
-    ) {
-        val iconRotation by animateFloatAsState(
-            if (expanded) 45f else 0f
-        )
-        Icon(
-            imageVector = Icons.Default.Add,
-            contentDescription = if (!expanded) sharedStringResource(PFToolSharedString::mapsListAdd)
-            else io.github.aliernfrog.shared.util.sharedStringResource(SharedString::actionClose),
-            modifier = Modifier.graphicsLayer {
-                rotationZ = iconRotation
-            }
-        )
+    val iconRotation by animateFloatAsState(if (expanded) 45f else 0f)
+    if (LocalMiuixUiEnabled.current) {
+        GlassIconButton(
+            onClick = { onExpandedStateChange(!expanded) },
+            modifier = modifier
+        ) {
+            MiuixIcon(
+                imageVector = Icons.Default.Add,
+                contentDescription = if (!expanded) sharedStringResource(PFToolSharedString::mapsListAdd)
+                else io.github.aliernfrog.shared.util.sharedStringResource(SharedString::actionClose),
+                modifier = Modifier.graphicsLayer { rotationZ = iconRotation }
+            )
+        }
+    } else {
+        ToggleFloatingActionButton(
+            checked = expanded,
+            onCheckedChange = onExpandedStateChange,
+            modifier = modifier
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = if (!expanded) sharedStringResource(PFToolSharedString::mapsListAdd)
+                else io.github.aliernfrog.shared.util.sharedStringResource(SharedString::actionClose),
+                modifier = Modifier.graphicsLayer { rotationZ = iconRotation }
+            )
+        }
     }
 }
 
@@ -302,28 +352,40 @@ private fun DownloadMapFromURLDialog(
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                OutlinedTextField(
-                    value = url,
-                    onValueChange = { url = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = !isDownloading,
-                    singleLine = true,
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Link,
-                            contentDescription = null
-                        )
-                    },
-                    placeholder = {
-                        Text(sharedStringResource(PFToolSharedString::mapsListDownloadPlaceholder))
-                    },
-                    supportingText = {
-                        Text(
-                            sharedStringResource(PFToolSharedString::mapsListDownloadFooter)
-                                .format(supportedFileExtensions.joinToString { it.extension })
-                        )
-                    }
-                )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixTextInput(
+                        value = url,
+                        onValueChange = { url = it },
+                        label = sharedStringResource(PFToolSharedString::mapsListDownloadPlaceholder),
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !isDownloading,
+                        singleLine = true
+                    )
+                    top.yukonga.miuix.kmp.basic.Text(
+                        text = sharedStringResource(PFToolSharedString::mapsListDownloadFooter)
+                            .format(supportedFileExtensions.joinToString { it.extension })
+                    )
+                } else {
+                    OutlinedTextField(
+                        value = url,
+                        onValueChange = { url = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !isDownloading,
+                        singleLine = true,
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Default.Link, contentDescription = null)
+                        },
+                        placeholder = {
+                            Text(sharedStringResource(PFToolSharedString::mapsListDownloadPlaceholder))
+                        },
+                        supportingText = {
+                            Text(
+                                sharedStringResource(PFToolSharedString::mapsListDownloadFooter)
+                                    .format(supportedFileExtensions.joinToString { it.extension })
+                            )
+                        }
+                    )
+                }
 
                 clipboardUrl?.let { clipUrl ->
                     SuggestionChip(
