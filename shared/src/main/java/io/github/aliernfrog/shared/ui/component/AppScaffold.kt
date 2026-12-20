@@ -23,6 +23,8 @@ import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSiz
 import androidx.compose.material3.windowsizeclass.WindowHeightSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +40,12 @@ import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.sharedStringResource
 import io.github.aliernfrog.shared.util.toggledHazeBlur
+
+val LocalMiuixUiEnabled = staticCompositionLocalOf { false }
+import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassTopAppBar
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 
 @Composable
 fun AppScaffold(
@@ -98,12 +106,21 @@ fun AppTopBar(
         if (disableLargeTopAppBar) scrollBehavior.state.heightOffset = 0f
     }
 
-    if (disableLargeTopAppBar && scrollBehavior.state.heightOffset == 0f) AppSmallTopBar(
+    if (LocalMiuixUiEnabled.current) {
+        MiuixAppTopBar(
+            title = title,
+            modifier = modifier,
+            expandable = !disableLargeTopAppBar,
+            navigationIcon = navigationIcon,
+            onNavigationClick = onNavigationClick,
+            actions = actions
+        )
+    } else if (disableLargeTopAppBar && scrollBehavior.state.heightOffset == 0f) AppSmallTopBar(
         title = title,
         hazeState = hazeState,
         scrollBehavior = scrollBehavior,
         actions = actions,
-        colors = colors, // scrolledContainerColor transparency is automatically handled here
+        colors = colors,
         navigationIcon = navigationIcon,
         onNavigationClick = onNavigationClick,
         modifier = modifier
@@ -147,6 +164,17 @@ fun AppSmallTopBarNoBlur(
     navigationIcon: ImageVector = Icons.AutoMirrored.Rounded.ArrowBack,
     onNavigationClick: (() -> Unit)? = null
 ) {
+    if (LocalMiuixUiEnabled.current) {
+        MiuixAppTopBar(
+            title = title,
+            modifier = modifier,
+            expandable = false,
+            navigationIcon = navigationIcon,
+            onNavigationClick = onNavigationClick,
+            actions = actions
+        )
+        return
+    }
     TopAppBar(
         title = { Text(title) },
         scrollBehavior = scrollBehavior,
@@ -207,6 +235,35 @@ private fun BackButtonWithTooltip(icon: ImageVector, onClick: () -> Unit) {
         contentDescription = sharedStringResource(SharedString::actionBack),
         tooltipPositioning = TooltipAnchorPosition.Below,
         onClick = onClick
+    )
+}
+
+@Composable
+private fun MiuixAppTopBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    expandable: Boolean,
+    navigationIcon: ImageVector,
+    onNavigationClick: (() -> Unit)?,
+    actions: @Composable RowScope.() -> Unit
+) {
+    val scrollBehavior = MiuixScrollBehavior()
+    GlassTopAppBar(
+        title = title,
+        modifier = modifier,
+        expandable = expandable,
+        scrollBehavior = scrollBehavior,
+        navigationIcon = {
+            onNavigationClick?.let { onClick ->
+                GlassIconButton(onClick = onClick) {
+                    MiuixIcon(
+                        imageVector = navigationIcon,
+                        contentDescription = sharedStringResource(SharedString::actionBack)
+                    )
+                }
+            }
+        },
+        actions = actions
     )
 }
 
