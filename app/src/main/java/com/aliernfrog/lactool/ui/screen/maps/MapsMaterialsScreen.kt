@@ -66,6 +66,8 @@ import io.github.aliernfrog.pftool_shared.ui.component.VerticalProgressIndicator
 import io.github.aliernfrog.pftool_shared.ui.sheet.ListViewOptionsSheet
 import io.github.aliernfrog.pftool_shared.util.manager.base.PFToolBasePreferenceManager
 import io.github.aliernfrog.shared.ui.component.AppScaffoldNoContentPadding
+import io.github.aliernfrog.shared.ui.component.LocalMiuixUiEnabled
+import io.github.aliernfrog.shared.ui.component.MiuixCard
 import io.github.aliernfrog.shared.ui.component.AppTopBar
 import io.github.aliernfrog.shared.ui.component.ErrorWithIcon
 import io.github.aliernfrog.shared.ui.component.FadeVisibility
@@ -158,21 +160,36 @@ fun MapsMaterialsScreen(
                     .padding(top = paddingValues.calculateTopPadding())
                     .padding(vertical = 8.dp)
             ) {
-                if (!isConnectedToInternet) ElevatedCard(
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    ErrorWithIcon(
-                        icon = rememberVectorPainter(Icons.Rounded.CloudOff),
-                        title = stringResource(R.string.mapsMaterials_noConnection),
-                        description = stringResource(R.string.mapsMaterials_noConnection_description),
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                        iconContainerColor = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                    )
+                if (!isConnectedToInternet) {
+                    if (LocalMiuixUiEnabled.current) {
+                        MiuixCard(modifier = Modifier.fillMaxWidth()) {
+                            ErrorWithIcon(
+                                icon = rememberVectorPainter(Icons.Rounded.CloudOff),
+                                title = stringResource(R.string.mapsMaterials_noConnection),
+                                description = stringResource(R.string.mapsMaterials_noConnection_description),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                iconContainerColor = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            )
+                        }
+                    } else {
+                        ElevatedCard(
+                            colors = CardDefaults.elevatedCardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            ErrorWithIcon(
+                                icon = rememberVectorPainter(Icons.Rounded.CloudOff),
+                                title = stringResource(R.string.mapsMaterials_noConnection),
+                                description = stringResource(R.string.mapsMaterials_noConnection_description),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                iconContainerColor = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            )
+                        }
+                    }
                 }
 
                 Suggestions(
@@ -320,20 +337,30 @@ fun MapsMaterialsScreen(
                     .padding(bottom = 12.dp)
                     .navigationBarsPadding()
             ) {
-                ElevatedCard(
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    ),
-                    modifier = Modifier
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                ) {
-                    VerticalProgressIndicatorWithText(
-                        progress = materialsLoadProgress,
-                        indicatorColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    )
+                if (LocalMiuixUiEnabled.current) {
+                    MiuixCard(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        VerticalProgressIndicatorWithText(
+                            progress = materialsLoadProgress,
+                            indicatorColor = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+                } else {
+                    ElevatedCard(
+                        colors = CardDefaults.elevatedCardColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        ),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        VerticalProgressIndicatorWithText(
+                            progress = materialsLoadProgress,
+                            indicatorColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
                 }
             }
         }
