@@ -32,10 +32,10 @@
     <string name="info_useUnrecommendedAnyway_description">Делайте это, только если вы уверены в том, что данные LAC хранятся в другой папке или вы экспериментируете</string>
     <string name="permissions_other">Другие параметры</string>
     <string name="permissions_downgradeFilesApp">Приложение файлы обновлено</string>
-    <string name="permissions_downgradeFilesApp_description">Приложение \"Файлы\" на вашем устройстве не позволяет LAC Tool++ запрашивать доступ к данным LAC. Эту проблему можно решить, удалив обновления для приложения \"Файлы\"</string>
+    <string name="permissions_downgradeFilesApp_description">Приложение «Файлы» на вашем устройстве не позволяет LAC Tool+ запрашивать доступ к данным LAC. Эту проблему можно решить, удалив обновления приложения «Файлы»</string>
     <string name="permissions_downgradeFilesApp_uninstall">Удалить обновления</string>
-    <string name="permissions_downgradeFilesApp_cant">Не можете удалить?</string>
-    <string name="permissions_downgradeFilesApp_guide">Попробуйте найти кнопку для удаления обновлений на следующем экране\nЕсли вы не можете удалить обновления или это действие не дало результата, нажмите \"{CANT_UNINSTALL_TEXT}\"</string>
+    <string name="permissions_downgradeFilesApp_cant">Не работает?</string>
+    <string name="permissions_downgradeFilesApp_guide">На следующем экране найдите опцию удаления обновлений приложения «Файлы».\nЕсли вам не удается удалить обновления или приложение по-прежнему не работает после их удаления, нажмите \"{CANT_UNINSTALL_TEXT}\"</string>
     <string name="permissions_chooseFolder">Выбрать папку</string>
     <string name="permissions_recommendedFolder">Рекомендуемая папка</string>
     <string name="permissions_recommendedFolder_a8Hint">После нажатия кнопки \"ОК\" эта папка откроется в новом окне. Убедитесь, что вы находитесь в нужной папке, и нажмите \"ИСПОЛЬЗОВАТЬ ЭТУ ПАПКУ\"</string>
@@ -63,7 +63,7 @@
     <string name="permissions_shizuku_permission_description">LAC Tool++ не имеет разрешение на использование Shizuku</string>
     <string name="permissions_shizuku_permission_grant">Предоставить разрешение</string>
     <string name="permissions_shizuku_rooted">Запускать Shizuku автоматически</string>
-    <string name="permissions_shizuku_rooted_description">На rooted устройствах можно настроить Shizuku на автоматический запуск при загрузке устройства, эту опцию можно найти в Shizuku\nДругой вариант - использовать модуль Shizuku \"Sui\" для Magisk, который работает аналогичным образом</string>
+    <string name="permissions_shizuku_rooted_description">На устройствах с root-доступом можно настроить автоматический запуск Shizuku при загрузке устройства; эту опцию можно найти в Shizuku\n. В качестве альтернативы можно использовать модуль Zygisk в Shizuku — \"Sui\", который работает аналогичным образом</string>
     <string name="permissions_shizuku_sui">Sui</string>
     <string name="permissions_shizuku_waitingService">Ожидается файловый сервис…</string>
     <string name="permissions_shizuku_waitingService_timedOut">Слишком долго? Попробуйте перезапустить LAC Tool++</string>
@@ -203,7 +203,7 @@
     <string name="mapsRoles_addedRole">Добавлена роль {ROLE}</string>
     <string name="mapsRoles_addRole_preview">Предпросмотр роли</string>
     <string name="mapsRoles_addRole_preview_hint">Дать роли название для предварительного просмотра</string>
-    <string name="mapsRoles_illegalChars">Роль не может содержать \"{CHAR}\"</string>
+    <string name="mapsRoles_illegalChars">Роль НЕ может содержать: «{CHAR}»</string>
     <string name="mapsMaterials">Материалы</string>
     <string name="mapsMaterials_description">Сейчас используется %n материалов</string>
     <string name="mapsMaterials_noConnection">Нет соединения</string>
