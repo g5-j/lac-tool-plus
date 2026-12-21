@@ -136,12 +136,11 @@ fun MapsListFABMenu(
                 .onGloballyPositioned { anchorBounds = it.boundsInWindow() }
         ) {
             button()
-        }
-        MiuixGlassPopupMenu(
-            show = expanded,
-            anchorBounds = anchorBounds,
-            onDismissRequest = { onExpandedStateChange(false) },
-            items = listOf(
+            MiuixGlassPopupMenu(
+                show = expanded,
+                anchorBounds = anchorBounds,
+                onDismissRequest = { onExpandedStateChange(false) },
+                items = listOf(
                 MiuixGlassMenuItem(
                     text = sharedStringResource(PFToolSharedString::mapsListAddURL),
                     onClick = { downloadDialogShown = true }
@@ -159,7 +158,8 @@ fun MapsListFABMenu(
                     }
                 )
             )
-        )
+            )
+        }
     } else {
         FloatingActionButtonMenu(
             expanded = expanded,
