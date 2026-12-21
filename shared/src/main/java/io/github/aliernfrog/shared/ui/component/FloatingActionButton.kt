@@ -70,6 +70,7 @@ fun ToggleFloatingActionButton(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    containerOpacity: Float = 1f,
     icon: @Composable (iconSize: Dp) -> Unit
 ) {
     val density = LocalDensity.current
@@ -90,7 +91,7 @@ fun ToggleFloatingActionButton(
     FloatingActionButton(
         onClick = { onCheckedChange(!checked) },
         shape = RoundedCornerShape(roundness),
-        containerColor = containerColor,
+        containerColor = containerColor.copy(alpha = containerOpacity),
         contentColor = contentColor,
         modifier = modifier
             .onSizeChanged {
