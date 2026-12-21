@@ -48,7 +48,6 @@
 - 📷 View and manage screenshots taken using the in-game cellphone
 - 🎨 Material You Expressive design with appearance and theme settings
 - ⚡ Improved map-list scrolling and thumbnail loading through more efficient list handling and thumbnail caching
-- 🌐 Multiple language support (help translate on [Crowdin](https://crowdin.com/project/lac-tool))
 
 ## 🧩 About this fork
 
