@@ -65,7 +65,7 @@ fun WallpaperToolbarContent(
 
     Spacer(Modifier.width(4.dp))
 
-    val copyWallpaperImportLink = {
+    val copyWallpaperImportLink: () -> Unit = {
         scope.launch {
             clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(
                 null,
