@@ -27,7 +27,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeState
+import io.github.aliernfrog.shared.util.toggledHazeBlur
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -58,7 +63,7 @@ enum class MainDestination(
     val vectorFilled: ImageVector,
     val vectorOutlined: ImageVector,
     val floatingActionButton: (@Composable (modifier: Modifier, isFloatingBar: Boolean) -> Unit)? = null,
-    val fabMenuForFloatingBar: (@Composable (modifier: Modifier) -> Unit)? = null,
+    val fabMenuForFloatingBar: (@Composable (modifier: Modifier, hazeState: HazeState) -> Unit)? = null,
     val dimState: (@Composable () -> DimState)? = null
 ) {
     MAPS(
@@ -90,7 +95,7 @@ enum class MainDestination(
                 )
             }
         },
-        fabMenuForFloatingBar = { modifier ->
+        fabMenuForFloatingBar = { modifier, hazeState ->
             val mapsState = koinInject<MapsState>()
             if (mapsState.permissionsGranted) MapsListFABMenu(
                 expanded = mapsState.addMapMenuExpanded,
@@ -100,7 +105,14 @@ enum class MainDestination(
                         mimeType = "text/plain"
                     )
                 ),
-                modifier = Modifier.offset(y = (-32).dp),
+                modifier = modifier.offset(y = (-32).dp),
+                menuItemModifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .toggledHazeBlur(
+                        containerColor = androidx.compose.material3.FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
+                        containerOpacity = 0.7f,
+                        input = HazeInput.Backdrop(hazeState)
+                    ),
                 fixOffset = false,
                 onExpandedStateChange = { mapsState.addMapMenuExpanded = it },
                 onMapPick = { mapsState.mapsBackStack.add(MapFile(it)) },
