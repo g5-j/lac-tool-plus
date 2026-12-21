@@ -321,6 +321,7 @@ private fun MiuixFloatingBottomBar(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FloatingBottomBar(
     visible: Boolean,
