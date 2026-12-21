@@ -77,7 +77,6 @@ fun MapsListFABMenu(
     supportedFileExtensions: List<FileExtension>,
     modifier: Modifier = Modifier,
     buttonModifier: Modifier = Modifier,
-    menuItemModifier: Modifier = Modifier,
     fixOffset: Boolean = true,
     onExpandedStateChange: (Boolean) -> Unit,
     onMapPick: (FileWrapper) -> Unit,
@@ -120,7 +119,6 @@ fun MapsListFABMenu(
         button = button
     ) {
         FloatingActionButtonMenuItem(
-            modifier = menuItemModifier,
             onClick = {
                 downloadDialogShown = true
                 onExpandedStateChange(false)
@@ -134,7 +132,6 @@ fun MapsListFABMenu(
             }
         )
         FloatingActionButtonMenuItem(
-            modifier = menuItemModifier,
             onClick = {
                 val intent = Intent(Intent.ACTION_GET_CONTENT)
                     .setType("* / *")

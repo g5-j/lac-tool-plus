@@ -252,7 +252,7 @@ private fun FloatingBottomBar(
     modifier: Modifier = Modifier,
     onNavigateRequest: (MainDestination) -> Unit,
     floatingActionButton: (@Composable (Modifier, Boolean) -> Unit)?,
-    fabMenu: (@Composable (Modifier, HazeState) -> Unit)?
+    fabMenu: (@Composable (Modifier) -> Unit)?
 ) {
     Box(
         contentAlignment = Alignment.BottomCenter,
@@ -274,8 +274,12 @@ private fun FloatingBottomBar(
                 fabMenu?.invoke(
                     Modifier
                         .padding(horizontal = 16.dp)
-                        .align(Alignment.End),
-                    hazeState
+                        .align(Alignment.End)
+                        .toggledHazeBlur(
+                            containerColor = FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
+                            containerOpacity = 0.7f,
+                            input = HazeInput.Backdrop(hazeState)
+                        )
                 )
                 Column(
                     modifier = Modifier
