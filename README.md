@@ -12,17 +12,15 @@
     <br>At least <b>Android 7.0</b> is required<br>
     <br>
     For Android 5.0 & 6.0, latest available version is [v4.2.4](https://github.com/aliernfrog/lac-tool/releases/download/v4.2.4/lactool.apk) - can receive fixes and minor features<br>
-    <br>
-    For Android 4.3 & 4.4, [LAC Tool+ Legacy](https://github.com/aliernfrog/lac-tool-legacy/releases/latest/download/lactool-legacy.apk) is available - UNMAINTAINED
   </sub>
 
   <br>
 
-  ![Download count](https://img.shields.io/github/downloads/g5-j/lac-tool-plus/total?style=for-the-badge&label=Download%20Count)
-  ![Build status](https://img.shields.io/github/actions/workflow/status/g5-j/lac-tool-plus/commit.yml?style=for-the-badge&label=Build%20status)
+  [![Download count](https://img.shields.io/github/downloads/g5-j/lac-tool-plus/total?style=for-the-badge&label=Download%20Count)](https://github.com/g5-j/lac-tool-plus/releases)
+  [![Build status](https://img.shields.io/github/actions/workflow/status/g5-j/lac-tool-plus/commit.yml?style=for-the-badge&label=Build%20status)](https://github.com/g5-j/lac-tool-plus/actions/workflows/commit.yml)
 
   ---
-  
+
   <img alt="LAC Tool+ screenshot (dark)" src="images/maps.jpg" width="150px"/>
   <img alt="LAC Tool+ screenshot (light)" src="images/maps_light.jpg" width="150px" style="margin-left: 16px;"/>
   
