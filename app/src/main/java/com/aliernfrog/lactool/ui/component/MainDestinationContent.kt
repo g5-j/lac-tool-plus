@@ -252,7 +252,7 @@ private fun FloatingBottomBar(
     modifier: Modifier = Modifier,
     onNavigateRequest: (MainDestination) -> Unit,
     floatingActionButton: (@Composable (Modifier, Boolean) -> Unit)?,
-    fabMenu: (@Composable (Modifier) -> Unit)?
+    fabMenu: (@Composable (Modifier, HazeState) -> Unit)?
 ) {
     Box(
         contentAlignment = Alignment.BottomCenter,
