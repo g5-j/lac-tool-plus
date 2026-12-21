@@ -60,12 +60,6 @@ We respect the original project's creator and maintainers. If the original maint
 
 LAC Tool+ is an independent community project and is not an official app from the developers of Los Angeles Crimes.
 
-## 🌍 Translations
-
-You can help translate LAC Tool+ on [Crowdin](https://crowdin.com/project/lac-tool).
-
-[![Crowdin](https://badges.crowdin.net/lac-tool/localized.svg)](https://crowdin.com/project/lac-tool)
-
 ## 🦝 Shizuku support
 
 [Shizuku](https://github.com/thedjchi/Shizuku) lets other apps use elevated permissions through Android Debug Bridge or root access.
