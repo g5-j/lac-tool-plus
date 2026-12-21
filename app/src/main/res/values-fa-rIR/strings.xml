@@ -193,7 +193,7 @@
     <string name="mapsEdit_saveWarning_description">شما تغییرات ذخیره نشده ای دارید، آیا مطمئن هستید که می خواهید خارج شوید</string>
     <string name="mapsEdit_saveWarning_keepEditing">ادامه دادن به ویرایش - ادیت</string>
     <string name="mapsEdit_saveWarning_discardChanges">خروج</string>
-    <string name="mapsEdit_invalidOption">مقدار نامعتبر به گزینه '{NAME}' ارسال شده است</string>
+    <string name="mapsEdit_invalidOption">مقدار نامعتبر به گزینه \'{NAME}\' ارسال شده است</string>
     <string name="mapsEdit_saving">سیو کردن {NAME}</string>
     <string name="mapsEdit_saved">تغییرات در {NAME} ذخیره شد</string>
     <string name="mapsRoles">ویرایش نقش - رول ها</string>
