@@ -713,10 +713,11 @@ private fun MultiSelectionDropdown(
     if (maps.isEmpty()) return
 
     if (LocalMiuixUiEnabled.current) {
-        MiuixGlassPopupMenu(
-            show = expanded,
-            anchorBounds = anchorBounds,
-            items = actions.map { action ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            MiuixGlassPopupMenu(
+                show = expanded,
+                anchorBounds = anchorBounds,
+                items = actions.map { action ->
                 MiuixGlassMenuItem(
                     text = context.getString(action.shortLabel),
                     summary = null,
@@ -728,8 +729,9 @@ private fun MultiSelectionDropdown(
                     }
                 )
             },
-            onDismissRequest = { onDismissRequest(false) }
-        )
+                onDismissRequest = { onDismissRequest(false) }
+            )
+        }
     } else {
         DropdownMenu(
             expanded = expanded,
