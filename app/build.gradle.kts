@@ -74,7 +74,7 @@ android {
             signingConfig = signingConfigs.findByName("stable")
                 ?: signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "LAC Tool Debug")
+            resValue("string", "app_name", "LAC Tool+ Debug")
             versionNameSuffix = "-debug"
         }
     }
