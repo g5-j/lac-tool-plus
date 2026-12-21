@@ -36,7 +36,7 @@
     <string name="permissions_downgradeFilesApp_description">برنامه «فایل‌ها» در دستگاه شما از درخواست دسترسی به داده‌های LAC Tool++ جلوگیری می‌کند. ممکن است این مشکل با حذف به‌روزرسانی‌های برنامه «فایل‌ها» قابل حل باشد</string>
     <string name="permissions_downgradeFilesApp_uninstall">حذف به‌روزرسانی‌ها را تلاش کنید</string>
     <string name="permissions_downgradeFilesApp_cant">کار نمی‌کند؟</string>
-    <string name="permissions_downgradeFilesApp_guide">به دنبال گزینه‌ای برای حذف به‌روزرسانی‌های برنامه Files در صفحه بعدی بگردید.\nاگر نمی‌توانید به‌روزرسانی‌ها را حذف نصب کنید یا بعد از حذف به‌روزرسانی‌ها همچنان کار نمی‌کند، روی \"{CANT_UNINSTALL_TEXT}\" کلیک کنید.</string>
+    <string name="permissions_downgradeFilesApp_guide">در صفحهٔ بعدی به دنبال گزینه‌ای برای حذف به‌روزرسانی‌های اپلیکیشن Files باشید. \n اگر نتوانستید به‌روزرسانی‌ها را حذف کنید یا پس از حذف آن‌ها همچنان کار نکرد، روی \" {CANT_UNINSTALL_TEXT} \" کلیک کنید.</string>
     <string name="permissions_chooseFolder">انتخاب پوشه</string>
     <string name="permissions_recommendedFolder">پوشه پیشنهادی</string>
     <string name="permissions_recommendedFolder_a8Hint">پس از کلیک بر روی \"Okay\"، این پوشه در پنجره جدیدی باز می شود. اطمینان حاصل کنید که در پوشه صحیح قرار دارید و روی \"USE THIS FOLDER\" کلیک کنید</string>
@@ -68,7 +68,7 @@
     <string name="permissions_shizuku_permission_description">ابزار LAC مجوز استفاده از Shizuku را ندارد</string>
     <string name="permissions_shizuku_permission_grant">اجازه بدهید</string>
     <string name="permissions_shizuku_rooted">راه‌اندازی خودکار Shizuku</string>
-    <string name="permissions_shizuku_rooted_description">در دستگاه‌های روت‌شده، می‌توانید Shizuku را طوری تنظیم کنید که هنگام روشن شدن دستگاه به‌طور خودکار شروع به کار کند، می‌توانید این گزینه را در Shizuku پیدا کنید\nهمچنین می‌توانید از ماژول Zygisk مربوط به Shizuku به نام \"Sui\" استفاده کنید که کار مشابه را می‌کند</string>
+    <string name="permissions_shizuku_rooted_description">روی دستگاه‌های روت‌شده می‌توانید Shizuku را طوری تنظیم کنید که هنگام راه‌اندازی دستگاه به‌طور خودکار اجرا شود. این گزینه را می‌توانید در Shizuku\n پیدا کنید. به‌طور جایگزین می‌توانید از ماژول Zygisk \"Sui\" در Shizuku استفاده کنید که عملکرد مشابهی دارد.</string>
     <string name="permissions_shizuku_sui">Sui</string>
     <string name="permissions_shizuku_waitingService">درانتظار فایل سرویس…</string>
     <string name="permissions_shizuku_waitingService_timedOut">خیلی طول کشید؟ ابزار LAC را ریستارت کنید</string>
@@ -187,13 +187,13 @@
     <string name="mapsEdit_filterObjects_filter_startsWith">شروع شود با عبارت</string>
     <string name="mapsEdit_filterObjects_filter_exact">تطابق دقیق</string>
     <string name="mapsEdit_filterObjects_matches">%n مطابقت دارد</string>
-    <string name="mapsEdit_filterObjects_removeMatches">Remove matching objects</string>
+    <string name="mapsEdit_filterObjects_removeMatches">حذف اشیاء مطابقت‌دار</string>
     <string name="mapsEdit_filterObjects_removedMatches">%n شی منطبق حذف شد</string>
     <string name="mapsEdit_saveWarning_title">تغییرات ذخیره نشده</string>
     <string name="mapsEdit_saveWarning_description">شما تغییرات ذخیره نشده ای دارید، آیا مطمئن هستید که می خواهید خارج شوید</string>
     <string name="mapsEdit_saveWarning_keepEditing">ادامه دادن به ویرایش - ادیت</string>
     <string name="mapsEdit_saveWarning_discardChanges">خروج</string>
-    <string name="mapsEdit_invalidOption">مقدار نامعتبر به گزینهٔ «{NAME}» داده شد</string>
+    <string name="mapsEdit_invalidOption">مقدار نامعتبر به گزینه '{NAME}' ارسال شده است</string>
     <string name="mapsEdit_saving">سیو کردن {NAME}</string>
     <string name="mapsEdit_saved">تغییرات در {NAME} ذخیره شد</string>
     <string name="mapsRoles">ویرایش نقش - رول ها</string>
@@ -211,7 +211,7 @@
     <string name="mapsRoles_addedRole">نقش اضافه شده: {ROLE}</string>
     <string name="mapsRoles_addRole_preview">پیش نمایش نقش/رول</string>
     <string name="mapsRoles_addRole_preview_hint">برای پیش‌نمایش، یک نام برای رول وارد کنید</string>
-    <string name="mapsRoles_illegalChars">نقش نمی تواند حاوی: \"{CHAR}\" باشد</string>
+    <string name="mapsRoles_illegalChars">نقش نمی‌تواند شامل: "{CHAR}" باشد</string>
     <string name="mapsMaterials">مواد و منابع</string>
     <string name="mapsMaterials_description">در حال حاضر %n مواد دارد</string>
     <string name="mapsMaterials_noConnection">اتصال برقرار نیست</string>
