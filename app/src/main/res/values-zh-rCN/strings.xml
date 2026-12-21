@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">LAC Tool</string>
+    <string name="app_name">LAC Tool+</string>
     <string name="action_back">返回</string>
     <string name="action_ok">确定</string>
     <string name="action_close">关闭</string>
@@ -23,7 +23,7 @@
     <string name="info_useUnrecommendedAnyway_description">只有当您确定您的 LAC 数据存储在其他文件夹中时，或者您正在进行实验时，才可以这样做</string>
     <string name="permissions_other">其他选项</string>
     <string name="permissions_downgradeFilesApp">“文件”应用更新</string>
-    <string name="permissions_downgradeFilesApp_description">您设备上的“文件”应用阻止 LAC Tool 请求访问 LAC 数据。卸载“文件”应用的更新或许可以解决此问题</string>
+    <string name="permissions_downgradeFilesApp_description">您设备上的“文件”应用阻止 LAC Tool+ 请求访问 LAC 数据。卸载“文件”应用的更新或许可以解决此问题</string>
     <string name="permissions_downgradeFilesApp_uninstall">卸载更新</string>
     <string name="permissions_downgradeFilesApp_cant">无法卸载？</string>
     <string name="permissions_downgradeFilesApp_guide">在下一个屏幕中查找卸载“文件”应用更新的选项。\n如果您无法卸载更新或在卸载更新后仍然无法正常工作，请点击“{CANT_UNINSTALL_TEXT}”</string>
@@ -40,22 +40,22 @@
     <string name="permissions_notRecommendedFolder_advanced_hide">隐藏高级选项</string>
     <string name="permissions_notRecommendedFolder_useAnyway">仍然使用所选文件夹</string>
     <string name="permissions_saf_allFiles">访问所有文件</string>
-    <string name="permissions_saf_allFiles_description">让 LAC Tool 访问所有文件，这可能更容易设置</string>
+    <string name="permissions_saf_allFiles_description">让 LAC Tool+ 访问所有文件，这可能更容易设置</string>
     <string name="permissions_setupShizuku">使用 Shizuku</string>
-    <string name="permissions_setupShizuku_description">您需要使用 Shizuku 让 LAC Tool 访问 LAC 文件夹。\n这是因为您设备上的“文件”应用不允许应用访问 Android/data 内的文件。\n您可以随时从设置中切换 Shizuku 模式。</string>
+    <string name="permissions_setupShizuku_description">您需要使用 Shizuku 让 LAC Tool+ 访问 LAC 文件夹。\n这是因为您设备上的“文件”应用不允许应用访问 Android/data 内的文件。\n您可以随时从设置中切换 Shizuku 模式。</string>
     <string name="permissions_shizuku_openShizuku">打开 Shizuku</string>
     <string name="permissions_shizuku_install_title">安装 Shizuku 开始使用</string>
     <string name="permissions_shizuku_notRunning">Shizuku 未运行</string>
     <string name="permissions_shizuku_notRunning_description">启动 Shizuku 服务以继续</string>
     <string name="permissions_shizuku_permission">需要权限</string>
-    <string name="permissions_shizuku_permission_description">LAC Tool 没有权限使用 Shizuku</string>
+    <string name="permissions_shizuku_permission_description">LAC Tool+ 没有权限使用 Shizuku</string>
     <string name="permissions_shizuku_permission_grant">授予权限</string>
     <string name="permissions_allFiles_title">存储权限</string>
-    <string name="permissions_allFiles_description">LAC Tool 需要存储权限才能访问 LAC 数据</string>
+    <string name="permissions_allFiles_description">LAC Tool+ 需要存储权限才能访问 LAC 数据</string>
     <string name="permissions_allFiles_grant">授予权限</string>
     <string name="permissions_allFiles_denied">权限被拒绝</string>
     <string name="permissions_allFiles_saf">访问特定目录</string>
-    <string name="permissions_allFiles_saf_description">让 LAC Tool 仅访问其需要的目录，这可能设置起来很复杂</string>
+    <string name="permissions_allFiles_saf_description">让 LAC Tool+ 仅访问其需要的目录，这可能设置起来很复杂</string>
     <string name="list_sorting">排序</string>
     <string name="list_sorting_name">按名称</string>
     <string name="list_sorting_date">按日期</string>
@@ -67,7 +67,7 @@
     <string name="maps_permissions_recommendedPath_description">LAC 地图存储在此文件夹中</string>
     <string name="maps_permissions_exported">导出的地图文件夹</string>
     <string name="maps_permissions_exported_description">您需要选择要保存导出地图的文件夹</string>
-    <string name="maps_permissions_exported_recommendedPath_description">LAC Tool 在旧版本中使用此文件夹，如果要访问之前导出的地图，请选择此文件夹</string>
+    <string name="maps_permissions_exported_recommendedPath_description">LAC Tool+ 在旧版本中使用此文件夹，如果要访问之前导出的地图，请选择此文件夹</string>
     <string name="maps_alreadyExists">同名地图已存在，请选择其他名称</string>
     <string name="maps_actionFailed">{SUCCESSES} 个成功，{FAILS} 个失败</string>
     <string name="maps_mapName">地图名称</string>
@@ -117,7 +117,7 @@
     <string name="mapsList_exported">导出的地图</string>
     <string name="mapsList_exported_noMaps">您尚未导出任何地图</string>
     <string name="mapsList_shared">已分享</string>
-    <string name="mapsList_shared_noMaps">您尚未分享任何地图至 LAC Tool</string>
+    <string name="mapsList_shared_noMaps">您尚未分享任何地图至 LAC Tool+</string>
     <string name="mapsEdit">编辑地图</string>
     <string name="mapsEdit_opening">正在打开 {NAME}</string>
     <string name="mapsEdit_general">通用</string>
@@ -214,7 +214,7 @@
     <string name="settings_updateNotification_updateAvailable">有可用更新：{VERSION}</string>
     <string name="settings_updateNotification_description">点击查看更多详情和操作</string>
     <string name="settings_appearance">外观</string>
-    <string name="settings_appearance_description">自定义 LAC Tool 的外观</string>
+    <string name="settings_appearance_description">自定义 LAC Tool+ 的外观</string>
     <string name="settings_appearance_theme">主题</string>
     <string name="settings_appearance_theme_system">跟随系统</string>
     <string name="settings_appearance_theme_light">浅色</string>
@@ -232,10 +232,10 @@
     <string name="settings_maps_thumbnails_list">在地图列表中显示地图缩略图</string>
     <string name="settings_maps_thumbnails_list_description">轻松识别您拥有的地图</string>
     <string name="settings_storage">存储</string>
-    <string name="settings_storage_description">配置 LAC Tool 的存储读写方式</string>
+    <string name="settings_storage_description">配置 LAC Tool+ 的存储读写方式</string>
     <string name="settings_storage_storageAccessType">存储访问类型</string>
     <string name="settings_storage_storageAccessType_saf">限定存储</string>
-    <string name="settings_storage_storageAccessType_saf_description">仅访问 LAC Tool 所需的目录</string>
+    <string name="settings_storage_storageAccessType_saf_description">仅访问 LAC Tool+ 所需的目录</string>
     <string name="settings_storage_storageAccessType_allFiles">所有文件访问（旧版）</string>
     <string name="settings_storage_storageAccessType_allFiles_description">访问所有文件，这可能更容易设置</string>
     <string name="settings_storage_folders">文件夹</string>
@@ -250,8 +250,8 @@
     <string name="settings_storage_folders_screenshots">截图文件夹</string>
     <string name="settings_storage_folders_exportedMaps">导出的地图文件夹</string>
     <string name="settings_language">语言</string>
-    <string name="settings_language_description">选择 LAC Tool 的语言</string>
-    <string name="settings_language_help">协助翻译 LAC Tool</string>
+    <string name="settings_language_description">选择 LAC Tool+ 的语言</string>
+    <string name="settings_language_help">协助翻译 LAC Tool+</string>
     <string name="settings_language_help_deviceNotAvailable">设备的语言暂不可用</string>
     <string name="settings_language_help_description">您可以点击此处在 Crowdin 上参与翻译</string>
     <string name="settings_language_system">跟随系统</string>
@@ -264,11 +264,11 @@
     <string name="settings_about_issues_copyDebugInfo_copied">已复制调试信息</string>
     <string name="settings_about_credits">鸣谢</string>
     <string name="settings_about_libs">库</string>
-    <string name="settings_about_libs_description">用于制作 LAC Tool 的库</string>
+    <string name="settings_about_libs_description">用于制作 LAC Tool+ 的库</string>
     <string name="settings_about_libs_website">网站</string>
     <string name="settings_about_libs_organization">组织</string>
     <string name="settings_about_credits_gameDev">LAC 开发人员</string>
-    <string name="settings_about_credits_appDev">LAC Tool 开发人员</string>
+    <string name="settings_about_credits_appDev">LAC Tool+ 开发人员</string>
     <string name="settings_about_credits_ui">UI</string>
     <string name="settings_about_credits_crowdin">Crowdin 成员</string>
     <string name="settings_about_credits_translations">翻译</string>
@@ -288,6 +288,6 @@
     <string name="updates_checkUpdates">检查更新</string>
     <string name="updates_noUpdates">无可用更新</string>
     <string name="updates_update">更新</string>
-    <string name="updates_updateAvailable">LAC Tool 有可用的更新！点击了解更多详情</string>
+    <string name="updates_updateAvailable">LAC Tool+ 有可用的更新！点击了解更多详情</string>
     <string name="updates_error">检查更新时出错</string>
 </resources>
