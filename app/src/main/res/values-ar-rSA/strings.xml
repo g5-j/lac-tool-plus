@@ -29,15 +29,15 @@
     <string name="info_pleaseWait">يرجى الانتظار…</string>
     <string name="info_copied">تم نسخها إلى الحافظة</string>
     <string name="info_sharing">المشاركة…</string>
-    <string name="info_deleteQuestion">هل أنت متأكد من رغبتك في حذف {NAME}؟ \n لا يمكن التراجع عن هذه العملية!</string>
+    <string name="info_deleteQuestion">هل أنت متأكد من رغبتك في حذف {NAME}؟ \nلا يمكن التراجع عن هذه العملية!</string>
     <string name="info_shizuku_disconnected">تم قطع الاتصال بـ Shizuku</string>
     <string name="info_useUnrecommendedAnyway_description">لا تقم بذلك إلا إذا كنت متأكدًا من أن بيانات LAC مخزنة في مجلد آخر، أو إذا كنت تجري تجربةً ما</string>
     <string name="permissions_other">خيارات أخرى</string>
     <string name="permissions_downgradeFilesApp">تحديثات تطبيق «الملفات»</string>
     <string name="permissions_downgradeFilesApp_description">يمنع تطبيق «الملفات» على جهازك LAC Tool+ من طلب الوصول إلى بيانات LAC. ويمكن حل هذه المشكلة عن طريق إلغاء تثبيت تحديثات تطبيق «الملفات»</string>
     <string name="permissions_downgradeFilesApp_uninstall">جرب إلغاء تثبيت التحديثات</string>
-    <string name="permissions_downgradeFilesApp_cant">هل \' لا يعمل؟</string>
-    <string name="permissions_downgradeFilesApp_guide">ابحث عن خيار لإلغاء تثبيت تحديثات تطبيق «الملفات» في الشاشة التالية. \n إذا لم تتمكن من إلغاء تثبيت التحديثات أو إذا استمرت المشكلة \' بعد إلغاء تثبيت التحديثات، فانقر على \" {CANT_UNINSTALL_TEXT} \"</string>
+    <string name="permissions_downgradeFilesApp_cant">هل لا يعمل؟</string>
+    <string name="permissions_downgradeFilesApp_guide">ابحث عن خيار لإلغاء تثبيت تحديثات تطبيق «الملفات» في الشاشة التالية.\nإذا لم تتمكن من إلغاء تثبيت التحديثات أو إذا استمرت المشكلة بعد إلغاء تثبيتها، فانقر على \"{CANT_UNINSTALL_TEXT}\"</string>
     <string name="permissions_chooseFolder">اختر مجلدًا</string>
     <string name="permissions_recommendedFolder">المجلد الموصى به</string>
     <string name="permissions_recommendedFolder_a8Hint">بعد النقر على \"موافق\"، سيُفتح هذا المجلد في نافذة جديدة. تأكد من أنك في المجلد الصحيح، ثم انقر على \"USE THIS FOLDER\"</string>
@@ -52,14 +52,14 @@
     <string name="permissions_notRecommendedFolder_useAnyway">استخدام المجلد المحدد على أي حال</string>
     <string name="permissions_saf_foldersNeeded">يجب اختيار المجلدات التالية للمتابعة</string>
     <string name="permissions_saf_documentsUiNotFound">لم يتم العثور على تطبيق «الملفات»</string>
-    <string name="permissions_saf_documentsUiNotFound_disabled">تطبيق «ملفات النظام» (DocumentsUI) معطّل على جهازك.\n ونظرًا لأن هذا التطبيق ضروري لتشغيل LAC Tool+ والتطبيقات الأخرى التي تستخدم «التخزين المحدود النطاق»، يرجى تمكينه باستخدام زر «معلومات التطبيق» أدناه.</string>
-    <string name="permissions_saf_documentsUiNotFound_uninstalled">تطبيق «ملفات النظام» (DocumentsUI) غير موجود على جهازك.\n ويرجع ذلك على الأرجح إلى أنك قمت بإلغاء تثبيته سابقًا عبر ADB أو باستخدام صلاحيات الروت.\n ونظرًا لأن هذا التطبيق ضروري لتشغيل LAC Tool+ والتطبيقات الأخرى التي تستخدم «التخزين المحدود النطاق»، يرجى إعادة تثبيته. \n جرب تشغيل الأوامر التالية التي قد تؤدي إلى إعادة تثبيت التطبيق:</string>
+    <string name="permissions_saf_documentsUiNotFound_disabled">تطبيق «ملفات النظام» (DocumentsUI) معطّل على جهازك.\nونظرًا لأن هذا التطبيق ضروري لتشغيل LAC Tool+ والتطبيقات الأخرى التي تستخدم «التخزين المحدود النطاق»، يرجى تمكينه باستخدام زر «معلومات التطبيق» أدناه.</string>
+    <string name="permissions_saf_documentsUiNotFound_uninstalled">تطبيق «ملفات النظام» (DocumentsUI) غير موجود على جهازك.\nويرجع ذلك على الأرجح إلى أنك قمت بإلغاء تثبيته سابقًا عبر ADB أو باستخدام صلاحيات الروت.\nونظرًا لأن هذا التطبيق ضروري لتشغيل LAC Tool+ والتطبيقات الأخرى التي تستخدم «التخزين المحدود النطاق»، يرجى إعادة تثبيته. \nجرب تشغيل الأوامر التالية التي قد تؤدي إلى إعادة تثبيت التطبيق:</string>
     <string name="permissions_saf_documentsUiNotFound_help">هل تواجه مشكلات في هذا الأمر؟ انقر هنا لعرض روابط الدعم</string>
     <string name="permissions_saf_documentsUiNotFound_openAppInfo">فتح معلومات التطبيق</string>
     <string name="permissions_saf_allFiles">الوصول إلى جميع الملفات</string>
     <string name="permissions_saf_allFiles_description">دعنا نسمح لـ LAC Tool+ بالوصول إلى جميع الملفات، فقد يكون هذا أسهل في الإعداد</string>
     <string name="permissions_setupShizuku">استخدم Shizuku</string>
-    <string name="permissions_setupShizuku_description">يجب عليك استخدام Shizuku للسماح لـ LAC Tool+ بالوصول إلى مجلدات LAC.\n ويرجع ذلك إلى أن تطبيق «الملفات» على جهازك لا يسمح للتطبيقات بالوصول إلى الملفات الموجودة داخل Android/data.\n ويمكنك تشغيل أو إيقاف وضع Shizuku في أي وقت من خلال الإعدادات.</string>
+    <string name="permissions_setupShizuku_description">يجب عليك استخدام Shizuku للسماح لـ LAC Tool+ بالوصول إلى مجلدات LAC.\nويرجع ذلك إلى أن تطبيق «الملفات» على جهازك لا يسمح للتطبيقات بالوصول إلى الملفات الموجودة داخل Android/data.\nويمكنك تشغيل أو إيقاف وضع Shizuku في أي وقت من خلال الإعدادات.</string>
     <string name="permissions_shizuku_introduction">Shizuku هو تطبيق يتيح للتطبيقات رفع مستوى أذوناتها باستخدام جسر تصحيح أخطاء أندرويد (Android Debug Bridge)</string>
     <string name="permissions_shizuku_tapToConfigure">انقر لتكوين الوصول إلى وحدة التخزين ووضع Shizuku</string>
     <string name="permissions_shizuku_openShizuku">فتح Shizuku</string>
@@ -71,7 +71,7 @@
     <string name="permissions_shizuku_permission_description">لا يمتلك LAC Tool+ أذونات استخدام Shizuku</string>
     <string name="permissions_shizuku_permission_grant">منح الإذن</string>
     <string name="permissions_shizuku_rooted">بدء تشغيل Shizuku تلقائيًا</string>
-    <string name="permissions_shizuku_rooted_description">على الأجهزة التي تم عمل روت لها، يمكنك ضبط تطبيق Shizuku بحيث يبدأ تلقائيًا عند تشغيل جهازك، ويمكنك العثور على هذا الخيار في Shizuku\n. أو بدلاً من ذلك، يمكنك استخدام وحدة Zygisk الخاصة بـ Shizuku\'، وهي \"Sui\"، والتي تعمل بنفس الطريقة</string>
+    <string name="permissions_shizuku_rooted_description">على الأجهزة التي تم عمل روت لها، يمكنك ضبط تطبيق Shizuku بحيث يبدأ تلقائيًا عند تشغيل جهازك، ويمكنك العثور على هذا الخيار في Shizuku\nأو بدلاً من ذلك، يمكنك استخدام وحدة Zygisk الخاصة بـ Shizuku، وهي Sui، وتعمل بطريقة مشابهة.</string>
     <string name="permissions_shizuku_sui">Sui</string>
     <string name="permissions_shizuku_waitingService">في انتظار خدمة الملفات…</string>
     <string name="permissions_shizuku_waitingService_timedOut">هل يستغرق الأمر وقتًا طويلاً؟ جرب إعادة تشغيل LAC Tool+</string>
@@ -208,7 +208,7 @@
     <string name="mapsEdit_saveWarning_description">لديك تعديلات لم يتم حفظها، هل أنت متأكد من رغبتك في الخروج؟</string>
     <string name="mapsEdit_saveWarning_keepEditing">استمر في التحرير</string>
     <string name="mapsEdit_saveWarning_discardChanges">الخروج</string>
-    <string name="mapsEdit_invalidOption">تم تمرير قيمة غير صالحة إلى الخيار \'{NAME}\'</string>
+    <string name="mapsEdit_invalidOption">تم تمرير قيمة غير صالحة إلى الخيار «{NAME}»</string>
     <string name="mapsEdit_saving">جاري حفظ {NAME}…</string>
     <string name="mapsEdit_saved">تم حفظ التغييرات في {NAME}</string>
     <string name="mapsRoles">تحرير الأدوار</string>
@@ -428,6 +428,6 @@
     <string name="crashHandler_restartApp">إعادة تشغيل التطبيق</string>
     <string name="crashHandler_support">الدعم</string>
     <string name="crashHandler_support_description">انقر لتوسيع روابط الدعم</string>
-    <string name="crashHandler_support_guide">للإبلاغ عن هذا الخطأ مباشرةً إلى مطور LAC Tool+، استخدم روابط Discord أو GitHub أدناه. \n احرص على نسخ تفاصيل الخطأ وإدراجها في تقريرك لتسريع العملية</string>
+    <string name="crashHandler_support_guide">للإبلاغ عن هذا الخطأ مباشرةً إلى مطور LAC Tool+، استخدم روابط Discord أو GitHub أدناه. \nاحرص على نسخ تفاصيل الخطأ وإدراجها في تقريرك لتسريع العملية</string>
     <string name="crashHandler_support_copyDetails">نسخ تفاصيل الحادث</string>
 </resources>
