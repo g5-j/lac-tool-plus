@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">LAC Tool</string>
+    <string name="app_name">LAC Tool+</string>
     <string name="action_back">Back</string>
     <string name="action_ok">Okay</string>
     <string name="action_close">Close</string>
@@ -37,7 +37,7 @@
 
     <string name="permissions_other">Other options</string>
     <string name="permissions_downgradeFilesApp">Files app updates</string>
-    <string name="permissions_downgradeFilesApp_description">Files app on your device prevents LAC Tool from requesting access to LAC data. This may be resolvable by uninstalling updates of the Files app</string>
+    <string name="permissions_downgradeFilesApp_description">Files app on your device prevents LAC Tool+ from requesting access to LAC data. This may be resolvable by uninstalling updates of the Files app</string>
     <string name="permissions_downgradeFilesApp_uninstall">Try uninstalling updates</string>
     <string name="permissions_downgradeFilesApp_cant">Doesn\'t work?</string>
     <string name="permissions_downgradeFilesApp_guide">Look for an option to uninstall updates of the Files app in the next screen.\nIf you are not able to uninstall updates or it still won\'t work after uninstalling updates, click \"{CANT_UNINSTALL_TEXT}\"</string>
@@ -55,14 +55,14 @@
     <string name="permissions_notRecommendedFolder_useAnyway">Use the selected folder anyway</string>
     <string name="permissions_saf_foldersNeeded">Following folders must be chosen in order to proceed</string>
     <string name="permissions_saf_documentsUiNotFound">Files app not found</string>
-    <string name="permissions_saf_documentsUiNotFound_disabled">The system Files app (DocumentsUI) is disabled on your device.\nSince this app is mandatory for LAC Tool and other apps using Scoped Storage, please enable it using the app info button below.</string>
-    <string name="permissions_saf_documentsUiNotFound_uninstalled">The system Files app (DocumentsUI) is missing from your device.\nThis is likely because you have previously uninstalled it via ADB or root permissions.\nSince this app is mandatory for LAC Tool and other apps using Scoped Storage, please re-install it.\nTry running the following commands which may re-install the app:</string>
+    <string name="permissions_saf_documentsUiNotFound_disabled">The system Files app (DocumentsUI) is disabled on your device.\nSince this app is mandatory for LAC Tool+ and other apps using Scoped Storage, please enable it using the app info button below.</string>
+    <string name="permissions_saf_documentsUiNotFound_uninstalled">The system Files app (DocumentsUI) is missing from your device.\nThis is likely because you have previously uninstalled it via ADB or root permissions.\nSince this app is mandatory for LAC Tool+ and other apps using Scoped Storage, please re-install it.\nTry running the following commands which may re-install the app:</string>
     <string name="permissions_saf_documentsUiNotFound_help">Having issues with this? Tap here to view support links</string>
     <string name="permissions_saf_documentsUiNotFound_openAppInfo">Open app info</string>
     <string name="permissions_saf_allFiles">Access all files</string>
-    <string name="permissions_saf_allFiles_description">Lets LAC Tool access all files, this may be easier to setup</string>
+    <string name="permissions_saf_allFiles_description">Lets LAC Tool+ access all files, this may be easier to setup</string>
     <string name="permissions_setupShizuku">Use Shizuku</string>
-    <string name="permissions_setupShizuku_description">You need to use Shizuku to let LAC Tool access LAC folders.\nThis is because the Files app on your device does not allow apps to get access to files inside Android/data.\nYou can toggle Shizuku mode anytime from settings.</string>
+    <string name="permissions_setupShizuku_description">You need to use Shizuku to let LAC Tool+ access LAC folders.\nThis is because the Files app on your device does not allow apps to get access to files inside Android/data.\nYou can toggle Shizuku mode anytime from settings.</string>
     <string name="permissions_shizuku_introduction">Shizuku is an app which lets apps elevate permissions using Android debug bridge</string>
     <string name="permissions_shizuku_tapToConfigure">Tap to configure storage access and Shizuku mode</string>
     <string name="permissions_shizuku_openShizuku">Open Shizuku</string>
@@ -71,24 +71,24 @@
     <string name="permissions_shizuku_notRunning">Shizuku is not running</string>
     <string name="permissions_shizuku_notRunning_description">Start Shizuku service to proceed</string>
     <string name="permissions_shizuku_permission">Permission needed</string>
-    <string name="permissions_shizuku_permission_description">LAC Tool does not have permissions to use Shizuku</string>
+    <string name="permissions_shizuku_permission_description">LAC Tool+ does not have permissions to use Shizuku</string>
     <string name="permissions_shizuku_permission_grant">Grant permission</string>
     <string name="permissions_shizuku_rooted">Start Shizuku automatically</string>
     <string name="permissions_shizuku_rooted_description">On rooted devices, you can set Shizuku to start automatically when your device boots up, you can find this option in Shizuku\nAlternatively, you can use Shizuku\'s Zygisk module \"Sui\" which works similarly</string>
     <string name="permissions_shizuku_sui">Sui</string>
     <string name="permissions_shizuku_waitingService">Waiting for file service…</string>
-    <string name="permissions_shizuku_waitingService_timedOut">Taking long? Try restarting LAC Tool</string>
+    <string name="permissions_shizuku_waitingService_timedOut">Taking long? Try restarting LAC Tool+</string>
     <string name="permissions_shizuku_waitingService_timedOut_restart">Restart</string>
     <string name="permissions_shizuku_recommendedVersion">Official Shizuku has not been updated in over a year, and it may have issues with Android 17+ or MediaTek devices. It is recommended to switch to the fork by thedjchi</string>
     <string name="permissions_shizuku_recommendedVersion_note">Remember to uninstall current Shizuku before installing the fork</string>
     <string name="permissions_shizuku_recommendedVersion_download">Download recommended version</string>
     <string name="permissions_shizuku_recommendedVersion_other">Other forks</string>
     <string name="permissions_allFiles_title">Storage permissions</string>
-    <string name="permissions_allFiles_description">Storage permissions are needed for LAC Tool to access LAC data</string>
+    <string name="permissions_allFiles_description">Storage permissions are needed for LAC Tool+ to access LAC data</string>
     <string name="permissions_allFiles_grant">Grant permission</string>
     <string name="permissions_allFiles_denied">Permission was denied</string>
     <string name="permissions_allFiles_saf">Access specific directories</string>
-    <string name="permissions_allFiles_saf_description">Lets LAC Tool only access the directories it needs, this may be complicated to setup</string>
+    <string name="permissions_allFiles_saf_description">Lets LAC Tool+ only access the directories it needs, this may be complicated to setup</string>
 
     <string name="list_options">Sorting and style</string>
     <string name="list_sorting">Sort</string>
@@ -107,7 +107,7 @@
     <string name="maps_permissions_recommendedPath_description">LAC maps are stored in this folder</string>
     <string name="maps_permissions_exported">Exported maps folder</string>
     <string name="maps_permissions_exported_description">You need to select the folder where you want to save your exported maps</string>
-    <string name="maps_permissions_exported_recommendedPath_description">LAC Tool used this folder in older versions, choose this folder if you want to access maps you have exported before</string>
+    <string name="maps_permissions_exported_recommendedPath_description">LAC Tool+ used this folder in older versions, choose this folder if you want to access maps you have exported before</string>
     <string name="maps_alreadyExists">A map with this name already exists, choose another name</string>
     <string name="maps_actionFailed">{SUCCESSES} succeeded, {FAILS} failed</string>
     <string name="maps_mapName">Map name</string>
@@ -177,7 +177,7 @@
     <string name="mapsList_exported">Exported maps</string>
     <string name="mapsList_exported_noMaps">You have not exported any maps</string>
     <string name="mapsList_shared">Shared</string>
-    <string name="mapsList_shared_noMaps">You have not shared any maps to LAC Tool</string>
+    <string name="mapsList_shared_noMaps">You have not shared any maps to LAC Tool+</string>
     <string name="mapsList_showThumbnails">Thumbnails</string>
 
     <string name="mapsEdit">Edit map</string>
@@ -319,7 +319,7 @@
     <string name="settings_updateNotification_updateAvailable">Update available: {VERSION}</string>
     <string name="settings_updateNotification_description">Click to view more details and actions</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_appearance_description">Customize the look of LAC Tool</string>
+    <string name="settings_appearance_description">Customize the look of LAC Tool+</string>
     <string name="settings_appearance_theme">Theme</string>
     <string name="settings_appearance_theme_system">System</string>
     <string name="settings_appearance_theme_light">Light</string>
@@ -346,10 +346,10 @@
     <string name="settings_maps_behavior_stackup">Keep previous maps open</string>
     <string name="settings_maps_behavior_stackup_description">When enabled; exporting, importing or duplicating maps will keep previous maps in navigation stack, so you can return to them using the back button</string>
     <string name="settings_storage">Storage</string>
-    <string name="settings_storage_description">Configure how LAC Tool interacts with the storage</string>
+    <string name="settings_storage_description">Configure how LAC Tool+ interacts with the storage</string>
     <string name="settings_storage_storageAccessType">Storage access type</string>
     <string name="settings_storage_storageAccessType_saf">Scoped storage</string>
-    <string name="settings_storage_storageAccessType_saf_description">Only access the directories LAC Tool needs</string>
+    <string name="settings_storage_storageAccessType_saf_description">Only access the directories LAC Tool+ needs</string>
     <string name="settings_storage_storageAccessType_shizuku">Shizuku/Sui</string>
     <string name="settings_storage_storageAccessType_shizuku_description">Use Shizuku or Sui to access storage</string>
     <string name="settings_storage_storageAccessType_allFiles">All files access (legacy)</string>
@@ -369,8 +369,8 @@
     <string name="settings_storage_folders_screenshots">Screenshots folder</string>
     <string name="settings_storage_folders_exportedMaps">Exported maps folder</string>
     <string name="settings_language">Language</string>
-    <string name="settings_language_description">Select the language of LAC Tool</string>
-    <string name="settings_language_help">Help translation of LAC Tool</string>
+    <string name="settings_language_description">Select the language of LAC Tool+</string>
+    <string name="settings_language_help">Help translation of LAC Tool+</string>
     <string name="settings_language_help_deviceNotAvailable">The language of your device is not yet available</string>
     <string name="settings_language_help_description">You can contribute to translations on Crowdin by clicking this</string>
     <string name="settings_language_system">System language</string>
@@ -386,32 +386,32 @@
     <string name="settings_about_update">Update</string>
     <string name="settings_about_updates">Updates</string>
     <string name="settings_about_updates_autoCheckUpdates">Check for updates automatically</string>
-    <string name="settings_about_updates_autoCheckUpdates_description">Check for LAC Tool updates automatically on launch</string>
+    <string name="settings_about_updates_autoCheckUpdates_description">Check for LAC Tool+ updates automatically on launch</string>
     <string name="settings_about_issues">Issues &amp; feedback</string>
     <string name="settings_about_issues_title">Having issues or feedback?</string>
     <string name="settings_about_issues_tapToExpand">Tap for more information</string>
-    <string name="settings_about_issues_description">You can use the following links to report issues, get help, or provide feedback about LAC Tool</string>
+    <string name="settings_about_issues_description">You can use the following links to report issues, get help, or provide feedback about LAC Tool+</string>
     <string name="settings_about_issues_githubIssues">GitHub Issues</string>
     <string name="settings_about_issues_discord">Discord server</string>
     <string name="settings_about_issues_copyDebugInfo">Copy debug information</string>
     <string name="settings_about_issues_copyDebugInfo_description">Make sure to include debug information in bug reports</string>
-    <string name="settings_about_issues_copyDebugInfo_clipLabel">LAC Tool debug info</string>
+    <string name="settings_about_issues_copyDebugInfo_clipLabel">LAC Tool+ debug info</string>
     <string name="settings_about_issues_copyDebugInfo_copied">Copied debug information</string>
     <string name="settings_about_credits">Credits</string>
     <string name="settings_about_libs">Libraries</string>
-    <string name="settings_about_libs_description">Libraries used to make LAC Tool</string>
+    <string name="settings_about_libs_description">Libraries used to make LAC Tool+</string>
     <string name="settings_about_libs_license">License</string>
     <string name="settings_about_libs_website">Website</string>
     <string name="settings_about_libs_organization">Organization</string>
     <string name="settings_about_credits_gameDev">LAC developer</string>
-    <string name="settings_about_credits_appDev">LAC Tool developer</string>
+    <string name="settings_about_credits_appDev">LAC Tool+ developer</string>
     <string name="settings_about_credits_ui">UI</string>
     <string name="settings_about_credits_crowdin">Crowdin members</string>
     <string name="settings_about_credits_translations">Translations</string>
     <string name="settings_about_other">Other</string>
     <string name="settings_about_other_copyDebugInfo">Copy debug information</string>
     <string name="settings_about_other_copyDebugInfo_description">Includes information useful for debugging. Including this in bug reports is recommended</string>
-    <string name="settings_about_other_copyDebugInfo_clipLabel">LAC Tool debug info</string>
+    <string name="settings_about_other_copyDebugInfo_clipLabel">LAC Tool+ debug info</string>
     <string name="settings_about_other_copyDebugInfo_copied">Copied debug information</string>
     <string name="settings_experimental">Experimental settings</string>
     <string name="settings_experimental_enabled">Experimental settings enabled!</string>
@@ -430,12 +430,12 @@
     <string name="updates_prerelease">Pre-release</string>
     <string name="updates_noUpdates">No updates available</string>
     <string name="updates_update">Update</string>
-    <string name="updates_updateAvailable">LAC Tool update available! Click for more details</string>
+    <string name="updates_updateAvailable">LAC Tool+ update available! Click for more details</string>
     <string name="updates_error">Something went wrong while checking for updates</string>
 
     <string name="crashHandler_title">Oops!</string>
-    <string name="crashHandler_description">LAC Tool encountered an unexpected error and crashed</string>
-    <string name="crashHandler_report">Please click the button below to send crash report to LAC Tool developer, this requires no additional steps</string>
+    <string name="crashHandler_description">LAC Tool+ encountered an unexpected error and crashed</string>
+    <string name="crashHandler_report">Please click the button below to send crash report to LAC Tool+ developer, this requires no additional steps</string>
     <string name="crashHandler_stackTrace">Stack trace</string>
     <string name="crashHandler_message_description">You can optionally leave a message to explain how the crash occurred.\nTo send the report without a message, leave the text field empty and click send crash report button below</string>
     <string name="crashHandler_message_placeholder">(Optional) Explain how the crash occurred</string>
@@ -444,6 +444,6 @@
     <string name="crashHandler_restartApp">Restart app</string>
     <string name="crashHandler_support">Support</string>
     <string name="crashHandler_support_description">Tap to expand support links</string>
-    <string name="crashHandler_support_guide">To report this crash to LAC Tool developer directly, use Discord or GitHub links below.\nMake sure to copy and include the crash details in your report to speed up the process</string>
+    <string name="crashHandler_support_guide">To report this crash to LAC Tool+ developer directly, use Discord or GitHub links below.\nMake sure to copy and include the crash details in your report to speed up the process</string>
     <string name="crashHandler_support_copyDetails">Copy crash details</string>
 </resources>
