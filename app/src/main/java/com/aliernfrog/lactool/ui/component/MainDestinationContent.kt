@@ -275,6 +275,11 @@ private fun FloatingBottomBar(
                     Modifier
                         .padding(horizontal = 16.dp)
                         .align(Alignment.End)
+                        .toggledHazeBlur(
+                            containerColor = FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
+                            containerOpacity = 0.7f,
+                            input = HazeInput.Backdrop(hazeState)
+                        )
                 )
                 Column(
                     modifier = Modifier
