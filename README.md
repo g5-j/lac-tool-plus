@@ -77,6 +77,25 @@ LAC Tool+ supports Shizuku and compatible implementations. The Shizuku access me
 >
 > <sub>LAC Tool+ also supports [original Shizuku](https://github.com/RikkaApps/Shizuku). You can continue using it if it works correctly on your device.</sub>
 
+## ⚙️ Root support
+
+LAC Tool+ supports root access through the standard Android `su` command. It does not require a specific root manager or a dedicated manager API.
+
+The root access method is compatible with root solutions such as [KernelSU](https://github.com/tiann/KernelSU), [APatch](https://github.com/bmax121/APatch) and [Magisk](https://github.com/topjohnwu/Magisk), as long as the installed solution provides a working `su` service and grants LAC Tool+ superuser access.
+
+To use root access:
+
+1. Make sure your device already has a working root solution installed.
+2. Open **LAC Tool+ → Settings → Storage**.
+3. Open **Storage access type** and select **Root**.
+4. When your root manager asks for permission, grant superuser access to LAC Tool+.
+5. Return to the app and use the storage features.
+
+> [!NOTE]
+> Root access is not enabled by installing LAC Tool+ alone. Your device must already be rooted, and the root manager must allow the app to run `su` commands.
+>
+> If root access is denied or unavailable, check the superuser permission in your root manager and make sure its `su` service is running. You can also switch to another available storage access method in the app settings.
+
 ## 🩹 Project structure
 
 LAC Tool+ is based on the original [LAC Tool](https://github.com/aliernfrog/lac-tool) codebase and uses shared components from ["PF Tool"](https://github.com/aliernfrog/pf-tool). To avoid maintaining duplicated shared code across apps, common components are provided through the `pf-tool` repository: [pftool-shared-base](https://github.com/aliernfrog/pf-tool/tree/main/shared) and [pftool-shared-extra](https://github.com/aliernfrog/pf-tool/tree/main/pftool-shared).
