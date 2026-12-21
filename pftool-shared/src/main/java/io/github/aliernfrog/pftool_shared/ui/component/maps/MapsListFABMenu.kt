@@ -75,12 +75,15 @@ fun MapsListFABMenu(
     expanded: Boolean,
     supportedFileExtensions: List<FileExtension>,
     modifier: Modifier = Modifier,
+    buttonModifier: Modifier = Modifier,
+    menuItemModifier: Modifier = Modifier,
     fixOffset: Boolean = true,
     onExpandedStateChange: (Boolean) -> Unit,
     onMapPick: (FileWrapper) -> Unit,
     button: @Composable () -> Unit = {
         MapsListFABToggleButton(
             expanded = expanded,
+            modifier = buttonModifier,
             onExpandedStateChange = onExpandedStateChange
         )
     }
@@ -116,6 +119,7 @@ fun MapsListFABMenu(
         button = button
     ) {
         FloatingActionButtonMenuItem(
+            modifier = menuItemModifier,
             onClick = {
                 downloadDialogShown = true
                 onExpandedStateChange(false)
