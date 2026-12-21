@@ -274,12 +274,8 @@ private fun FloatingBottomBar(
                 fabMenu?.invoke(
                     Modifier
                         .padding(horizontal = 16.dp)
-                        .align(Alignment.End)
-                        .toggledHazeBlur(
-                            containerColor = FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
-                            containerOpacity = 0.7f,
-                            input = HazeInput.Backdrop(hazeState)
-                        )
+                        .align(Alignment.End),
+                    hazeState
                 )
                 Column(
                     modifier = Modifier
