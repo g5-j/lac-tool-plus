@@ -61,6 +61,7 @@ import io.github.aliernfrog.pftool_shared.util.sharedStringResource
 import io.github.aliernfrog.pftool_shared.util.staticutil.PFToolSharedUtil
 import io.github.aliernfrog.shared.ui.component.ButtonIcon
 import io.github.aliernfrog.shared.ui.component.ToggleFloatingActionButton
+import io.github.aliernfrog.shared.util.LocalBlurEnabledValue
 import io.github.aliernfrog.shared.util.SharedString
 import io.github.aliernfrog.shared.util.extension.showErrorToast
 import io.github.aliernfrog.shared.util.getSharedString
@@ -133,6 +134,7 @@ fun MapsListFABMenu(
             }
         )
         FloatingActionButtonMenuItem(
+            modifier = menuItemModifier,
             onClick = {
                 val intent = Intent(Intent.ACTION_GET_CONTENT)
                     .setType("* / *")
@@ -176,7 +178,8 @@ fun MapsListFABToggleButton(
     ToggleFloatingActionButton(
         checked = expanded,
         onCheckedChange = onExpandedStateChange,
-        modifier = modifier
+        modifier = modifier,
+        containerOpacity = if (LocalBlurEnabledValue.current) 0.7f else 1f
     ) {
         val iconRotation by animateFloatAsState(
             if (expanded) 45f else 0f
