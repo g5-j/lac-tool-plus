@@ -84,7 +84,8 @@ enum class MainDestination(
                             mimeType = "text/plain"
                         )
                     ),
-                    modifier = modifier,
+                    buttonModifier = modifier,
+                    menuItemModifier = modifier,
                     onExpandedStateChange = { mapsState.addMapMenuExpanded = it },
                     onMapPick = { mapsState.mapsBackStack.add(MapFile(it)) }
                 )
@@ -100,7 +101,8 @@ enum class MainDestination(
                         mimeType = "text/plain"
                     )
                 ),
-                modifier = modifier.offset(y = (-32).dp),
+                modifier = Modifier.offset(y = (-32).dp),
+                menuItemModifier = modifier.offset(y = (-32).dp),
                 onExpandedStateChange = { mapsState.addMapMenuExpanded = it },
                 onMapPick = { mapsState.mapsBackStack.add(MapFile(it)) },
                 button = {
