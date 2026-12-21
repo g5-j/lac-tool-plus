@@ -238,13 +238,3 @@ private fun TranslationProgressIndicator(
         )
     }
 }
-
-@Composable
-fun TranslationHelp(
-    isDeviceLanguageAvailable: Boolean,
-    crowdinURL: String
-) {
-    val uriHandler = LocalUriHandler.current
-    Card(
-        shape = AppComponentShape,
-        colors = Car
