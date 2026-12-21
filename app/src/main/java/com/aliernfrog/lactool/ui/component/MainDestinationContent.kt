@@ -150,7 +150,11 @@ fun MainDestinationContent(
                     currentMainDestination.floatingActionButton
                 ) {
                     it?.invoke(
-                        /*modifier =*/ Modifier,
+                        /*modifier =*/ Modifier.toggledHazeBlur(
+                            containerColor = FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
+                            containerOpacity = 0.7f,
+                            input = HazeInput.Backdrop(hazeState)
+                        ),
                         /*isFloatingBar =*/ false
                     )
                 }
@@ -394,7 +398,13 @@ private fun FloatingBottomBar(
                             }
                         ) {
                             it?.invoke(
-                                /*modifier =*/ Modifier.padding(start = 8.dp),
+                                /*modifier =*/ Modifier
+                                    .padding(start = 8.dp)
+                                    .toggledHazeBlur(
+                                        containerColor = FloatingToolbarDefaults.standardFloatingToolbarColors().toolbarContainerColor,
+                                        containerOpacity = 0.7f,
+                                        input = HazeInput.Backdrop(hazeState)
+                                    ),
                                 /*isFloatingBar =*/ true
                             )
                         }
