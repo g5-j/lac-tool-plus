@@ -96,7 +96,7 @@ class MainActivity : AppCompatActivity() {
             val context = LocalContext.current
             val view = LocalView.current
             val useDarkTheme = shouldUseDarkTheme(vm.prefs.theme.value)
-            val useMiuixUi = vm.prefs.uiStyle.value == 1
+            val useMiuixUi = vm.prefs.uiStyle.value == 1 && android.os.Build.VERSION.SDK_INT >= 33
             val miuixColorSchemeMode = when (vm.prefs.theme.value) {
                 Theme.LIGHT.ordinal -> if (vm.prefs.materialYou.value && supportsMaterialYou) {
                     ColorSchemeMode.MonetLight
@@ -170,7 +170,7 @@ class MainActivity : AppCompatActivity() {
     private fun App(vm: MainViewModel) {
         val context = LocalContext.current
         val hazeState = rememberHazeState()
-        val miuixBackdrop = rememberLayerBackdrop()
+        val miuixBackdrop = if (LocalMiuixUiEnabled.current) rememberLayerBackdrop() else null
 
         val availableUpdates = vm.availableUpdates.collectAsStateWithLifecycle().value
         val currentVersionInfo = vm.currentVersionInfo.collectAsStateWithLifecycle().value
@@ -198,7 +198,7 @@ class MainActivity : AppCompatActivity() {
         AppContainer {
             Box(
                 modifier = Modifier.hazeSource(hazeState).then(
-                    if (LocalMiuixUiEnabled.current && LocalBlurEnabledValue.current) Modifier.layerBackdrop(miuixBackdrop) else Modifier
+                    if (LocalMiuixUiEnabled.current && LocalBlurEnabledValue.current) miuixBackdrop?.let { Modifier.layerBackdrop(it) } ?: Modifier else Modifier
                 )
             ) {
                 NavDisplay(
