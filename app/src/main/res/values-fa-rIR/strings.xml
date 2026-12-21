@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">ابزار LAC</string>
+    <string name="app_name">LAC Tool+</string>
     <string name="action_back">برگشت</string>
     <string name="action_ok">تأیید</string>
     <string name="action_close">بستن</string>
@@ -33,7 +33,7 @@
     <string name="info_useUnrecommendedAnyway_description">فقط در صورتی این کار را انجام دهید که مطمئن باشید داده‌های LAC شما در پوشه دیگری ذخیره شده است یا در حال آزمایش هستید</string>
     <string name="permissions_other">سایر گزینه‌ها</string>
     <string name="permissions_downgradeFilesApp">به روزرسانی برنامه «فایل‌ها»</string>
-    <string name="permissions_downgradeFilesApp_description">برنامه «فایل‌ها» در دستگاه شما از درخواست دسترسی به داده‌های LAC Tool جلوگیری می‌کند. ممکن است این مشکل با حذف به‌روزرسانی‌های برنامه «فایل‌ها» قابل حل باشد</string>
+    <string name="permissions_downgradeFilesApp_description">برنامه «فایل‌ها» در دستگاه شما از درخواست دسترسی به داده‌های LAC Tool+ جلوگیری می‌کند. ممکن است این مشکل با حذف به‌روزرسانی‌های برنامه «فایل‌ها» قابل حل باشد</string>
     <string name="permissions_downgradeFilesApp_uninstall">حذف به‌روزرسانی‌ها را تلاش کنید</string>
     <string name="permissions_downgradeFilesApp_cant">کار نمی‌کند؟</string>
     <string name="permissions_downgradeFilesApp_guide">به دنبال گزینه‌ای برای حذف به‌روزرسانی‌های برنامه Files در صفحه بعدی بگردید.\nاگر نمی‌توانید به‌روزرسانی‌ها را حذف نصب کنید یا بعد از حذف به‌روزرسانی‌ها همچنان کار نمی‌کند، روی \"{CANT_UNINSTALL_TEXT}\" کلیک کنید.</string>
@@ -51,8 +51,8 @@
     <string name="permissions_notRecommendedFolder_useAnyway">به هر حال از پوشه انتخاب شده استفاده کنید</string>
     <string name="permissions_saf_foldersNeeded">برای ادامه، باید پوشه‌های زیر انتخاب شوند</string>
     <string name="permissions_saf_documentsUiNotFound">برنامه فایل‌ها پیدا نشد</string>
-    <string name="permissions_saf_documentsUiNotFound_disabled">برنامه سیستمی فایل‌ها (DocumentsUI) در دستگاه شما غیرفعال است.\nاز آنجا که این برنامه برای LAC Tool و سایر برنامه‌هایی که از Scoped Storage استفاده می‌کنند الزامی است، لطفاً با استفاده از دکمه اطلاعات برنامه در زیر آن را فعال کنید.</string>
-    <string name="permissions_saf_documentsUiNotFound_uninstalled">برنامه سیستمی فایل‌ها (DocumentsUI) از دستگاه شما حذف شده است.\nاین احتمالاً به این دلیل است که قبلاً آن را از طریق ADB یا دسترسی روت حذف کرده‌اید.\nاز آنجا که این برنامه برای LAC Tool و سایر برنامه‌هایی که از Scoped Storage استفاده می‌کنند الزامی است، لطفاً آن را دوباره نصب کنید.\nسعی کنید دستورات زیر را اجرا کنید که ممکن است برنامه را دوباره نصب کنند:</string>
+    <string name="permissions_saf_documentsUiNotFound_disabled">برنامه سیستمی فایل‌ها (DocumentsUI) در دستگاه شما غیرفعال است.\nاز آنجا که این برنامه برای LAC Tool+ و سایر برنامه‌هایی که از Scoped Storage استفاده می‌کنند الزامی است، لطفاً با استفاده از دکمه اطلاعات برنامه در زیر آن را فعال کنید.</string>
+    <string name="permissions_saf_documentsUiNotFound_uninstalled">برنامه سیستمی فایل‌ها (DocumentsUI) از دستگاه شما حذف شده است.\nاین احتمالاً به این دلیل است که قبلاً آن را از طریق ADB یا دسترسی روت حذف کرده‌اید.\nاز آنجا که این برنامه برای LAC Tool+ و سایر برنامه‌هایی که از Scoped Storage استفاده می‌کنند الزامی است، لطفاً آن را دوباره نصب کنید.\nسعی کنید دستورات زیر را اجرا کنید که ممکن است برنامه را دوباره نصب کنند:</string>
     <string name="permissions_saf_documentsUiNotFound_help">با مشکلی مواجه هستید؟ برای دیدن لینک‌های پشتیبانی اینجا ضربه بزنید</string>
     <string name="permissions_saf_documentsUiNotFound_openAppInfo">باز کردن مشخصات برنامه</string>
     <string name="permissions_saf_allFiles">دسترسی به همه فایل‌ها</string>
@@ -78,7 +78,7 @@
     <string name="permissions_allFiles_grant">اجازه بدهید</string>
     <string name="permissions_allFiles_denied">دسترسی‌های حافظه داده نشد</string>
     <string name="permissions_allFiles_saf">دسترسی به پوشه‌های خاص</string>
-    <string name="permissions_allFiles_saf_description">به LAC Tool اجازه می‌دهد تنها به پوشه‌های موردنیازش دسترسی داشته باشد؛ تنظیم این مورد ممکن است کمی پیچیده باشد.</string>
+    <string name="permissions_allFiles_saf_description">به LAC Tool+ اجازه می‌دهد تنها به پوشه‌های موردنیازش دسترسی داشته باشد؛ تنظیم این مورد ممکن است کمی پیچیده باشد.</string>
     <string name="list_options">مرتب‌سازی و سبک</string>
     <string name="list_sorting">مرتب‌سازی</string>
     <string name="list_sorting_name">براساس اسم</string>
