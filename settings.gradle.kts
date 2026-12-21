@@ -16,5 +16,5 @@ dependencyResolutionManagement {
         maven(url = "https://jitpack.io")
     }
 }
-rootProject.name = "LAC Tool"
+rootProject.name = "LAC Tool+"
 include(":app", ":shared", ":pftool-shared")
