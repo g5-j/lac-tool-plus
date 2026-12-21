@@ -97,7 +97,7 @@ fun ImportWallpaperSheetContent(
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 8.dp)
     ) {
-        val importAction = {
+        val importAction: () -> Unit = {
             scope.launch {
                 wallpapersState.importWallpaper(
                     file = file,
